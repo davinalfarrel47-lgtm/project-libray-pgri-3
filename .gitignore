@@ -1,0 +1,28 @@
+# Konfigurasi Editor & IDE
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.swp
+
+# File Log
+*.log
+
+# Vendor & Dependencies
+vendor/
+node_modules/
+
+# File Environment
+.env
+.env.local
+.env.*.local
+
+# Sistem Operasi
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# File Upload / Asset yang dihasilkan (bisa disesuaikan jika ingin dilacak)
+# assets/uploads/

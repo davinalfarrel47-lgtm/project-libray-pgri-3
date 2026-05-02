@@ -1,0 +1,27 @@
+Options -Indexes
+
+# =====================================================
+# CUSTOM HTACCESS - Perpustakaan SMP PGRI 3
+# =====================================================
+
+# Halaman utama: akses root langsung tampil index.php di root (yang redirect ke frontend/)
+DirectoryIndex index.php
+
+# Error handling lokal
+ErrorDocument 404 /webperpusPGRI3/frontend/index.php
+ErrorDocument 403 /webperpusPGRI3/frontend/index.php
+
+# Rewrite Rules untuk URL bersih
+RewriteEngine On
+
+# Cegah akses langsung ke file konfigurasi dan database PHP
+RewriteRule ^backend/config/(.*)$ - [F,L]
+RewriteRule ^config/(.*)$ - [F,L]
+
+# Jika file atau folder betul-betul ada, biarkan Apache melayaninya
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# Arahkan semua request yang tidak ketemu file ke index.php
+RewriteRule ^$ frontend/index.php [L]

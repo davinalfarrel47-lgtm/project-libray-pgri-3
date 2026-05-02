@@ -1,0 +1,331 @@
+<?php
+// =====================================================
+// HALAMAN LOGIN ADMIN
+// =====================================================
+session_start();
+
+if (isset($_SESSION['user_id']) && $_SESSION['user_role'] === 'admin') {
+    header("Location: pages/admin/admin.php");
+    exit();
+}
+
+require_once '../config/database.php';
+
+$error = '';
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $username_input = trim($_POST['username'] ?? '');
+    $password_input = $_POST['password'] ?? '';
+
+    if (!empty($username_input) && !empty($password_input)) {
+        $stmt = $conn->prepare("SELECT * FROM admins WHERE username = :u LIMIT 1");
+        $stmt->execute([':u' => $username_input]);
+        $admin = $stmt->fetch(PDO::FETCH_ASSOC);
+
+        if ($admin && ($admin['password'] === $password_input || password_verify($password_input, $admin['password']))) {
+            $_SESSION['user_id']   = $admin['id'];
+            $_SESSION['user_name'] = $admin['full_name'];
+            $_SESSION['user_role'] = 'admin';
+            $_SESSION['identifier'] = $admin['username'];
+            header("Location: pages/admin/admin.php");
+            exit();
+        } else {
+            $error = 'Username atau password salah.';
+        }
+    } else {
+        $error = 'Username dan password wajib diisi.';
+    }
+}
+?>
+<!DOCTYPE html>
+
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Admin - Perpustakaan SMP PGRI 3</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        .library-bg {
+            background:
+                linear-gradient(135deg, rgba(240, 249, 255, 0.1) 0%, rgba(224, 242, 254, 0.1) 50%, rgba(240, 253, 244, 0.1) 100%),
+                url("assets/img/bgperpus.jpeg");
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            min-height: 100vh;
+        }
+
+        .card-panel {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.1),
+                0 0 0 1px rgba(255, 255, 255, 0.8);
+        }
+
+        .input-field {
+            background: #f8fafc;
+            border: 2px solid #e2e8f0;
+            color: #1e293b;
+            transition: all 0.3s ease;
+        }
+
+        .input-field:focus {
+            outline: none;
+            border-color: #7c3aed;
+            background: #ffffff;
+            box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.1);
+        }
+
+        .input-field::placeholder {
+            color: #94a3b8;
+        }
+
+        .btn-admin {
+            background: linear-gradient(135deg, #7c3aed 0%, #6d28d9 100%);
+            transition: all 0.3s ease;
+        }
+
+        .btn-admin:hover {
+            background: linear-gradient(135deg, #6d28d9 0%, #5b21b6 100%);
+            box-shadow: 0 0 20px rgba(168, 85, 247, 0.8);
+        }
+
+        .floating-books {
+            position: absolute;
+            opacity: 0.1;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0px) rotate(0deg);
+            }
+
+            50% {
+                transform: translateY(-20px) rotate(5deg);
+            }
+        }
+    </style>
+</head>
+
+<body class="library-bg flex items-center justify-center p-2 sm:p-4 min-h-screen">
+
+    <!-- Bagian buat hiasannya nih -->
+    <div class="fixed top-10 left-10 floating-books" style="animation-delay: 0s;">
+        <span class="material-symbols-outlined text-6xl text-purple-600">admin_panel_settings</span>
+    </div>
+    <div class="fixed top-20 right-20 floating-books" style="animation-delay: 2s;">
+        <span class="material-symbols-outlined text-5xl text-purple-600">shield_person</span>
+    </div>
+    <div class="fixed bottom-20 left-20 floating-books" style="animation-delay: 4s;">
+        <span class="material-symbols-outlined text-4xl text-purple-600">security</span>
+    </div>
+
+    <div class="card-panel w-full max-w-5xl rounded-2xl sm:rounded-3xl flex overflow-hidden my-4 sm:my-0">
+
+        <!-- Bagian kiri buat sambutan admin -->
+        <div
+            class="hidden lg:flex w-1/2 bg-gradient-to-br from-purple-500 via-purple-600 to-purple-700 relative flex-col items-center justify-center p-12">
+            <!-- Lingkaran buat pemanisnya -->
+            <div class="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full -translate-y-1/2 translate-x-1/2">
+            </div>
+            <div class="absolute bottom-0 left-0 w-48 h-48 bg-white/10 rounded-full translate-y-1/2 -translate-x-1/2">
+            </div>
+
+            <div class="relative z-10 text-center">
+                <!-- Ikon logonya admin nih -->
+                <div
+                    class="w-24 h-24 bg-gray-900 rounded-2xl flex items-center justify-center mx-auto mb-8 shadow-xl p-2 overflow-hidden">
+                    <img src="assets/img/logo.jpeg" alt="Logo Sekolah" class="w-full h-full object-contain rounded-xl">
+                </div>
+
+                <h1 class="text-4xl font-extrabold text-white mb-3 tracking-tight">
+                    Panel Admin
+                </h1>
+                <h2 class="text-2xl font-semibold text-purple-100 mb-6">SMP PGRI 3</h2>
+
+                <p class="text-purple-100 text-base leading-relaxed max-w-xs mx-auto">
+                    Halaman login khusus administrator untuk mengelola sistem perpustakaan digital.
+                </p>
+
+                <!-- Fitur fiturnya -->
+                <div class="mt-10 flex justify-center gap-6">
+                    <div class="text-center">
+                        <div class="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center mx-auto mb-2">
+                            <span class="material-symbols-outlined text-white">library_books</span>
+                        </div>
+                        <span class="text-xs text-purple-100">Kelola Buku</span>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center mx-auto mb-2">
+                            <span class="material-symbols-outlined text-white">people</span>
+                        </div>
+                        <span class="text-xs text-purple-100">Data Siswa</span>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center mx-auto mb-2">
+                            <span class="material-symbols-outlined text-white">monitoring</span>
+                        </div>
+                        <span class="text-xs text-purple-100">Statistik</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bagian kanan buat isi form login adminnya -->
+        <div class="w-full lg:w-1/2 p-6 sm:p-8 md:p-12 flex flex-col justify-center bg-white overflow-y-auto max-h-[100vh] sm:max-h-none">
+            <div class="max-w-md mx-auto w-full">
+                <!-- Logo di tampilan hape -->
+                <div class="lg:hidden text-center mb-8">
+                    <div
+                        class="w-16 h-16 bg-gray-900 rounded-2xl flex items-center justify-center mx-auto mb-4 p-2 overflow-hidden">
+                        <img src="assets/img/logo.jpeg" alt="Logo Sekolah"
+                            class="w-full h-full object-contain rounded-lg">
+                    </div>
+                    <h1 class="text-xl font-bold text-gray-800">Panel Admin - SMP PGRI 3</h1>
+                </div>
+
+                <!-- Tanda pengenal adminnya -->
+                <div class="flex items-center gap-2 mb-6">
+                    <div class="w-10 h-10 bg-purple-100 rounded-xl flex items-center justify-center">
+                        <span class="material-symbols-outlined text-purple-600">shield_person</span>
+                    </div>
+                    <div>
+                        <h2 class="text-2xl font-bold text-gray-800">Login Admin</h2>
+                        <p class="text-gray-500 text-xs">Masuk dengan akun administrator</p>
+                    </div>
+                </div>
+
+                
+                    <?php if (!empty($error)): ?>
+                    <div class="php-alert-message mb-4 p-4 bg-red-50 border-l-4 border-red-500 rounded-r-xl flex items-start gap-3 transform transition-all duration-300">
+                        <span class="material-symbols-outlined text-red-500 mt-0.5">error</span>
+                        <div class="flex-1">
+                            <h3 class="text-red-800 text-sm font-bold mb-1">Gagal</h3>
+                            <p class="text-red-600 text-sm"><?= htmlspecialchars($error) ?></p>
+                        </div>
+                    </div>
+                    <?php endif; ?>
+                    <?php if (!empty($success)): ?>
+                    <div class="php-alert-message mb-4 p-4 bg-green-50 border-l-4 border-green-500 rounded-r-xl flex items-start gap-3 transform transition-all duration-300">
+                        <span class="material-symbols-outlined text-green-500 mt-0.5">check_circle</span>
+                        <div class="flex-1">
+                            <h3 class="text-green-800 text-sm font-bold mb-1">Berhasil</h3>
+                            <p class="text-green-600 text-sm"><?= htmlspecialchars($success) ?></p>
+                        </div>
+                    </div>
+                    <?php endif; ?>
+
+                    <form method="POST" action="" class="space-y-5">
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">
+                            <span class="flex items-center gap-2">
+                                <span class="material-symbols-outlined text-lg text-purple-500">person</span>
+                                Username Admin
+                            </span>
+                        </label>
+                        <input type="text" name="username" class="input-field w-full px-4 py-3.5 rounded-xl text-sm"
+                            placeholder="Masukkan username admin">
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">
+                            <span class="flex items-center gap-2">
+                                <span class="material-symbols-outlined text-lg text-purple-500">lock</span>
+                                Password
+                            </span>
+                        </label>
+                        <div class="relative">
+                            <input type="password" name="password" id="passwordInput"
+                                class="input-field w-full px-4 py-3.5 pr-12 rounded-xl text-sm"
+                                placeholder="Masukkan password admin">
+                            <button type="button" id="togglePassBtn"
+                                class="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 transition-colors cursor-pointer">
+                                <span class="material-symbols-outlined text-xl" id="eyeIcon">visibility_off</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    
+                    <button type="submit" id="loginBtn"
+                        class="btn-admin w-full py-4 text-white font-bold rounded-xl flex items-center justify-center gap-2 group">
+                        <span id="btnText">Masuk sebagai Admin</span>
+                        <span class="material-symbols-outlined text-lg group-hover:translate-x-1 transition-transform"
+                            id="btnIcon">arrow_forward</span>
+                        <div id="btnSpinner"
+                            class="hidden w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin">
+                        </div>
+                    </button>
+                </form>
+
+                <div class="mt-8 text-center">
+                    <div class="flex flex-row items-center justify-center gap-2 sm:gap-3">
+                        <a href="index.php"
+                            class="flex-1 flex items-center justify-center gap-1.5 sm:gap-2 px-2 sm:px-5 py-2.5 bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white text-[11px] sm:text-sm font-bold rounded-xl shadow-lg shadow-blue-500/25 transition-all duration-300">
+                            <span class="material-symbols-outlined text-base sm:text-lg">person</span>
+                            Login Siswa
+                        </a>
+                        <a href="login_teacher.php"
+                            class="flex-1 flex items-center justify-center gap-1.5 sm:gap-2 px-2 sm:px-5 py-2.5 bg-gradient-to-r from-teal-500 to-teal-600 hover:from-teal-600 hover:to-teal-700 text-white text-[11px] sm:text-sm font-bold rounded-xl shadow-lg shadow-teal-500/25 transition-all duration-300">
+                            <span class="material-symbols-outlined text-base sm:text-lg">school</span>
+                            Login Guru
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Bagian paling bawah -->
+                <div class="mt-10 pt-6 border-t border-gray-100 text-center">
+                    <p class="text-xs text-gray-400">
+                        © 2026 Perpustakaan SMP PGRI 3. All rights reserved.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.querySelector('form').addEventListener('submit', function () {
+            const btn = document.getElementById('loginBtn');
+            const text = document.getElementById('btnText');
+            const icon = document.getElementById('btnIcon');
+            const spinner = document.getElementById('btnSpinner');
+
+            text.innerText = 'Memproses...';
+            icon.classList.add('hidden');
+            spinner.classList.remove('hidden');
+            btn.classList.add('opacity-80', 'cursor-not-allowed');
+        });
+
+        document.getElementById('togglePassBtn').addEventListener('click', function () {
+            const pi = document.getElementById('passwordInput');
+            const icon = document.getElementById('eyeIcon');
+            if (pi.type === 'password') { pi.type = 'text'; icon.innerText = 'visibility'; }
+            else { pi.type = 'password'; icon.innerText = 'visibility_off'; }
+        });
+
+        // Ngilangin pesan error otomatis nih
+        setTimeout(() => {
+            const alerts = document.querySelectorAll('[class*="bg-red-50"]');
+            alerts.forEach(el => {
+                el.style.transition = "opacity 0.5s ease";
+                el.style.opacity = "0";
+                setTimeout(() => el.remove(), 500);
+            });
+        }, 5000);
+    </script>
+</body>
+
+</html>
