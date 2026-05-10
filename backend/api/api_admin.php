@@ -1093,6 +1093,42 @@ switch ($action) {
         }
         break;
 
+    case 'cancel_fine':
+        $denda_id = intval($_POST['denda_id'] ?? 0);
+        if ($denda_id <= 0) {
+            echo json_encode(['success' => false, 'message' => 'Invalid Denda ID']);
+            exit();
+        }
+        try {
+            $conn->beginTransaction();
+
+            // Ambil loan_id dari denda ini
+            $stmt = $conn->prepare("SELECT id_peminjaman FROM denda WHERE id_denda = :id AND status_pembayaran IN ('Belum Lunas', 'Menunggu Konfirmasi')");
+            $stmt->execute([':id' => $denda_id]);
+            $denda = $stmt->fetch(PDO::FETCH_ASSOC);
+
+            if (!$denda) {
+                $conn->rollBack();
+                echo json_encode(['success' => false, 'message' => 'Denda tidak ditemukan atau sudah lunas.']);
+                exit();
+            }
+
+            $loan_id = $denda['id_peminjaman'];
+
+            // Hapus data denda
+            $conn->prepare("DELETE FROM denda WHERE id_denda = :id")->execute([':id' => $denda_id]);
+
+            // Kembalikan status peminjaman ke 'borrowed' (buku masih di tangan peminjam)
+            $conn->prepare("UPDATE loans SET status = 'borrowed' WHERE id = :id AND status = 'Hilang'")->execute([':id' => $loan_id]);
+
+            $conn->commit();
+            echo json_encode(['success' => true, 'message' => 'Denda berhasil dibatalkan. Status peminjaman kembali ke "Dipinjam".']);
+        } catch (PDOException $e) {
+            $conn->rollBack();
+            echo json_encode(['success' => false, 'message' => 'Database error: ' . $e->getMessage()]);
+        }
+        break;
+
     default:
         echo json_encode(['success' => false, 'message' => 'Invalid action']);
 }

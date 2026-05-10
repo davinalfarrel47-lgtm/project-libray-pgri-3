@@ -2615,7 +2615,7 @@ function loadActiveLoans() {
                             <div class="w-10 h-10 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center font-bold text-lg shrink-0">${initial}</div>
                             <div class="flex-1 min-w-0">
                                 <div class="font-bold text-gray-800 text-base truncate" title="${b.user_name}">${b.user_name}</div>
-                                <div class="text-xs text-gray-500 font-mono mt-0.5">${b.user_role === 'teacher' ? 'NIP: ' : 'NISN: '}${b.username}</div>
+                                <div class="text-xs text-gray-500 font-mono mt-0.5">Username: ${b.username}</div>
                             </div>
                         </div>
                         <div class="bg-gray-50 rounded-xl p-3 border border-gray-100 flex-1">
@@ -2697,7 +2697,7 @@ function loadActiveLoans() {
                             <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-green-400 to-green-600 flex items-center justify-center font-bold text-lg text-white shrink-0">${initial}</div>
                             <div class="flex-1 min-w-0">
                                 <div class="font-bold text-gray-800 text-base truncate" title="${r.user_name}">${r.user_name}</div>
-                                <div class="text-xs text-blue-600 font-mono mt-0.5">${r.user_role === 'teacher' ? 'NIP/No' : 'NISN'}: ${r.username}</div>
+                                <div class="text-xs text-blue-600 font-mono mt-0.5">Username: ${r.username}</div>
                                 <div class="text-xs text-gray-500 mt-0.5">${r.user_role === 'teacher' ? 'Guru' : 'Kelas: ' + (r.user_class || '-')}</div>
                             </div>
                         </div>
@@ -2774,7 +2774,7 @@ function loadActiveLoans() {
                             ${avatarHTML}
                             <div class="flex-1 min-w-0">
                                 <div class="font-bold text-gray-800 text-base truncate" title="${s.full_name}">${s.full_name}</div>
-                                <div class="text-xs text-gray-500 font-mono mt-0.5">NISN: ${s.username}</div>
+                                <div class="text-xs text-gray-500 font-mono mt-0.5">Username: ${s.username}</div>
                                 <div class="text-xs text-blue-600 font-medium mt-0.5">Kelas: ${s.class}</div>
                             </div>
                             <div class="shrink-0">
@@ -2870,7 +2870,7 @@ function loadActiveLoans() {
                                 ${avatarHTML}
                                 <div class="flex-1 min-w-0">
                                     <div class="font-bold text-gray-800 text-base truncate" title="${t.full_name}">${t.full_name}</div>
-                                    <div class="text-xs text-gray-500 font-mono mt-0.5">NIP: ${t.username || '-'}</div>
+                                    <div class="text-xs text-gray-500 font-mono mt-0.5">Username: ${t.username || '-'}</div>
                                     <div class="text-xs text-purple-600 font-medium mt-0.5">Mapel: ${t.subject || '-'}</div>
                                 </div>
                             </div>
@@ -2924,7 +2924,7 @@ function loadActiveLoans() {
                             <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-blue-400 to-blue-600 flex items-center justify-center text-white text-xl font-bold shrink-0">${initial}</div>
                             <div class="flex-1 min-w-0">
                                 <div class="font-bold text-gray-800 text-base truncate" title="${s.full_name}">${s.full_name}</div>
-                                <div class="text-xs text-gray-500 font-mono mt-0.5">NISN: ${s.username}</div>
+                                <div class="text-xs text-gray-500 font-mono mt-0.5">Username: ${s.username}</div>
                                 <div class="inline-flex items-center gap-1 mt-1.5 px-2 py-0.5 bg-orange-100 text-orange-700 text-[10px] font-bold rounded-full">
                                     <span class="w-1.5 h-1.5 bg-orange-500 rounded-full animate-pulse"></span> Menunggu Verifikasi
                                 </div>
@@ -3025,7 +3025,7 @@ function loadActiveLoans() {
                                         </div>
                                         <div class="overflow-hidden">
                                             <div class="font-bold text-gray-700 text-sm truncate" title="${s.full_name}">${s.full_name}</div>
-                                            <div class="text-[10px] text-gray-400 mt-0.5">Kelas: ${s.class} | NISN: ${s.username}</div>
+                                            <div class="text-[10px] text-gray-400 mt-0.5">Kelas: ${s.class} | Username: ${s.username}</div>
                                         </div>
                                     </div>
                                     `).join('')}
@@ -3776,8 +3776,13 @@ function loadActiveLoans() {
                         </div>
 
                         <!-- Action -->
-                        <div>
+                        <div class="space-y-2">
                             ${actionHtml}
+                            ${payStatus !== 'Menunggu Konfirmasi' ? `
+                            <button onclick="cancelFine(${f.id_denda})"
+                                class="w-full py-2 rounded-xl bg-white border border-rose-200 text-rose-500 hover:bg-rose-50 transition-colors text-xs font-bold flex items-center justify-center gap-2 mt-1">
+                                <span class="material-symbols-outlined text-sm">undo</span> Batalkan Denda & Pulihkan Status
+                            </button>` : ''}
                         </div>
                     </div>
                 </div>`;
@@ -3835,6 +3840,29 @@ function loadActiveLoans() {
                     }, 'json');
                 },
                 'Konfirmasi',
+                'Tidak'
+            );
+        }
+
+        function cancelFine(dendaId) {
+            showConfirm(
+                'Batalkan Denda',
+                'Batalkan denda ini dan pulihkan status buku ke "Dipinjam"? Tindakan ini tidak dapat dibatalkan.',
+                function() {
+                    $.post('../../../backend/api/api_admin.php', {
+                        action: 'cancel_fine',
+                        denda_id: dendaId
+                    }, (res) => {
+                        if (res.success) {
+                            showAlert('Berhasil!', res.message, 'success');
+                            loadFines();
+                            loadActiveLoans();
+                        } else {
+                            showAlert('Gagal', res.message || 'Terjadi kesalahan.', 'error');
+                        }
+                    }, 'json');
+                },
+                'Ya, Batalkan Denda',
                 'Tidak'
             );
         }

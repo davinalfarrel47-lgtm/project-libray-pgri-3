@@ -12,6 +12,16 @@ if (isset($_SESSION['user_id']) && $_SESSION['user_role'] === 'teacher') {
 require_once '../config/database.php';
 require_once '../backend/includes/logger.php';
 
+// Ambil nomor WA admin dari tabel admins untuk fitur Lupa Sandi
+$adminPhoneStmt = $conn->query("SELECT phone FROM admins LIMIT 1");
+$adminPhoneRow  = $adminPhoneStmt ? $adminPhoneStmt->fetch(PDO::FETCH_ASSOC) : null;
+$adminWaNumber  = $adminPhoneRow && !empty($adminPhoneRow['phone'])
+    ? preg_replace('/[^0-9]/', '', $adminPhoneRow['phone'])
+    : '6281234567890';
+if (substr($adminWaNumber, 0, 1) === '0') {
+    $adminWaNumber = '62' . substr($adminWaNumber, 1);
+}
+
 $error = '';
 $pending = '';
 
@@ -277,10 +287,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         </div>
                     </div>
 
-                    
-                    
+                    <div class="mt-3.5 flex flex-col sm:flex-row sm:justify-between sm:items-center gap-2">
+                        <span class="text-[13px] text-gray-500">Apakah Anda lupa sandi akun?</span>
+                        <a href="#" onclick="forgotPassword(event)" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-teal-50 text-teal-600 hover:bg-teal-100 hover:text-teal-700 text-[13px] font-bold transition-all border border-teal-100/50 w-max">
+                            <span class="material-symbols-outlined text-[16px]">support_agent</span> Lupa Sandi?
+                        </a>
+                    </div>
+
                     <button type="submit" id="loginBtn"
-                        class="btn-primary w-full py-4 text-white font-bold rounded-xl flex items-center justify-center gap-2 group">
+                        class="btn-primary w-full py-4 text-white font-bold rounded-xl flex items-center justify-center gap-2 group mt-4">
                         <span id="btnText">Masuk</span>
                         <span class="material-symbols-outlined text-lg group-hover:translate-x-1 transition-transform"
                             id="btnIcon">arrow_forward</span>
@@ -308,7 +323,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 <!-- Bagian paling bawah -->
                 <div class="mt-10 pt-6 border-t border-gray-100 text-center">
                     <p class="text-xs text-gray-400">
-                        © 2026 Perpustakaan SMP PGRI 3. All rights reserved.
+                        &copy; 2026 Perpustakaan SMP PGRI 3. All rights reserved.
                     </p>
                 </div>
             </div>
@@ -316,6 +331,47 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     </div>
 
     <script>
+        const ADMIN_WA = '<?= $adminWaNumber ?>';
+
+        function forgotPassword(e) {
+            e.preventDefault();
+            const userInput = document.querySelector('input[name="username"]');
+            const username = userInput.value.trim();
+
+            const oldMsg = document.getElementById('forgotPassError');
+            if (oldMsg) oldMsg.remove();
+            userInput.classList.remove('border-red-500', 'ring-2', 'ring-red-200');
+
+            if (!username) {
+                userInput.classList.add('border-red-500', 'ring-2', 'ring-red-200');
+                userInput.focus();
+                const errorDiv = document.createElement('div');
+                errorDiv.id = 'forgotPassError';
+                errorDiv.className = 'text-red-500 text-[11px] font-bold mt-2 flex items-start gap-1 animate-bounce';
+                errorDiv.innerHTML = '<span class="material-symbols-outlined text-[14px]">error</span> <span>Ketik Username atau Email Anda di kolom atas ini dulu, baru klik tombol Lupa Sandi.</span>';
+                userInput.parentNode.appendChild(errorDiv);
+                setTimeout(() => {
+                    if (document.getElementById('forgotPassError')) {
+                        document.getElementById('forgotPassError').remove();
+                        userInput.classList.remove('border-red-500', 'ring-2', 'ring-red-200');
+                    }
+                }, 4000);
+                return;
+            }
+
+            fetch(`../backend/api/api_public.php?action=lookup_user&username=${encodeURIComponent(username)}&type=teacher`)
+                .then(r => r.json())
+                .then(data => {
+                    const namaLengkap = (data.success && data.full_name) ? data.full_name : username;
+                    const message = `Halo Admin Perpustakaan 👋\n\nSaya adalah *Guru* yang lupa sandi akun e-library.\n\n*Nama Lengkap:* ${namaLengkap}\n*Username:* ${username}\n\nMohon bantuannya untuk mereset sandi akun saya. Terima kasih 🙏`;
+                    window.open(`https://wa.me/${ADMIN_WA}?text=${encodeURIComponent(message)}`, '_blank');
+                })
+                .catch(() => {
+                    const message = `Halo Admin Perpustakaan 👋\n\nSaya adalah *Guru* yang lupa sandi akun e-library.\n\n*Username:* ${username}\n\nMohon bantuannya untuk mereset sandi akun saya. Terima kasih 🙏`;
+                    window.open(`https://wa.me/${ADMIN_WA}?text=${encodeURIComponent(message)}`, '_blank');
+                });
+        }
+
         document.querySelector('form').addEventListener('submit', function () {
             const btn = document.getElementById('loginBtn');
             const text = document.getElementById('btnText');

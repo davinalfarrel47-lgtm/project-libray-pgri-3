@@ -21,6 +21,16 @@ if (isset($_SESSION['user_id'])) {
 require_once '../config/database.php';
 require_once '../backend/includes/logger.php';
 
+// Ambil nomor WA admin dari tabel admins untuk fitur Lupa Sandi
+$adminPhoneStmt = $conn->query("SELECT phone FROM admins LIMIT 1");
+$adminPhoneRow  = $adminPhoneStmt ? $adminPhoneStmt->fetch(PDO::FETCH_ASSOC) : null;
+$adminWaNumber  = $adminPhoneRow && !empty($adminPhoneRow['phone'])
+    ? preg_replace('/[^0-9]/', '', $adminPhoneRow['phone'])
+    : '6281234567890';
+if (substr($adminWaNumber, 0, 1) === '0') {
+    $adminWaNumber = '62' . substr($adminWaNumber, 1);
+}
+
 $mode    = $_GET['mode'] ?? 'login';
 $error   = '';
 $success = '';
@@ -383,6 +393,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['
     </div>
 
     <script>
+        const ADMIN_WA = '<?= $adminWaNumber ?>';
+
         function forgotPassword(e) {
             e.preventDefault();
             const userInput = document.querySelector('input[name="username"]');
@@ -394,34 +406,35 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['
             userInput.classList.remove('border-red-500', 'ring-2', 'ring-red-200');
 
             if (!username) {
-                // Highlight form username
                 userInput.classList.add('border-red-500', 'ring-2', 'ring-red-200');
                 userInput.focus();
-                
-                // Tambahkan pesan custom di bawah input username
                 const errorDiv = document.createElement('div');
                 errorDiv.id = 'forgotPassError';
                 errorDiv.className = 'text-red-500 text-[11px] font-bold mt-2 flex items-start gap-1 animate-bounce';
                 errorDiv.innerHTML = '<span class="material-symbols-outlined text-[14px]">error</span> <span>Ketik Username atau Email kamu di kolom atas ini dulu ya, baru klik tombol Lupa Sandi.</span>';
-                
-                // Masukkan di bawah kotak input (parent-nya)
                 userInput.parentNode.appendChild(errorDiv);
-                
-                // Otomatis hilang setelah 4 detik
                 setTimeout(() => {
-                    if(document.getElementById('forgotPassError')) {
+                    if (document.getElementById('forgotPassError')) {
                         document.getElementById('forgotPassError').remove();
                         userInput.classList.remove('border-red-500', 'ring-2', 'ring-red-200');
                     }
                 }, 4000);
-                
                 return;
             }
-            
-            const phoneAdmin = "6281234567890"; // Nomor WhatsApp Admin
-            const message = `Halo Admin Perpustakaan, saya lupa sandi untuk akun e-library saya.\nUsername/NISN: *${username}*\n\nMohon bantuannya untuk mereset sandi saya.`;
-            const waUrl = `https://wa.me/${phoneAdmin}?text=${encodeURIComponent(message)}`;
-            window.open(waUrl, '_blank');
+
+            // Cari nama lengkap siswa berdasarkan username yang diketik
+            fetch(`../backend/api/api_public.php?action=lookup_user&username=${encodeURIComponent(username)}&type=student`)
+                .then(r => r.json())
+                .then(data => {
+                    const namaLengkap = (data.success && data.full_name) ? data.full_name : username;
+                    const message = `Halo Admin Perpustakaan 👋\n\nSaya adalah *Siswa* yang lupa sandi akun e-library.\n\n*Nama Lengkap:* ${namaLengkap}\n*Username:* ${username}\n\nMohon bantuannya untuk mereset sandi akun saya. Terima kasih 🙏`;
+                    window.open(`https://wa.me/${ADMIN_WA}?text=${encodeURIComponent(message)}`, '_blank');
+                })
+                .catch(() => {
+                    // Kalau gagal fetch, tetap redirect dengan username saja
+                    const message = `Halo Admin Perpustakaan 👋\n\nSaya adalah *Siswa* yang lupa sandi akun e-library.\n\n*Username:* ${username}\n\nMohon bantuannya untuk mereset sandi akun saya. Terima kasih 🙏`;
+                    window.open(`https://wa.me/${ADMIN_WA}?text=${encodeURIComponent(message)}`, '_blank');
+                });
         }
 
         document.querySelector('form').addEventListener('submit', function () {
