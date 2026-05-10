@@ -1,5 +1,13 @@
 <?php
 session_start();
+require_once '../../config/database.php';
+require_once 'logger.php';
+
+// Log the logout action before destroying session
+if (isset($_SESSION['user_id'])) {
+    logActivity($conn, $_SESSION['user_id'], $_SESSION['user_role'] ?? 'unknown', $_SESSION['user_name'] ?? 'Unknown', 'Logout', 'User logged out');
+}
+
 session_unset();
 session_destroy();
 // Redirect ke halaman login setelah logout

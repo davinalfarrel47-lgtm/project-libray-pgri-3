@@ -36,4 +36,31 @@ try {
 } catch (Exception $e) {
     // Abaikan jika kolom sudah ada
 }
+
+// Tambah kolom harga_buku di tabel books untuk fitur buku hilang
+try {
+    $conn->exec("ALTER TABLE books ADD COLUMN IF NOT EXISTS harga_buku DECIMAL(10,2) DEFAULT 0");
+} catch (Exception $e) {}
+
+// Buat tabel denda jika belum ada
+try {
+    $conn->exec("CREATE TABLE IF NOT EXISTS denda (
+        id_denda INT AUTO_INCREMENT PRIMARY KEY,
+        id_peminjaman INT NOT NULL,
+        jumlah_denda DECIMAL(10,2) NOT NULL,
+        status_pembayaran ENUM('Belum Lunas', 'Lunas') DEFAULT 'Belum Lunas',
+        tgl_denda TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+        FOREIGN KEY (id_peminjaman) REFERENCES loans(id) ON DELETE CASCADE
+    )");
+} catch (Exception $e) {}
+
+// Update enum status di tabel loans untuk menampung status 'Hilang'
+try {
+    $conn->exec("ALTER TABLE loans MODIFY COLUMN status ENUM('pending', 'borrowed', 'returned', 'rejected', 'overdue', 'pending_return', 'Hilang') DEFAULT 'pending'");
+} catch (Exception $e) {}
+
+// Update enum status_pembayaran di tabel denda untuk menampung status 'Menunggu Konfirmasi'
+try {
+    $conn->exec("ALTER TABLE denda MODIFY COLUMN status_pembayaran ENUM('Belum Lunas', 'Menunggu Konfirmasi', 'Lunas') DEFAULT 'Belum Lunas'");
+} catch (Exception $e) {}
 ?>

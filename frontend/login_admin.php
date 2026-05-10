@@ -10,6 +10,7 @@ if (isset($_SESSION['user_id']) && $_SESSION['user_role'] === 'admin') {
 }
 
 require_once '../config/database.php';
+require_once '../backend/includes/logger.php';
 
 $error = '';
 
@@ -27,6 +28,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $_SESSION['user_name'] = $admin['full_name'];
             $_SESSION['user_role'] = 'admin';
             $_SESSION['identifier'] = $admin['username'];
+            logActivity($conn, $admin['id'], 'admin', $admin['full_name'], 'Login', 'Admin login berhasil');
             header("Location: pages/admin/admin.php");
             exit();
         } else {

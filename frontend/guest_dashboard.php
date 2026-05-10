@@ -159,9 +159,9 @@ $books = $stmt->fetchAll(PDO::FETCH_ASSOC);
                 <p class="text-gray-500 mt-2 text-sm max-w-md mx-auto">Belum ada buku yang tersedia saat ini. Silakan cek kembali nanti.</p>
             </div>
         <?php else: ?>
-            <div id="booksGrid" class="flex overflow-x-auto sm:grid sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 sm:gap-6 pb-10 snap-x snap-mandatory hide-scrollbar">
+            <div id="booksGrid" class="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-5 gap-3 sm:gap-6 pb-10">
                 <?php foreach ($books as $book): ?>
-                    <div class="book-card bg-white rounded-xl overflow-hidden hover:shadow-lg hover:-translate-y-1 transition-all duration-300 border border-gray-100 group cursor-pointer flex flex-col h-full w-[160px] min-w-[160px] sm:w-auto sm:min-w-0 snap-start shrink-0"
+                    <div class="book-card bg-white rounded-xl overflow-hidden hover:shadow-lg hover:-translate-y-1 transition-all duration-300 border border-gray-100 group cursor-pointer flex flex-col h-full"
                         data-title="<?php echo strtolower(htmlspecialchars($book['title'])); ?>"
                         onclick="window.location.href='guest_detailbuku.php?id=<?php echo $book['id']; ?>'">
 
@@ -183,11 +183,11 @@ $books = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
                             <!-- Kategori dan Label -->
                             <div class="absolute top-2 right-2 flex flex-col gap-1 items-end">
-                                <span class="px-2 py-1 bg-white/90 backdrop-blur-sm shadow-sm rounded-lg text-[10px] font-bold text-gray-700 uppercase tracking-wide border border-gray-100">
+                                <span class="px-1.5 py-0.5 sm:px-2 sm:py-1 bg-white/90 backdrop-blur-sm shadow-sm rounded-md sm:rounded-lg text-[8px] sm:text-[10px] font-bold text-gray-700 uppercase tracking-wide border border-gray-100">
                                     <?php echo htmlspecialchars($book['category'] ?: 'Umum'); ?>
                                 </span>
                                 <?php if ($book['stock'] <= 0): ?>
-                                    <span class="px-2 py-1 bg-red-500/90 backdrop-blur-sm shadow-sm rounded-lg text-[10px] font-bold text-white uppercase tracking-wide">
+                                    <span class="px-1.5 py-0.5 sm:px-2 sm:py-1 bg-red-500/90 backdrop-blur-sm shadow-sm rounded-md sm:rounded-lg text-[8px] sm:text-[10px] font-bold text-white uppercase tracking-wide">
                                         Stok Habis
                                     </span>
                                 <?php endif; ?>
@@ -202,19 +202,19 @@ $books = $stmt->fetchAll(PDO::FETCH_ASSOC);
                         </div>
 
                         <!-- Info Bukunya -->
-                        <div class="p-4 flex flex-col flex-1">
-                            <h3 class="text-sm font-bold text-gray-800 line-clamp-2 mb-1 group-hover:text-blue-600 transition-colors"
+                        <div class="p-2.5 sm:p-4 flex flex-col flex-1">
+                            <h3 class="text-xs sm:text-sm font-bold text-gray-800 line-clamp-2 mb-1 group-hover:text-blue-600 transition-colors"
                                 title="<?php echo htmlspecialchars($book['title']); ?>">
                                 <?php echo htmlspecialchars($book['title']); ?>
                             </h3>
                             <div class="mt-auto pt-3 border-t border-gray-50 flex items-center justify-between">
                                 <span></span>
                                 <?php if ($book['stock'] > 0): ?>
-                                    <span class="text-[10px] font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full">
+                                    <span class="text-[8px] sm:text-[10px] font-bold text-emerald-600 bg-emerald-50 px-1.5 sm:px-2 py-0.5 rounded-full">
                                         Tersedia: <?php echo $book['stock']; ?>
                                     </span>
                                 <?php else: ?>
-                                    <span class="text-[10px] font-bold text-red-500 bg-red-50 px-2 py-0.5 rounded-full">
+                                    <span class="text-[8px] sm:text-[10px] font-bold text-red-500 bg-red-50 px-1.5 sm:px-2 py-0.5 rounded-full">
                                         Kosong
                                     </span>
                                 <?php endif; ?>

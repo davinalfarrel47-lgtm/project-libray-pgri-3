@@ -18,6 +18,7 @@ switch ($action) {
         $category = trim($_POST['category'] ?? '');
         $description = trim($_POST['description'] ?? '');
         $stock = intval($_POST['stock'] ?? 1);
+        $harga_buku = floatval($_POST['harga_buku'] ?? 0);
 
         if (empty($title)) {
             echo json_encode(['success' => false, 'message' => 'Title is required']);
@@ -45,13 +46,14 @@ switch ($action) {
         }
 
         try {
-            $stmt = $conn->prepare("INSERT INTO books (title, category, description, stock, cover_image) VALUES (:title, :category, :description, :stock, :cover)");
+            $stmt = $conn->prepare("INSERT INTO books (title, category, description, stock, cover_image, harga_buku) VALUES (:title, :category, :description, :stock, :cover, :harga)");
             $stmt->execute([
                 ':title' => $title,
                 ':category' => $category,
                 ':description' => $description,
                 ':stock' => $stock,
-                ':cover' => $cover_image
+                ':cover' => $cover_image,
+                ':harga' => $harga_buku
             ]);
             echo json_encode(['success' => true, 'message' => 'Book added successfully', 'id' => $conn->lastInsertId()]);
         } catch (PDOException $e) {
@@ -173,6 +175,7 @@ switch ($action) {
         $category = trim($_POST['category'] ?? '');
         $description = trim($_POST['description'] ?? '');
         $stock = intval($_POST['stock'] ?? 0);
+        $harga_buku = floatval($_POST['harga_buku'] ?? 0);
 
         if ($id <= 0 || empty($title)) {
             echo json_encode(['success' => false, 'message' => 'Valid ID and Title are required']);
@@ -200,12 +203,13 @@ switch ($action) {
         }
 
         try {
-            $query = "UPDATE books SET title = :title, category = :category, description = :description, stock = :stock";
+            $query = "UPDATE books SET title = :title, category = :category, description = :description, stock = :stock, harga_buku = :harga";
             $params = [
                 ':title' => $title,
                 ':category' => $category,
                 ':description' => $description,
                 ':stock' => $stock,
+                ':harga' => $harga_buku,
                 ':id' => $id
             ];
 
@@ -387,7 +391,7 @@ switch ($action) {
 
     case 'get_teachers':
         try {
-            $stmt = $conn->query("SELECT id, username, full_name, email, phone, subject, gender, created_at, password, is_approved, last_active, IF(last_active >= NOW() - INTERVAL 5 MINUTE, 1, 0) as is_online FROM teachers ORDER BY is_approved ASC, created_at DESC");
+            $stmt = $conn->query("SELECT id, username, full_name, email, phone, subject, gender, created_at, password, is_approved, last_active, IF(last_active >= NOW() - INTERVAL 5 MINUTE, 1, 0) as is_online, avatar FROM teachers ORDER BY is_approved ASC, created_at DESC");
             $teachers = $stmt->fetchAll(PDO::FETCH_ASSOC);
             echo json_encode(['success' => true, 'teachers' => $teachers]);
         } catch (PDOException $e) {
@@ -585,7 +589,7 @@ switch ($action) {
 
     case 'get_students':
         try {
-            $stmt = $conn->query("SELECT id, username, full_name, email, phone, class, gender, created_at, password, last_active, IF(last_active >= NOW() - INTERVAL 5 MINUTE, 1, 0) as is_online FROM users WHERE role = 'student' ORDER BY created_at DESC");
+            $stmt = $conn->query("SELECT id, username, full_name, email, phone, class, gender, created_at, password, last_active, IF(last_active >= NOW() - INTERVAL 5 MINUTE, 1, 0) as is_online, avatar FROM users WHERE role = 'student' ORDER BY created_at DESC");
             $students = $stmt->fetchAll(PDO::FETCH_ASSOC);
             echo json_encode(['success' => true, 'students' => $students]);
         } catch (PDOException $e) {
@@ -922,6 +926,170 @@ switch ($action) {
             }
         } else {
             echo json_encode(['success' => false, 'message' => 'No file uploaded or upload error']);
+        }
+        break;
+
+    case 'report_lost_book':
+        $loan_id = intval($_POST['loan_id'] ?? 0);
+        if ($loan_id <= 0) {
+            echo json_encode(['success' => false, 'message' => 'Invalid Loan ID']);
+            exit();
+        }
+
+        try {
+            $conn->beginTransaction();
+
+            $stmt = $conn->prepare(
+                "SELECT b.id as book_id, b.harga_buku FROM loans l 
+                 JOIN books b ON l.book_id = b.id 
+                 WHERE l.id = :id AND l.status = 'borrowed'"
+            );
+            $stmt->execute([':id' => $loan_id]);
+            $loanData = $stmt->fetch(PDO::FETCH_ASSOC);
+
+            if (!$loanData) {
+                $conn->rollBack();
+                echo json_encode(['success' => false, 'message' => 'Data peminjaman tidak ditemukan atau status bukan dipinjam.']);
+                exit();
+            }
+
+            $stmt = $conn->prepare("UPDATE loans SET status = 'Hilang' WHERE id = :id");
+            $stmt->execute([':id' => $loan_id]);
+
+            $jumlah_denda = $loanData['harga_buku'] > 0 ? $loanData['harga_buku'] : 0;
+            $stmt = $conn->prepare(
+                "INSERT INTO denda (id_peminjaman, jumlah_denda, status_pembayaran, tgl_denda) 
+                 VALUES (:loan_id, :jumlah, 'Belum Lunas', CURDATE())"
+            );
+            $stmt->execute([
+                ':loan_id' => $loan_id,
+                ':jumlah'  => $jumlah_denda
+            ]);
+
+            $conn->commit();
+            echo json_encode(['success' => true, 'message' => 'Buku berhasil dilaporkan hilang dan denda telah dicatat.']);
+        } catch (PDOException $e) {
+            $conn->rollBack();
+            echo json_encode(['success' => false, 'message' => 'Database error: ' . $e->getMessage()]);
+        }
+        break;
+
+    case 'update_fine_amount':
+        $denda_id = intval($_POST['denda_id'] ?? 0);
+        $amount = intval($_POST['amount'] ?? 0);
+        
+        if ($denda_id <= 0 || $amount < 0) {
+            echo json_encode(['success' => false, 'message' => 'Data tidak valid.']);
+            exit();
+        }
+        
+        try {
+            $stmt = $conn->prepare("UPDATE denda SET jumlah_denda = :amount WHERE id_denda = :id AND status_pembayaran = 'Belum Lunas'");
+            $stmt->execute([':amount' => $amount, ':id' => $denda_id]);
+            
+            if ($stmt->rowCount() > 0) {
+                logActivity($conn, $user_id, $user_role, $user_name, 'Ubah Denda', "Denda ID: $denda_id, Nominal: $amount");
+                echo json_encode(['success' => true, 'message' => 'Nominal denda berhasil diperbarui.']);
+            } else {
+                echo json_encode(['success' => false, 'message' => 'Denda tidak ditemukan atau sudah lunas.']);
+            }
+        } catch (PDOException $e) {
+            echo json_encode(['success' => false, 'message' => 'Database error: ' . $e->getMessage()]);
+        }
+        break;
+
+    case 'pay_fine':
+        $denda_id = intval($_POST['denda_id'] ?? 0);
+        if ($denda_id <= 0) {
+            echo json_encode(['success' => false, 'message' => 'Invalid Denda ID']);
+            exit();
+        }
+
+        try {
+            $stmt = $conn->prepare("UPDATE denda SET status_pembayaran = 'Lunas' WHERE id_denda = :id");
+            $stmt->execute([':id' => $denda_id]);
+            echo json_encode(['success' => true, 'message' => 'Denda berhasil dilunasi.']);
+        } catch (PDOException $e) {
+            echo json_encode(['success' => false, 'message' => 'Database error: ' . $e->getMessage()]);
+        }
+        break;
+
+    case 'get_fines':
+        try {
+            $stmt = $conn->query("
+                SELECT d.id_denda, d.id_peminjaman as loan_id, d.jumlah_denda, d.status_pembayaran, d.tgl_denda,
+                       b.title as book_title,
+                       u.id as user_id, u.full_name as user_name, u.username as user_nisn, u.class as user_class, 'student' as user_role
+                FROM denda d
+                JOIN loans l ON d.id_peminjaman = l.id
+                JOIN books b ON l.book_id = b.id
+                JOIN users u ON l.user_id = u.id
+                WHERE l.user_type = 'student'
+                  AND d.status_pembayaran != 'Lunas'
+
+                UNION ALL
+
+                SELECT d.id_denda, d.id_peminjaman as loan_id, d.jumlah_denda, d.status_pembayaran, d.tgl_denda,
+                       b.title as book_title,
+                       t.id as user_id, t.full_name as user_name, t.username as user_nisn, t.subject as user_class, 'teacher' as user_role
+                FROM denda d
+                JOIN loans l ON d.id_peminjaman = l.id
+                JOIN books b ON l.book_id = b.id
+                JOIN teachers t ON l.user_id = t.id
+                WHERE l.user_type = 'teacher'
+                  AND d.status_pembayaran != 'Lunas'
+
+                ORDER BY status_pembayaran DESC, tgl_denda DESC
+            ");
+            $fines = $stmt->fetchAll(PDO::FETCH_ASSOC);
+            echo json_encode(['success' => true, 'fines' => $fines]);
+        } catch (PDOException $e) {
+            echo json_encode(['success' => false, 'message' => 'Database error: ' . $e->getMessage()]);
+        }
+        break;
+
+    case 'admin_confirm_payment':
+        $denda_id = intval($_POST['denda_id'] ?? 0);
+        if ($denda_id <= 0) {
+            echo json_encode(['success' => false, 'message' => 'Invalid Denda ID']);
+            exit();
+        }
+        try {
+            $conn->beginTransaction();
+
+            $stmt = $conn->prepare("SELECT id_peminjaman FROM denda WHERE id_denda = :id AND status_pembayaran = 'Menunggu Konfirmasi'");
+            $stmt->execute([':id' => $denda_id]);
+            $denda = $stmt->fetch(PDO::FETCH_ASSOC);
+            if (!$denda) {
+                $conn->rollBack();
+                echo json_encode(['success' => false, 'message' => 'Denda tidak ditemukan atau belum dikonfirmasi siswa.']);
+                exit();
+            }
+
+            // Update denda status to Lunas
+            $conn->prepare("UPDATE denda SET status_pembayaran = 'Lunas' WHERE id_denda = :id")
+                 ->execute([':id' => $denda_id]);
+
+            // Retrieve book_id from loans to update stock
+            $stmt = $conn->prepare("SELECT book_id FROM loans WHERE id = :id");
+            $stmt->execute([':id' => $denda['id_peminjaman']]);
+            $loan = $stmt->fetch(PDO::FETCH_ASSOC);
+
+            if ($loan) {
+                // Mark loan as returned
+                $conn->prepare("UPDATE loans SET status = 'returned', actual_return_date = CURDATE() WHERE id = :id")
+                     ->execute([':id' => $denda['id_peminjaman']]);
+
+                // Increment book stock
+                $conn->prepare("UPDATE books SET stock = stock + 1 WHERE id = :id")
+                     ->execute([':id' => $loan['book_id']]);
+            }
+
+            $conn->commit();
+            echo json_encode(['success' => true, 'message' => 'Pembayaran denda berhasil dikonfirmasi. Kasus buku hilang selesai dan stok telah diperbarui.']);
+        } catch (PDOException $e) {
+            $conn->rollBack();
+            echo json_encode(['success' => false, 'message' => 'Database error: ' . $e->getMessage()]);
         }
         break;
 

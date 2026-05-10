@@ -1,6 +1,7 @@
 <?php
 session_start();
 require_once '../../config/database.php';
+require_once '../includes/logger.php';
 
 header('Content-Type: application/json');
 
@@ -112,6 +113,7 @@ switch ($action) {
             // 4. Deduct stock
             $conn->prepare("UPDATE books SET stock = stock - 1 WHERE id = :id")->execute([':id' => $book_id]);
 
+            logActivity($conn, $user_id, $user_type, $_SESSION['user_name'] ?? 'Unknown', 'Ajukan Peminjaman', "Buku: {$book['title']}");
             echo json_encode(['success' => true, 'message' => 'Loan request submitted']);
         } catch (PDOException $e) {
             echo json_encode(['success' => false, 'message' => 'Database error: ' . $e->getMessage()]);
@@ -124,11 +126,16 @@ switch ($action) {
     case 'get_my_loans':
         try {
             $stmt = $conn->prepare(
-                "SELECT l.*, b.title, b.category, b.description, b.cover_image
+                "SELECT l.*, b.title, b.category, b.description, b.cover_image,
+                        d.id_denda, d.jumlah_denda, d.status_pembayaran
                  FROM loans l
                  JOIN books b ON l.book_id = b.id
+                 LEFT JOIN denda d ON d.id_peminjaman = l.id
                  WHERE l.user_id = :uid AND l.user_type = :utype
-                   AND l.status IN ('pending','borrowed','pending_return')
+                   AND (
+                     l.status IN ('pending','borrowed','pending_return', 'Hilang', 'hilang')
+                     OR d.status_pembayaran IN ('Belum Lunas','Menunggu Konfirmasi')
+                   )
                  ORDER BY l.borrow_date DESC"
             );
             $stmt->execute([':uid' => $user_id, ':utype' => $user_type]);
@@ -163,6 +170,7 @@ switch ($action) {
             $conn->prepare("DELETE FROM loans WHERE id = :id")->execute([':id' => $loan_id]);
             $conn->prepare("UPDATE books SET stock = stock + 1 WHERE id = :id")->execute([':id' => $loan['book_id']]);
 
+            logActivity($conn, $user_id, $user_type, $_SESSION['user_name'] ?? 'Unknown', 'Batalkan Peminjaman', "Loan ID: $loan_id");
             echo json_encode(['success' => true, 'message' => 'Request cancelled']);
         } catch (PDOException $e) {
             echo json_encode(['success' => false, 'message' => 'Database error']);
@@ -199,9 +207,100 @@ switch ($action) {
             }
 
             $conn->prepare("UPDATE loans SET status = 'pending_return' WHERE id = :id")->execute([':id' => $loan_id]);
+            logActivity($conn, $user_id, $user_type, $_SESSION['user_name'] ?? 'Unknown', 'Ajukan Pengembalian', "Loan ID: $loan_id");
             echo json_encode(['success' => true, 'message' => 'Request pengembalian berhasil dikirim. Tunggu konfirmasi admin.']);
         } catch (PDOException $e) {
             echo json_encode(['success' => false, 'message' => 'Database error']);
+        }
+        break;
+
+    case 'report_lost_student':
+        $loan_id = intval($_POST['loan_id'] ?? 0);
+        if ($loan_id <= 0) {
+            echo json_encode(['success' => false, 'message' => 'Invalid loan ID']);
+            exit();
+        }
+        try {
+            $stmt = $conn->prepare(
+                "SELECT b.id as book_id, l.status FROM loans l JOIN books b ON l.book_id = b.id WHERE l.id = :id AND l.user_id = :uid AND l.user_type = :utype"
+            );
+            $stmt->execute([':id' => $loan_id, ':uid' => $user_id, ':utype' => $user_type]);
+            $loan = $stmt->fetch(PDO::FETCH_ASSOC);
+
+            if (!$loan) {
+                echo json_encode(['success' => false, 'message' => 'Peminjaman tidak ditemukan']);
+                exit();
+            }
+            if ($loan['status'] !== 'borrowed' && $loan['status'] !== 'pending_return') {
+                echo json_encode(['success' => false, 'message' => 'Hanya buku yang sedang dipinjam yang dapat dilaporkan hilang']);
+                exit();
+            }
+
+            $conn->beginTransaction();
+
+            // Update loan status to Hilang
+            $conn->prepare("UPDATE loans SET status = 'Hilang' WHERE id = :id")->execute([':id' => $loan_id]);
+
+            // Create denda with jumlah_denda = 0 — admin will set the actual fine amount
+            $stmt = $conn->prepare(
+                "INSERT INTO denda (id_peminjaman, jumlah_denda, status_pembayaran, tgl_denda)
+                 VALUES (:loan_id, 0, 'Belum Lunas', CURDATE())"
+            );
+            $stmt->execute([':loan_id' => $loan_id]);
+
+            $conn->commit();
+
+            logActivity($conn, $user_id, $user_type, $_SESSION['user_name'] ?? 'Unknown', 'Lapor Buku Hilang', "Loan ID: $loan_id");
+            echo json_encode(['success' => true, 'message' => 'Buku berhasil dilaporkan hilang. Admin akan menetapkan denda, silakan hubungi perpustakaan.']);
+        } catch (PDOException $e) {
+            if ($conn->inTransaction()) {
+                $conn->rollBack();
+            }
+            echo json_encode(['success' => false, 'message' => 'Database error: ' . $e->getMessage()]);
+        }
+        break;
+
+    // ----------------------------------------------------------------
+    // STUDENT CONFIRM FINE PAYMENT
+    // ----------------------------------------------------------------
+    case 'student_confirm_payment':
+        $loan_id = intval($_POST['loan_id'] ?? 0);
+        if ($loan_id <= 0) {
+            echo json_encode(['success' => false, 'message' => 'Invalid loan ID']);
+            exit();
+        }
+        try {
+            // Verify loan belongs to user and is Hilang
+            $stmt = $conn->prepare(
+                "SELECT l.id FROM loans l WHERE l.id = :id AND l.user_id = :uid AND l.user_type = :utype"
+            );
+            $stmt->execute([':id' => $loan_id, ':uid' => $user_id, ':utype' => $user_type]);
+            if (!$stmt->fetch()) {
+                echo json_encode(['success' => false, 'message' => 'Peminjaman tidak ditemukan.']);
+                exit();
+            }
+
+            // Verify denda exists with jumlah > 0 and status Belum Lunas
+            $stmt = $conn->prepare(
+                "SELECT id_denda, jumlah_denda FROM denda WHERE id_peminjaman = :loan_id AND status_pembayaran = 'Belum Lunas' AND jumlah_denda > 0"
+            );
+            $stmt->execute([':loan_id' => $loan_id]);
+            $denda = $stmt->fetch(PDO::FETCH_ASSOC);
+
+            if (!$denda) {
+                echo json_encode(['success' => false, 'message' => 'Denda belum ditetapkan oleh admin atau sudah dalam proses konfirmasi.']);
+                exit();
+            }
+
+            // Update denda status to Menunggu Konfirmasi
+            $conn->prepare(
+                "UPDATE denda SET status_pembayaran = 'Menunggu Konfirmasi' WHERE id_denda = :id"
+            )->execute([':id' => $denda['id_denda']]);
+
+            logActivity($conn, $user_id, $user_type, $_SESSION['user_name'] ?? 'Unknown', 'Konfirmasi Bayar Denda', "Loan ID: $loan_id, Denda: Rp " . number_format($denda['jumlah_denda'], 0, ',', '.'));
+            echo json_encode(['success' => true, 'message' => 'Konfirmasi pembayaran berhasil dikirim. Menunggu verifikasi admin.']);
+        } catch (PDOException $e) {
+            echo json_encode(['success' => false, 'message' => 'Database error: ' . $e->getMessage()]);
         }
         break;
 

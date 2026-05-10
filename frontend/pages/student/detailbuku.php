@@ -161,35 +161,35 @@ $existingLoan = $checkStmt->fetch(PDO::FETCH_ASSOC);
                                     <span class="material-symbols-outlined">folder_open</span> Cek Peminjaman Saya
                                 </a>
                             <?php elseif ($book['stock'] > 0): ?>
-                                <div class="flex items-end gap-4 mb-4">
-                                    <div class="flex-1">
-                                        <label class="block text-xs font-bold text-gray-500 uppercase mb-2">Durasi
-                                            Peminjaman</label>
+                                <div class="grid grid-cols-2 gap-3 mb-4">
+                                    <div class="flex flex-col">
+                                        <label class="block text-[10px] sm:text-xs font-bold text-gray-500 uppercase mb-1.5">Durasi
+                                            Pinjam</label>
                                         <div class="relative">
                                             <select id="loanDuration"
-                                                class="w-full appearance-none bg-gray-50 border border-gray-200 text-gray-700 py-3 px-4 pr-8 rounded-xl leading-tight focus:outline-none focus:bg-white focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all font-medium text-sm">
+                                                class="w-full appearance-none bg-gray-50 border border-gray-200 text-gray-700 py-2 sm:py-3 px-3 pr-8 rounded-lg sm:rounded-xl focus:outline-none focus:bg-white focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all font-medium text-xs sm:text-sm">
                                                 <?php for($i=1; $i<=14; $i++): ?>
-                                                    <option value="<?= $i ?>" <?= $i==7 ? 'selected' : '' ?>><?= $i ?> Hari <?= $i==7 ? '(Standar)' : ($i==14 ? '(Maksimal)' : '') ?></option>
+                                                    <option value="<?= $i ?>" <?= $i==7 ? 'selected' : '' ?>><?= $i ?> Hari</option>
                                                 <?php endfor; ?>
                                             </select>
                                             <div
-                                                class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-gray-500">
-                                                <span class="material-symbols-outlined">expand_more</span>
+                                                class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 sm:px-4 text-gray-500">
+                                                <span class="material-symbols-outlined text-sm sm:text-base">expand_more</span>
                                             </div>
                                         </div>
                                     </div>
-                                    <div class="flex-1">
-                                        <label class="block text-xs font-bold text-gray-500 uppercase mb-2">Jam Pengembalian</label>
+                                    <div class="flex flex-col">
+                                        <label class="block text-[10px] sm:text-xs font-bold text-gray-500 uppercase mb-1.5">Jam Kembali</label>
                                         <div class="relative">
                                             <input type="time" id="returnTime" value="12:00" required
-                                                class="w-full bg-gray-50 border border-gray-200 text-gray-700 py-3 px-4 rounded-xl leading-tight focus:outline-none focus:bg-white focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all font-medium text-sm">
+                                                class="w-full bg-gray-50 border border-gray-200 text-gray-700 py-2 sm:py-3 px-3 rounded-lg sm:rounded-xl focus:outline-none focus:bg-white focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all font-medium text-xs sm:text-sm">
                                         </div>
                                     </div>
-                                    <button onclick="confirmBorrow(<?php echo $book['id']; ?>)"
-                                        class="flex-[2] py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl shadow-md shadow-blue-200 transition-all flex items-center justify-center gap-2 transform hover:-translate-y-0.5">
-                                        <span class="material-symbols-outlined">bookmark_add</span> Pinjam Buku Ini
-                                    </button>
                                 </div>
+                                <button onclick="confirmBorrow(<?php echo $book['id']; ?>)"
+                                    class="w-full py-3.5 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl shadow-md shadow-blue-200 transition-all flex items-center justify-center gap-2 transform hover:-translate-y-0.5 mb-4">
+                                    <span class="material-symbols-outlined">bookmark_add</span> Pinjam Buku Ini
+                                </button>
                                 <p class="text-xs text-gray-400 text-center flex items-center justify-center gap-1">
                                     <span class="material-symbols-outlined text-[14px]">info</span> Pastikan mengembalikan
                                     buku tepat waktu.

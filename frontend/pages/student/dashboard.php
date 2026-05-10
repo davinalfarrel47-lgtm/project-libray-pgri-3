@@ -179,6 +179,50 @@ if (!empty($adminPhone)) {
                 </div>
             <?php endif; ?>
 
+            <!-- Bagian Denda Buku Hilang -->
+            <?php if (!empty($fines)): ?>
+                <div class="mb-10">
+                    <div class="flex items-center gap-2 mb-4">
+                        <span class="material-symbols-outlined text-red-500">payments</span>
+                        <h3 class="text-xl font-bold text-gray-800">Denda Buku Hilang</h3>
+                    </div>
+                    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse min-w-[600px]">
+                                <thead>
+                                    <tr class="bg-gray-50 border-b border-gray-100">
+                                        <th class="p-4 text-sm font-semibold text-gray-600">Nama Buku</th>
+                                        <th class="p-4 text-sm font-semibold text-gray-600">Tanggal Lapor</th>
+                                        <th class="p-4 text-sm font-semibold text-gray-600">Nominal Denda</th>
+                                        <th class="p-4 text-sm font-semibold text-gray-600">Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <?php foreach ($fines as $fine): ?>
+                                        <tr class="border-b border-gray-50 hover:bg-gray-50 transition-colors">
+                                            <td class="p-4 text-sm text-gray-800 font-medium whitespace-nowrap overflow-hidden text-ellipsis max-w-xs" title="<?php echo htmlspecialchars($fine['title']); ?>"><?php echo htmlspecialchars($fine['title']); ?></td>
+                                            <td class="p-4 text-sm text-gray-500 whitespace-nowrap"><?php echo htmlspecialchars(date('d M Y', strtotime($fine['tgl_denda']))); ?></td>
+                                            <td class="p-4 text-sm font-bold text-gray-800 whitespace-nowrap">Rp <?php echo number_format($fine['jumlah_denda'], 0, ',', '.'); ?></td>
+                                            <td class="p-4 text-sm whitespace-nowrap">
+                                                <?php if ($fine['status_pembayaran'] == 'Lunas'): ?>
+                                                    <span class="bg-green-100 text-green-700 px-3 py-1.5 rounded-full text-xs font-semibold flex items-center gap-1 w-max">
+                                                        <span class="material-symbols-outlined text-[14px]">check_circle</span> Lunas
+                                                    </span>
+                                                <?php else: ?>
+                                                    <span class="bg-red-100 text-red-700 px-3 py-1.5 rounded-full text-xs font-semibold flex items-center gap-1 w-max">
+                                                        <span class="material-symbols-outlined text-[14px]">pending</span> Belum Lunas
+                                                    </span>
+                                                <?php endif; ?>
+                                            </td>
+                                        </tr>
+                                    <?php endforeach; ?>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            <?php endif; ?>
+
             <!-- Bagian buku buku yang lagi ngetren -->
             <div class="mb-10">
                 <div class="flex items-center justify-between mb-6">
@@ -224,7 +268,7 @@ if (!empty($adminPhone)) {
                     <p class="text-gray-500">Belum ada buku tersedia. Silahkan cek kembali nanti!</p>
                 </div>
             <?php else: ?>
-                <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3 sm:gap-6 pb-10">
+                <div class="grid grid-cols-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-2 sm:gap-6 pb-10">
                     <?php foreach ($recentBooks as $book): ?>
                         <div
                             class="bg-white rounded-2xl overflow-hidden hover:-translate-y-2 transition-all duration-300 border border-gray-100 shadow-sm hover:shadow-lg group">
@@ -245,21 +289,21 @@ if (!empty($adminPhone)) {
                                     onerror="this.src='../../assets/default_book.png'">
 
                                 <div
-                                    class="absolute top-3 right-3 z-10 px-2 py-1 bg-white/90 backdrop-blur rounded-full text-xs font-semibold text-blue-600 shadow-sm">
+                                    class="absolute top-2 right-2 z-10 px-1.5 py-0.5 sm:px-2 sm:py-1 bg-white/90 backdrop-blur rounded-md sm:rounded-full text-[8px] sm:text-[10px] font-bold text-blue-600 shadow-sm">
                                     <?php echo htmlspecialchars($book['category'] ?: 'Umum'); ?>
                                 </div>
 
 
                             </div>
-                            <div class="p-4">
-                                <h3 class="text-base font-bold text-gray-800 truncate mb-1">
+                            <div class="p-2.5 sm:p-4">
+                                <h3 class="text-xs sm:text-sm font-bold text-gray-800 truncate mb-1">
                                     <?php echo htmlspecialchars($book['title']); ?>
                                 </h3>
-                                <p class="text-sm text-gray-500 mb-3">
+                                <p class="text-[10px] sm:text-xs text-gray-500 mb-2 sm:mb-3">
                                     
                                 </p>
                                 <a href="detailbuku.php?id=<?php echo $book['id']; ?>"
-                                    class="block w-full py-2.5 rounded-xl bg-blue-50 hover:bg-blue-500 text-blue-600 hover:text-white transition-all text-center text-sm font-semibold border border-blue-100 hover:border-blue-500">
+                                    class="block w-full py-1.5 sm:py-2.5 rounded-lg sm:rounded-xl bg-blue-50 hover:bg-blue-500 text-blue-600 hover:text-white transition-all text-center text-[10px] sm:text-sm font-semibold border border-blue-100 hover:border-blue-500">
                                     Lihat Detail
                                 </a>
                             </div>

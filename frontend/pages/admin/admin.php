@@ -273,6 +273,10 @@ $currentUser = $stmt->fetch(PDO::FETCH_ASSOC);
 
             <p class="px-3 mt-4 mb-2 text-xs font-bold text-gray-500 uppercase tracking-wider">User</p>
             <a href="#" class="mobile-nav-item nav-item flex items-center gap-3 px-4 py-3 rounded-xl transition-all"
+                data-page="fines"><span class="material-symbols-outlined">payments</span><span
+                    class="font-medium">Denda & Hilang</span>
+                <span id="finesBadgeMobile" class="ml-auto bg-red-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-full hidden">0</span></a>
+            <a href="#" class="mobile-nav-item nav-item flex items-center gap-3 px-4 py-3 rounded-xl transition-all"
                 data-page="students"><span class="material-symbols-outlined">groups</span><span class="font-medium">Data
                     Siswa</span></a>
             <a href="#" class="mobile-nav-item nav-item flex items-center gap-3 px-4 py-3 rounded-xl transition-all"
@@ -289,6 +293,11 @@ $currentUser = $stmt->fetch(PDO::FETCH_ASSOC);
             <a href="#" class="mobile-nav-item nav-item flex items-center gap-3 px-4 py-3 rounded-xl transition-all"
                 data-page="associations"><span class="material-symbols-outlined">account_tree</span><span
                     class="font-medium">Asosiasi Guru-Siswa</span></a>
+            <p class="px-3 mt-6 mb-2 text-xs font-bold text-gray-500 uppercase tracking-wider">Laporan</p>
+            <a href="#" class="mobile-nav-item nav-item flex items-center gap-3 px-4 py-3 rounded-xl transition-all"
+                data-page="reports">
+                <span class="material-symbols-outlined">picture_as_pdf</span><span class="font-medium">Laporan PDF</span>
+            </a>
             <p class="px-3 mt-6 mb-2 text-xs font-bold text-gray-500 uppercase tracking-wider">Settings</p>
             <a href="#" class="mobile-nav-item nav-item flex items-center gap-3 px-4 py-3 rounded-xl transition-all"
                 data-page="settings">
@@ -297,6 +306,11 @@ $currentUser = $stmt->fetch(PDO::FETCH_ASSOC);
             <a href="#" class="mobile-nav-item nav-item flex items-center gap-3 px-4 py-3 rounded-xl transition-all"
                 data-page="struktur_pengurus">
                 <span class="material-symbols-outlined">account_tree</span><span class="font-medium">Struktur Pengurus</span>
+            </a>
+            <p class="px-3 mt-6 mb-2 text-xs font-bold text-gray-500 uppercase tracking-wider">Log & Pemantauan</p>
+            <a href="#" class="mobile-nav-item nav-item flex items-center gap-3 px-4 py-3 rounded-xl transition-all"
+                data-page="activity_logs">
+                <span class="material-symbols-outlined">history</span><span class="font-medium">Log Aktivitas</span>
             </a>
         </nav>
 
@@ -411,12 +425,18 @@ $currentUser = $stmt->fetch(PDO::FETCH_ASSOC);
                 class="px-3 mt-4 mb-2 text-[10px] font-bold text-gray-500 uppercase tracking-wider admin-sidebar-text whitespace-nowrap">
                 User</p>
             <a href="#" class="nav-item admin-sidebar-link flex items-center gap-3 px-4 py-3 rounded-xl transition-all"
+                data-page="fines" title="Denda / Buku Hilang">
+                <span class="material-symbols-outlined flex-shrink-0">payments</span><span
+                    class="font-medium admin-sidebar-text whitespace-nowrap">Denda & Hilang</span>
+                <span id="finesBadgeSidebar" class="ml-auto bg-red-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-full hidden admin-sidebar-text">0</span>
+            </a>
+            <a href="#" class="nav-item admin-sidebar-link flex items-center gap-3 px-4 py-3 rounded-xl transition-all"
                 data-page="students" title="Data Siswa">
                 <span class="material-symbols-outlined flex-shrink-0">groups</span><span
                     class="font-medium admin-sidebar-text whitespace-nowrap">Data Siswa</span>
             </a>
             <a href="#" class="nav-item admin-sidebar-link flex items-center gap-3 px-4 py-3 rounded-xl transition-all"
-                data-page="pending_students" title="ACC Pendaftaran Siswa">
+                data-page="pending_students" title="Setujui Pendaftaran Siswa">
                 <span class="material-symbols-outlined flex-shrink-0">person_add</span>
                 <span class="font-medium admin-sidebar-text whitespace-nowrap">Verifikasi Siswa</span>
                 <span id="pendingStudentBadgeSidebar"
@@ -428,7 +448,7 @@ $currentUser = $stmt->fetch(PDO::FETCH_ASSOC);
                     class="font-medium admin-sidebar-text whitespace-nowrap">Data Guru</span>
             </a>
             <a href="#" class="nav-item admin-sidebar-link flex items-center gap-3 px-4 py-3 rounded-xl transition-all"
-                data-page="pending_teachers" title="ACC Pendaftaran Guru">
+                data-page="pending_teachers" title="Setujui Pendaftaran Guru">
                 <span class="material-symbols-outlined flex-shrink-0">person_check</span>
                 <span class="font-medium admin-sidebar-text whitespace-nowrap">Verifikasi Guru</span>
                 <span id="pendingTeacherBadgeSidebar"
@@ -438,6 +458,15 @@ $currentUser = $stmt->fetch(PDO::FETCH_ASSOC);
                 data-page="associations" title="Asosiasi Guru-Siswa">
                 <span class="material-symbols-outlined flex-shrink-0">account_tree</span>
                 <span class="font-medium admin-sidebar-text whitespace-nowrap">Asosiasi Guru-Siswa</span>
+            </a>
+
+            <p
+                class="px-3 mt-6 mb-2 text-xs font-bold text-gray-500 uppercase tracking-wider admin-sidebar-text whitespace-nowrap">
+                Laporan</p>
+            <a href="#" class="nav-item admin-sidebar-link flex items-center gap-3 px-4 py-3 rounded-xl transition-all"
+                data-page="reports" title="Laporan & Cetak PDF">
+                <span class="material-symbols-outlined flex-shrink-0">picture_as_pdf</span>
+                <span class="font-medium admin-sidebar-text whitespace-nowrap">Laporan PDF</span>
             </a>
 
             <p
@@ -453,6 +482,15 @@ $currentUser = $stmt->fetch(PDO::FETCH_ASSOC);
                 data-page="struktur_pengurus" title="Struktur Pengurus">
                 <span class="material-symbols-outlined flex-shrink-0">account_tree</span>
                 <span class="font-medium admin-sidebar-text whitespace-nowrap">Struktur Pengurus</span>
+            </a>
+
+            <p
+                class="px-3 mt-6 mb-2 text-xs font-bold text-gray-500 uppercase tracking-wider admin-sidebar-text whitespace-nowrap">
+                Log & Pemantauan</p>
+            <a href="#" class="nav-item admin-sidebar-link flex items-center gap-3 px-4 py-3 rounded-xl transition-all"
+                data-page="activity_logs" title="Log Aktivitas">
+                <span class="material-symbols-outlined flex-shrink-0">history</span>
+                <span class="font-medium admin-sidebar-text whitespace-nowrap">Log Aktivitas</span>
             </a>
         </nav>
 
@@ -504,73 +542,75 @@ $currentUser = $stmt->fetch(PDO::FETCH_ASSOC);
             <!-- Dashboard View -->
             <section id="dashboard" class="page-section">
                 <!-- Stats Cards -->
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6 mb-8">
-                    <div class="bg-white p-5 rounded-xl shadow-sm border border-gray-200 flex items-center gap-3">
-                        <div
-                            class="w-12 h-12 bg-blue-50 text-blue-600 rounded-lg flex items-center justify-center shrink-0">
-                            <span class="material-symbols-outlined text-2xl">auto_stories</span>
+                <div class="grid grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-6 mb-8">
+                    <div class="bg-white p-3 sm:p-5 rounded-xl shadow-sm border border-gray-200 flex flex-col sm:flex-row items-center gap-2 sm:gap-3 text-center sm:text-left">
+                        <div class="w-8 h-8 sm:w-12 sm:h-12 bg-blue-50 text-blue-600 rounded-lg flex items-center justify-center shrink-0">
+                            <span class="material-symbols-outlined text-lg sm:text-2xl">auto_stories</span>
                         </div>
                         <div class="min-w-0">
-                            <p class="text-xs text-gray-500 font-bold uppercase tracking-wide">Total Buku</p>
-                            <h3 class="text-xl font-bold text-gray-800 leading-none mt-1" id="statTotalBooks">-</h3>
+                            <p class="text-[10px] sm:text-xs text-gray-500 font-bold uppercase tracking-wide">Total Buku</p>
+                            <h3 class="text-sm sm:text-xl font-bold text-gray-800 leading-none mt-1" id="statTotalBooks">-</h3>
                         </div>
                     </div>
-                    <div class="bg-white p-5 rounded-xl shadow-sm border border-gray-200 flex items-center gap-3">
-                        <div
-                            class="w-12 h-12 bg-indigo-50 text-indigo-600 rounded-lg flex items-center justify-center shrink-0">
-                            <span class="material-symbols-outlined text-2xl">badge</span>
+                    <div class="bg-white p-3 sm:p-5 rounded-xl shadow-sm border border-gray-200 flex flex-col sm:flex-row items-center gap-2 sm:gap-3 text-center sm:text-left">
+                        <div class="w-8 h-8 sm:w-12 sm:h-12 bg-indigo-50 text-indigo-600 rounded-lg flex items-center justify-center shrink-0">
+                            <span class="material-symbols-outlined text-lg sm:text-2xl">badge</span>
                         </div>
                         <div class="min-w-0">
-                            <p class="text-xs text-gray-500 font-bold uppercase tracking-wide">Total Guru</p>
-                            <h3 class="text-xl font-bold text-gray-800 leading-none mt-1" id="statTotalTeachers">-</h3>
+                            <p class="text-[10px] sm:text-xs text-gray-500 font-bold uppercase tracking-wide">Total Guru</p>
+                            <h3 class="text-sm sm:text-xl font-bold text-gray-800 leading-none mt-1" id="statTotalTeachers">-</h3>
                         </div>
                     </div>
-                    <div class="bg-white p-5 rounded-xl shadow-sm border border-gray-200 flex items-center gap-3">
-                        <div
-                            class="w-12 h-12 bg-purple-50 text-purple-600 rounded-lg flex items-center justify-center shrink-0">
-                            <span class="material-symbols-outlined text-2xl">groups</span>
+                    <div class="bg-white p-3 sm:p-5 rounded-xl shadow-sm border border-gray-200 flex flex-col sm:flex-row items-center gap-2 sm:gap-3 text-center sm:text-left">
+                        <div class="w-8 h-8 sm:w-12 sm:h-12 bg-purple-50 text-purple-600 rounded-lg flex items-center justify-center shrink-0">
+                            <span class="material-symbols-outlined text-lg sm:text-2xl">groups</span>
                         </div>
                         <div class="min-w-0">
-                            <p class="text-xs text-gray-500 font-bold uppercase tracking-wide">Total Siswa</p>
-                            <h3 class="text-xl font-bold text-gray-800 leading-none mt-1" id="statTotalMembers">-</h3>
+                            <p class="text-[10px] sm:text-xs text-gray-500 font-bold uppercase tracking-wide">Total Siswa</p>
+                            <h3 class="text-sm sm:text-xl font-bold text-gray-800 leading-none mt-1" id="statTotalMembers">-</h3>
                         </div>
                     </div>
-                    <div class="bg-white p-5 rounded-xl shadow-sm border border-gray-200 flex items-center gap-3">
-                        <div
-                            class="w-12 h-12 bg-amber-50 text-amber-600 rounded-lg flex items-center justify-center shrink-0">
-                            <span class="material-symbols-outlined text-2xl">pending</span>
+                    <div class="bg-white p-3 sm:p-5 rounded-xl shadow-sm border border-gray-200 flex flex-col sm:flex-row items-center gap-2 sm:gap-3 text-center sm:text-left">
+                        <div class="w-8 h-8 sm:w-12 sm:h-12 bg-amber-50 text-amber-600 rounded-lg flex items-center justify-center shrink-0">
+                            <span class="material-symbols-outlined text-lg sm:text-2xl">pending</span>
                         </div>
                         <div class="min-w-0">
-                            <p class="text-xs text-gray-500 font-bold uppercase tracking-wide">Request</p>
-                            <h3 class="text-xl font-bold text-gray-800 leading-none mt-1" id="statPending">-</h3>
+                            <p class="text-[10px] sm:text-xs text-gray-500 font-bold uppercase tracking-wide">Request</p>
+                            <h3 class="text-sm sm:text-xl font-bold text-gray-800 leading-none mt-1" id="statPending">-</h3>
                         </div>
                     </div>
-                    <div class="bg-white p-5 rounded-xl shadow-sm border border-gray-200 flex items-center gap-3">
-                        <div
-                            class="w-12 h-12 bg-emerald-50 text-emerald-600 rounded-lg flex items-center justify-center shrink-0">
-                            <span class="material-symbols-outlined text-2xl">check_circle</span>
+                    <div class="bg-white p-3 sm:p-5 rounded-xl shadow-sm border border-gray-200 flex flex-col sm:flex-row items-center gap-2 sm:gap-3 text-center sm:text-left">
+                        <div class="w-8 h-8 sm:w-12 sm:h-12 bg-emerald-50 text-emerald-600 rounded-lg flex items-center justify-center shrink-0">
+                            <span class="material-symbols-outlined text-lg sm:text-2xl">check_circle</span>
                         </div>
                         <div class="min-w-0">
-                            <p class="text-xs text-gray-500 font-bold uppercase tracking-wide">Aktif</p>
-                            <h3 class="text-xl font-bold text-gray-800 leading-none mt-1" id="statActive">-</h3>
+                            <p class="text-[10px] sm:text-xs text-gray-500 font-bold uppercase tracking-wide">Aktif</p>
+                            <h3 class="text-sm sm:text-xl font-bold text-gray-800 leading-none mt-1" id="statActive">-</h3>
                         </div>
                     </div>
                 </div>
 
                 <!-- Charts layout - Compact -->
-                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6 h-[calc(100vh-280px)] min-h-[400px]">
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
                     <!-- Chart Section -->
-                    <div
-                        class="lg:col-span-2 bg-white p-5 rounded-xl shadow-sm border border-gray-200 flex flex-col h-full">
-                        <h3 class="text-base font-bold text-gray-800 mb-4 flex items-center gap-2">
-                            <span class="material-symbols-outlined text-gray-400">donut_small</span> Statistik Kategori
+                    <div class="lg:col-span-2 bg-white p-5 rounded-xl shadow-sm border border-gray-200 flex flex-col min-h-[300px]">
+                        <h3 class="text-base font-bold text-gray-800 mb-4 flex items-center justify-between">
+                            <span class="flex items-center gap-2"><span class="material-symbols-outlined text-gray-400">donut_small</span> Statistik Kategori</span>
                         </h3>
-                        <div class="flex-1 relative w-full h-full min-h-0">
-                            <canvas id="categoryChart"></canvas>
+                        <div class="flex-1 flex flex-col md:flex-row items-center gap-6">
+                            <div class="relative w-full md:w-2/3 h-[250px] md:h-full">
+                                <canvas id="categoryChart"></canvas>
+                            </div>
+                            <!-- Info Kategori Populer -->
+                            <div class="w-full md:w-1/3 bg-blue-50/50 p-4 rounded-xl border border-blue-100 flex flex-col justify-center text-center md:text-left">
+                                <p class="text-xs text-blue-600 font-bold uppercase tracking-wide mb-1">Paling Banyak Dipinjam</p>
+                                <h4 class="text-xl font-black text-gray-800 mb-2" id="mostPopularCategory">-</h4>
+                                <p class="text-sm text-gray-500">Mendominasi dari total peminjaman buku.</p>
+                            </div>
                         </div>
                     </div>
                     <!-- Buku Populer -->
-                    <div class="bg-white p-5 rounded-xl shadow-sm border border-gray-200 flex flex-col h-full">
+                    <div class="bg-white p-5 rounded-xl shadow-sm border border-gray-200 flex flex-col h-[300px] lg:h-auto">
                         <h3 class="text-base font-bold text-gray-800 mb-4 flex items-center gap-2">
                             <span class="material-symbols-outlined text-gray-400">trending_up</span> Buku Populer
                         </h3>
@@ -584,22 +624,27 @@ $currentUser = $stmt->fetch(PDO::FETCH_ASSOC);
             <!-- Books Manager -->
             <section id="books" class="page-section hidden">
                 <div class="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden">
-                    <div class="p-6 border-b border-gray-200 flex justify-between items-center">
+                    <div class="p-4 sm:p-6 border-b border-gray-200 flex flex-col lg:flex-row gap-4 justify-between items-start lg:items-center">
                         <h3 class="text-lg font-bold text-gray-800">Daftar Katalog Buku</h3>
-                        <div class="flex gap-2 items-center">
-                            <div class="relative">
-                                <input type="text" id="searchBookInput" placeholder="Cari buku..." class="px-4 py-2 pr-10 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent text-sm w-48 sm:w-64 transition-all">
+                        <div class="flex flex-col sm:flex-row w-full lg:w-auto gap-2 sm:gap-3 items-stretch sm:items-center">
+                            <div class="relative w-full sm:w-64">
+                                <input type="text" id="searchBookInput" placeholder="Cari buku..." class="px-4 py-2 pr-10 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent text-sm w-full transition-all">
                                 <span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 text-lg pointer-events-none">search</span>
                             </div>
-                            <button onclick="openFastBookModal()"
-                                class="px-4 py-2 bg-green-600 text-white font-bold rounded-lg hover:bg-green-700 transition-colors flex items-center gap-2 text-sm shadow-md shadow-green-200">
-                                <span class="material-symbols-outlined text-lg">document_scanner</span> Tambah Buku
-                                Cepat
-                            </button>
-                            <button onclick="openBookModal()"
-                                class="px-4 py-2 bg-blue-600 text-white font-bold rounded-lg hover:bg-blue-700 transition-colors flex items-center gap-2 text-sm shadow-md shadow-blue-200">
-                                <span class="material-symbols-outlined text-lg">add</span> Tambah Buku
-                            </button>
+                            <div class="flex flex-row gap-2 w-full sm:w-auto">
+                                <button onclick="openFastBookModal()"
+                                    class="flex-1 sm:flex-none justify-center px-3 sm:px-4 py-2 bg-green-600 text-white font-bold rounded-lg hover:bg-green-700 transition-colors flex items-center gap-1 sm:gap-2 text-xs sm:text-sm shadow-md shadow-green-200">
+                                    <span class="material-symbols-outlined text-base sm:text-lg">document_scanner</span> 
+                                    <span class="hidden sm:inline">Tambah Buku Cepat</span>
+                                    <span class="sm:hidden">Tambah Cepat</span>
+                                </button>
+                                <button onclick="openBookModal()"
+                                    class="flex-1 sm:flex-none justify-center px-3 sm:px-4 py-2 bg-blue-600 text-white font-bold rounded-lg hover:bg-blue-700 transition-colors flex items-center gap-1 sm:gap-2 text-xs sm:text-sm shadow-md shadow-blue-200">
+                                    <span class="material-symbols-outlined text-base sm:text-lg">add</span> 
+                                    <span class="hidden sm:inline">Tambah Buku</span>
+                                    <span class="sm:hidden">Tambah</span>
+                                </button>
+                            </div>
                         </div>
                     </div>
                     <div class="p-6">
@@ -631,21 +676,8 @@ $currentUser = $stmt->fetch(PDO::FETCH_ASSOC);
                         <h3 class="text-lg font-bold text-gray-800">Permintaan Peminjaman Masuk</h3>
                     </div>
                     <div class="p-6">
-                        <div class="overflow-x-auto">
-                            <table class="w-full text-left border-collapse">
-                                <thead>
-                                    <tr class="text-gray-500 border-b border-gray-100 text-sm">
-                                        <th class="py-3 px-4 font-bold">Siswa</th>
-                                        <th class="py-3 px-4 font-bold">Kelas</th>
-                                        <th class="py-3 px-4 font-bold">Buku</th>
-                                        <th class="py-3 px-4 font-bold">Tanggal Request</th>
-                                        <th class="py-3 px-4 font-bold text-center">Aksi</th>
-                                    </tr>
-                                </thead>
-                                <tbody id="requestsTableBody" class="text-sm text-gray-700">
-                                    <!-- Nanti daftarnya bakal muncul sendiri lho kak, ditunggu aja ya -->
-                                </tbody>
-                            </table>
+                        <div id="requestsCardContainer" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
+                            <!-- Nanti daftarnya bakal muncul sendiri lho kak, ditunggu aja ya -->
                         </div>
                         <div id="noRequestsMsg" class="hidden text-center py-10 text-gray-400">
                             <span class="material-symbols-outlined text-4xl mb-2">inbox</span>
@@ -661,21 +693,8 @@ $currentUser = $stmt->fetch(PDO::FETCH_ASSOC);
                         <h3 class="text-lg font-bold text-gray-800">Permintaan Peminjaman Masuk (Khusus Guru)</h3>
                     </div>
                     <div class="p-6">
-                        <div class="overflow-x-auto">
-                            <table class="w-full text-left border-collapse">
-                                <thead>
-                                    <tr class="text-gray-500 border-b border-gray-100 text-sm">
-                                        <th class="py-3 px-4 font-bold">Siswa</th>
-                                        <th class="py-3 px-4 font-bold">Kelas</th>
-                                        <th class="py-3 px-4 font-bold">Buku</th>
-                                        <th class="py-3 px-4 font-bold">Tanggal Request</th>
-                                        <th class="py-3 px-4 font-bold text-center">Aksi</th>
-                                    </tr>
-                                </thead>
-                                <tbody id="requestsTableBody_Teacher" class="text-sm text-gray-700">
-                                    <!-- Nanti daftarnya bakal muncul sendiri lho kak, ditunggu aja ya -->
-                                </tbody>
-                            </table>
+                        <div id="requestsTeacherCardContainer" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
+                            <!-- Nanti daftarnya bakal muncul sendiri lho kak, ditunggu aja ya -->
                         </div>
                         <div id="noRequestsMsg_Teacher" class="hidden text-center py-10 text-gray-400">
                             <span class="material-symbols-outlined text-4xl mb-2">inbox</span>
@@ -692,23 +711,12 @@ $currentUser = $stmt->fetch(PDO::FETCH_ASSOC);
                         <h3 class="text-lg font-bold text-gray-800">Daftar Peminjaman Aktif</h3>
                     </div>
                     <div class="p-6">
-                        <div class="overflow-x-auto">
-                            <table class="w-full text-left border-collapse">
-                                <thead>
-                                    <tr class="text-gray-500 border-b border-gray-100 text-sm">
-                                        <th class="py-3 px-4 font-bold">Siswa</th>
-                                        <th class="py-3 px-4 font-bold">Kelas</th>
-                                        <th class="py-3 px-4 font-bold">Buku Dipinjam</th>
-                                        <th class="py-3 px-4 font-bold">Tgl Pinjam</th>
-                                        <th class="py-3 px-4 font-bold">Batas Kembali</th>
-                                        <th class="py-3 px-4 font-bold text-center">Peringatan</th>
-                                        <th class="py-3 px-4 font-bold text-center">Aksi</th>
-                                    </tr>
-                                </thead>
-                                <tbody id="activeLoansTableBody" class="text-sm text-gray-700">
-                                    <!-- Nanti daftarnya bakal muncul sendiri lho kak, ditunggu aja ya -->
-                                </tbody>
-                            </table>
+                        <div id="activeLoansCardContainer" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+                            <!-- Nanti daftarnya bakal muncul sendiri lho kak, ditunggu aja ya -->
+                        </div>
+                        <div id="noActiveLoansMsg" class="hidden text-center py-10 text-gray-400">
+                            <span class="material-symbols-outlined text-4xl mb-2">assignment_turned_in</span>
+                            <p>Tidak ada peminjaman aktif.</p>
                         </div>
                     </div>
                 </div>
@@ -720,23 +728,12 @@ $currentUser = $stmt->fetch(PDO::FETCH_ASSOC);
                         <h3 class="text-lg font-bold text-gray-800">Daftar Peminjaman Aktif (Khusus Guru)</h3>
                     </div>
                     <div class="p-6">
-                        <div class="overflow-x-auto">
-                            <table class="w-full text-left border-collapse">
-                                <thead>
-                                    <tr class="text-gray-500 border-b border-gray-100 text-sm">
-                                        <th class="py-3 px-4 font-bold">Siswa</th>
-                                        <th class="py-3 px-4 font-bold">Kelas</th>
-                                        <th class="py-3 px-4 font-bold">Buku Dipinjam</th>
-                                        <th class="py-3 px-4 font-bold">Tgl Pinjam</th>
-                                        <th class="py-3 px-4 font-bold">Batas Kembali</th>
-                                        <th class="py-3 px-4 font-bold text-center">Peringatan</th>
-                                        <th class="py-3 px-4 font-bold text-center">Aksi</th>
-                                    </tr>
-                                </thead>
-                                <tbody id="activeLoansTableBody_Teacher" class="text-sm text-gray-700">
-                                    <!-- Nanti daftarnya bakal muncul sendiri lho kak, ditunggu aja ya -->
-                                </tbody>
-                            </table>
+                        <div id="activeLoansTeacherCardContainer" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+                            <!-- Nanti daftarnya bakal muncul sendiri lho kak, ditunggu aja ya -->
+                        </div>
+                        <div id="noActiveLoansTeacherMsg" class="hidden text-center py-10 text-gray-400">
+                            <span class="material-symbols-outlined text-4xl mb-2">assignment_turned_in</span>
+                            <p>Tidak ada peminjaman aktif.</p>
                         </div>
                     </div>
                 </div>
@@ -751,21 +748,8 @@ $currentUser = $stmt->fetch(PDO::FETCH_ASSOC);
                             buku</p>
                     </div>
                     <div class="p-6">
-                        <div class="overflow-x-auto">
-                            <table class="w-full text-left border-collapse">
-                                <thead>
-                                    <tr class="text-gray-500 border-b border-gray-100 text-sm">
-                                        <th class="py-3 px-4 font-bold">Siswa & NISN</th>
-                                        <th class="py-3 px-4 font-bold">Kelas</th>
-                                        <th class="py-3 px-4 font-bold">Buku</th>
-                                        <th class="py-3 px-4 font-bold">Tgl Pinjam</th>
-                                        <th class="py-3 px-4 font-bold text-center">Aksi</th>
-                                    </tr>
-                                </thead>
-                                <tbody id="returnRequestsTableBody" class="text-sm text-gray-700">
-                                    <!-- Nanti daftarnya bakal muncul sendiri lho kak, ditunggu aja ya -->
-                                </tbody>
-                            </table>
+                        <div id="returnRequestsCardContainer" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+                            <!-- Nanti daftarnya bakal muncul sendiri lho kak, ditunggu aja ya -->
                         </div>
                         <div id="noReturnRequestsMsg" class="hidden text-center py-10 text-gray-400">
                             <span class="material-symbols-outlined text-4xl mb-2">inbox</span>
@@ -783,21 +767,8 @@ $currentUser = $stmt->fetch(PDO::FETCH_ASSOC);
                             buku</p>
                     </div>
                     <div class="p-6">
-                        <div class="overflow-x-auto">
-                            <table class="w-full text-left border-collapse">
-                                <thead>
-                                    <tr class="text-gray-500 border-b border-gray-100 text-sm">
-                                        <th class="py-3 px-4 font-bold">Siswa & NISN</th>
-                                        <th class="py-3 px-4 font-bold">Kelas</th>
-                                        <th class="py-3 px-4 font-bold">Buku</th>
-                                        <th class="py-3 px-4 font-bold">Tgl Pinjam</th>
-                                        <th class="py-3 px-4 font-bold text-center">Aksi</th>
-                                    </tr>
-                                </thead>
-                                <tbody id="returnRequestsTableBody_Teacher" class="text-sm text-gray-700">
-                                    <!-- Nanti daftarnya bakal muncul sendiri lho kak, ditunggu aja ya -->
-                                </tbody>
-                            </table>
+                        <div id="returnRequestsTeacherCardContainer" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+                            <!-- Nanti daftarnya bakal muncul sendiri lho kak, ditunggu aja ya -->
                         </div>
                         <div id="noReturnRequestsMsg_Teacher" class="hidden text-center py-10 text-gray-400">
                             <span class="material-symbols-outlined text-4xl mb-2">inbox</span>
@@ -808,28 +779,31 @@ $currentUser = $stmt->fetch(PDO::FETCH_ASSOC);
             </section>
 
             <!-- Students Manager -->
+                        <section id="fines" class="page-section hidden">
+                <div class="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden">
+                    <div class="p-6 border-b border-gray-200">
+                        <h3 class="text-lg font-bold text-gray-800">Daftar Denda & Buku Hilang</h3>
+                    </div>
+                    <div class="p-6">
+                        <div id="finesListContainer" class="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6">
+                            <!-- Data denda akan dimuat di sini -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
             <section id="students" class="page-section hidden">
                 <div class="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden">
                     <div class="p-6 border-b border-gray-200">
                         <h3 class="text-lg font-bold text-gray-800">Database Siswa</h3>
                     </div>
                     <div class="p-6">
-                        <div class="overflow-x-auto">
-                            <table class="w-full text-left border-collapse">
-                                <thead>
-                                    <tr class="text-gray-500 border-b border-gray-100 text-sm">
-                                        <th class="py-4 px-4 font-bold">Siswa</th>
-                                        <th class="py-4 px-4 font-bold">Kelas</th>
-                                        <th class="py-4 px-4 font-bold">Email</th>
-                                        <th class="py-4 px-4 font-bold">No. WhatsApp</th>
-                                        <th class="py-4 px-4 font-bold text-center">Status Jaringan</th>
-                                        <th class="py-4 px-4 font-bold text-center">Aksi</th>
-                                    </tr>
-                                </thead>
-                                <tbody id="studentsTableBody" class="text-sm text-gray-700">
-                                    <!-- Nanti daftarnya bakal muncul sendiri lho kak, ditunggu aja ya -->
-                                </tbody>
-                            </table>
+                        <div id="studentsCardContainer" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+                            <!-- Nanti daftarnya bakal muncul sendiri lho kak, ditunggu aja ya -->
+                        </div>
+                        <div id="noStudentsMsg" class="hidden text-center py-10 text-gray-400">
+                            <span class="material-symbols-outlined text-4xl mb-2">group</span>
+                            <p>Belum ada data siswa.</p>
                         </div>
                     </div>
                 </div>
@@ -841,24 +815,12 @@ $currentUser = $stmt->fetch(PDO::FETCH_ASSOC);
                         <h3 class="text-lg font-bold text-gray-800">Database Guru</h3>
                     </div>
                     <div class="p-6">
-                        <div class="overflow-x-auto">
-                            <table class="w-full text-left border-collapse">
-                                <thead>
-                                    <tr class="text-gray-500 border-b border-gray-100 text-sm">
-                                        <th class="py-3 px-4 font-bold">Nama Lengkap</th>
-                                        <th class="py-3 px-4 font-bold">Username</th>
-                                        <th class="py-3 px-4 font-bold">Mata Pelajaran</th>
-                                        <th class="py-3 px-4 font-bold">Email</th>
-                                        <th class="py-3 px-4 font-bold">No. WhatsApp</th>
-                                        <th class="py-3 px-4 font-bold text-center">Status Jaringan</th>
-                                        <th class="py-3 px-4 font-bold text-center">Status Akun</th>
-                                        <th class="py-3 px-4 font-bold text-center">Aksi</th>
-                                    </tr>
-                                </thead>
-                                <tbody id="teachersTableBody" class="text-sm text-gray-700">
-                                    <!-- Nanti daftarnya bakal muncul sendiri lho kak, ditunggu aja ya -->
-                                </tbody>
-                            </table>
+                        <div id="teachersCardContainer" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+                            <!-- Nanti daftarnya bakal muncul sendiri lho kak, ditunggu aja ya -->
+                        </div>
+                        <div id="noTeachersMsg" class="hidden text-center py-10 text-gray-400">
+                            <span class="material-symbols-outlined text-4xl mb-2">person_4</span>
+                            <p>Belum ada data guru.</p>
                         </div>
                     </div>
                 </div>
@@ -873,30 +835,14 @@ $currentUser = $stmt->fetch(PDO::FETCH_ASSOC);
                                 <span class="material-symbols-outlined text-orange-500">person_check</span>
                             </div>
                             <div>
-                                <h3 class="text-lg font-bold text-gray-800">Persetujuan Pendaftaran Guru</h3>
-                                <p class="text-xs text-gray-500 mt-0.5">Guru yang mendaftarkan diri dan menunggu
-                                    verifikasi Admin</p>
+                                <h3 class="text-lg font-bold text-gray-800">Verifikasi Akun Guru</h3>
+                                <p class="text-xs text-gray-500 mt-0.5">Guru yang mendaftarkan diri dan menunggu verifikasi Admin</p>
                             </div>
                         </div>
                     </div>
-                    <div class="p-6">
-                        <div class="overflow-x-auto">
-                            <table class="w-full text-left border-collapse">
-                                <thead>
-                                    <tr class="text-gray-500 border-b border-gray-100 text-sm">
-                                        <th class="py-3 px-4 font-bold">Nama Guru</th>
-                                        <th class="py-3 px-4 font-bold">Username</th>
-                                        <th class="py-3 px-4 font-bold">Mata Pelajaran</th>
-                                        <th class="py-3 px-4 font-bold">Email</th>
-                                        <th class="py-3 px-4 font-bold">No. WhatsApp</th>
-                                        <th class="py-3 px-4 font-bold">Tgl Daftar</th>
-                                        <th class="py-3 px-4 font-bold text-center">Aksi</th>
-                                    </tr>
-                                </thead>
-                                <tbody id="pendingTeachersTableBody" class="text-sm text-gray-700">
-                                    <!-- Nanti diisi otomatis -->
-                                </tbody>
-                            </table>
+                    <div class="p-4 sm:p-6">
+                        <div id="pendingTeachersCardContainer" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
+                            <!-- Nanti diisi otomatis sebagai cards -->
                         </div>
                         <div id="noPendingTeachersMsg" class="hidden text-center py-12 text-gray-400">
                             <span class="material-symbols-outlined text-5xl mb-3 text-gray-300">check_circle</span>
@@ -915,28 +861,14 @@ $currentUser = $stmt->fetch(PDO::FETCH_ASSOC);
                                 <span class="material-symbols-outlined text-orange-500">person_add</span>
                             </div>
                             <div>
-                                <h3 class="text-lg font-bold text-gray-800">Persetujuan Pendaftaran Siswa</h3>
-                                <p class="text-xs text-gray-500 mt-0.5">Siswa yang mendaftarkan diri dan menunggu
-                                    verifikasi</p>
+                                <h3 class="text-lg font-bold text-gray-800">Verifikasi Akun Siswa</h3>
+                                <p class="text-xs text-gray-500 mt-0.5">Siswa yang mendaftarkan diri dan menunggu verifikasi</p>
                             </div>
                         </div>
                     </div>
-                    <div class="p-6">
-                        <div class="overflow-x-auto">
-                            <table class="w-full text-left border-collapse">
-                                <thead>
-                                    <tr class="text-gray-500 border-b border-gray-100 text-sm">
-                                        <th class="py-3 px-4 font-bold">Siswa</th>
-                                        <th class="py-3 px-4 font-bold">Wali Kelas</th>
-                                        <th class="py-3 px-4 font-bold">Kelas</th>
-                                        <th class="py-3 px-4 font-bold">Email</th>
-                                        <th class="py-3 px-4 font-bold">No. WhatsApp</th>
-                                        <th class="py-3 px-4 font-bold text-center">Aksi</th>
-                                    </tr>
-                                </thead>
-                                <tbody id="pendingStudentsTableBody" class="text-sm text-gray-700">
-                                </tbody>
-                            </table>
+                    <div class="p-4 sm:p-6">
+                        <div id="pendingStudentsCardContainer" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
+                            <!-- Nanti diisi otomatis sebagai cards -->
                         </div>
                         <div id="noPendingStudentsMsg" class="hidden text-center py-12 text-gray-400">
                             <span class="material-symbols-outlined text-5xl mb-3 text-gray-300">check_circle</span>
@@ -959,13 +891,101 @@ $currentUser = $stmt->fetch(PDO::FETCH_ASSOC);
                 </div>
             </section>
 
+            <!-- Laporan & Cetak PDF -->
+            <section id="reports" class="page-section hidden">
+                <div class="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden mb-6">
+                    <div class="p-6 border-b border-gray-200">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 bg-red-100 rounded-xl flex items-center justify-center">
+                                <span class="material-symbols-outlined text-red-500">picture_as_pdf</span>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-gray-800">Laporan & Cetak PDF</h3>
+                                <p class="text-xs text-gray-500 mt-0.5">Pilih jenis laporan untuk dicetak. Dokumen akan dilengkapi kop surat dan logo sekolah resmi.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <!-- Card: Laporan Peminjaman Aktif -->
+                        <div class="border border-gray-200 rounded-xl p-5 hover:border-red-400 hover:shadow-md transition-all group flex flex-col justify-between">
+                            <div>
+                                <div class="w-12 h-12 bg-gray-100 text-gray-600 rounded-lg flex items-center justify-center mb-4 group-hover:bg-red-50 group-hover:text-red-500 transition-colors">
+                                    <span class="material-symbols-outlined text-2xl">assignment_turned_in</span>
+                                </div>
+                                <h4 class="font-bold text-gray-800 mb-2">Peminjaman Aktif</h4>
+                                <p class="text-sm text-gray-500 mb-4">Daftar buku yang sedang dipinjam saat ini oleh siswa dan guru beserta tanggal jatuh temponya.</p>
+                            </div>
+                            <a href="print_report.php?type=active_loans" target="_blank" class="w-full text-center px-4 py-2 bg-red-600 text-white font-bold rounded-lg hover:bg-red-700 transition-colors flex justify-center items-center gap-2">
+                                <span class="material-symbols-outlined text-sm">print</span> Cetak Laporan
+                            </a>
+                        </div>
+                        
+                        <!-- Card: Laporan Riwayat Peminjaman -->
+                        <div class="border border-gray-200 rounded-xl p-5 hover:border-red-400 hover:shadow-md transition-all group flex flex-col justify-between">
+                            <div>
+                                <div class="w-12 h-12 bg-gray-100 text-gray-600 rounded-lg flex items-center justify-center mb-4 group-hover:bg-red-50 group-hover:text-red-500 transition-colors">
+                                    <span class="material-symbols-outlined text-2xl">history</span>
+                                </div>
+                                <h4 class="font-bold text-gray-800 mb-2">Riwayat Peminjaman</h4>
+                                <p class="text-sm text-gray-500 mb-4">Laporan seluruh riwayat transaksi peminjaman perpustakaan (Dikembalikan, Dipinjam, Terlambat).</p>
+                            </div>
+                            <a href="print_report.php?type=loan_history" target="_blank" class="w-full text-center px-4 py-2 bg-red-600 text-white font-bold rounded-lg hover:bg-red-700 transition-colors flex justify-center items-center gap-2">
+                                <span class="material-symbols-outlined text-sm">print</span> Cetak Laporan
+                            </a>
+                        </div>
+
+                        <!-- Card: Laporan Inventaris Buku -->
+                        <div class="border border-gray-200 rounded-xl p-5 hover:border-red-400 hover:shadow-md transition-all group flex flex-col justify-between">
+                            <div>
+                                <div class="w-12 h-12 bg-gray-100 text-gray-600 rounded-lg flex items-center justify-center mb-4 group-hover:bg-red-50 group-hover:text-red-500 transition-colors">
+                                    <span class="material-symbols-outlined text-2xl">library_books</span>
+                                </div>
+                                <h4 class="font-bold text-gray-800 mb-2">Inventaris Buku</h4>
+                                <p class="text-sm text-gray-500 mb-4">Daftar lengkap katalog buku perpustakaan beserta sisa stok dan jumlah yang sedang dipinjam.</p>
+                            </div>
+                            <a href="print_report.php?type=book_inventory" target="_blank" class="w-full text-center px-4 py-2 bg-red-600 text-white font-bold rounded-lg hover:bg-red-700 transition-colors flex justify-center items-center gap-2">
+                                <span class="material-symbols-outlined text-sm">print</span> Cetak Laporan
+                            </a>
+                        </div>
+                        
+                        <!-- Card: Laporan Data Siswa -->
+                        <div class="border border-gray-200 rounded-xl p-5 hover:border-red-400 hover:shadow-md transition-all group flex flex-col justify-between">
+                            <div>
+                                <div class="w-12 h-12 bg-gray-100 text-gray-600 rounded-lg flex items-center justify-center mb-4 group-hover:bg-red-50 group-hover:text-red-500 transition-colors">
+                                    <span class="material-symbols-outlined text-2xl">groups</span>
+                                </div>
+                                <h4 class="font-bold text-gray-800 mb-2">Data Anggota (Siswa)</h4>
+                                <p class="text-sm text-gray-500 mb-4">Laporan daftar seluruh siswa terdaftar yang memiliki akses ke fasilitas e-library.</p>
+                            </div>
+                            <a href="print_report.php?type=student_data" target="_blank" class="w-full text-center px-4 py-2 bg-red-600 text-white font-bold rounded-lg hover:bg-red-700 transition-colors flex justify-center items-center gap-2">
+                                <span class="material-symbols-outlined text-sm">print</span> Cetak Laporan
+                            </a>
+                        </div>
+                        
+                        <!-- Card: Laporan Data Guru -->
+                        <div class="border border-gray-200 rounded-xl p-5 hover:border-red-400 hover:shadow-md transition-all group flex flex-col justify-between">
+                            <div>
+                                <div class="w-12 h-12 bg-gray-100 text-gray-600 rounded-lg flex items-center justify-center mb-4 group-hover:bg-red-50 group-hover:text-red-500 transition-colors">
+                                    <span class="material-symbols-outlined text-2xl">badge</span>
+                                </div>
+                                <h4 class="font-bold text-gray-800 mb-2">Data Anggota (Guru)</h4>
+                                <p class="text-sm text-gray-500 mb-4">Laporan daftar guru-guru yang terdaftar dalam sistem dan memiliki akses ke perpustakaan.</p>
+                            </div>
+                            <a href="print_report.php?type=teacher_data" target="_blank" class="w-full text-center px-4 py-2 bg-red-600 text-white font-bold rounded-lg hover:bg-red-700 transition-colors flex justify-center items-center gap-2">
+                                <span class="material-symbols-outlined text-sm">print</span> Cetak Laporan
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
             <!-- Settings (Redesigned) -->
             <section id="settings" class="page-section hidden">
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 lg:gap-8">
                     <!-- Profile Card & Logo -->
-                    <div class="md:col-span-1 space-y-6">
+                    <div class="lg:col-span-1 flex flex-col sm:flex-row lg:flex-col gap-4 lg:gap-6">
                         <!-- Admin Profile -->
-                        <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-6 text-center">
+                        <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-5 sm:p-6 text-center flex-1">
                             <div
                                 class="w-24 h-24 bg-gradient-to-br from-blue-500 to-blue-700 rounded-full flex items-center justify-center text-white text-3xl font-bold mx-auto mb-4 shadow-lg shadow-blue-500/30">
                                 <span class="material-symbols-outlined text-4xl">admin_panel_settings</span>
@@ -981,7 +1001,7 @@ $currentUser = $stmt->fetch(PDO::FETCH_ASSOC);
                         </div>
 
                         <!-- School Branding -->
-                        <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-6">
+                        <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-5 sm:p-6 flex-1 flex flex-col">
                             <h4 class="font-bold text-gray-800 mb-4 flex items-center gap-2">
                                 <span class="material-symbols-outlined text-blue-500">school</span> Branding Sekolah
                             </h4>
@@ -1005,8 +1025,8 @@ $currentUser = $stmt->fetch(PDO::FETCH_ASSOC);
                     </div>
 
                     <!-- Edit Form -->
-                    <div class="md:col-span-2">
-                        <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-8">
+                    <div class="lg:col-span-2">
+                        <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-5 sm:p-8">
                             <div class="mb-6 pb-6 border-b border-gray-100">
                                 <h3 class="text-xl font-bold text-gray-800 flex items-center gap-2">
                                     <span class="material-symbols-outlined text-gray-400">manage_accounts</span> Edit
@@ -1155,21 +1175,155 @@ $currentUser = $stmt->fetch(PDO::FETCH_ASSOC);
                         </button>
                     </div>
                     <div class="p-6">
+                        <div id="pengurusCardContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                            <!-- Pengurus List will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== LOG AKTIVITAS ==================== -->
+            <section id="activity_logs" class="page-section hidden">
+                <div class="space-y-6">
+                    <!-- Header & Filters -->
+                    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
+                        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6">
+                            <div class="flex items-center gap-3">
+                                <div class="w-12 h-12 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-xl flex items-center justify-center shadow-lg">
+                                    <span class="material-symbols-outlined text-white text-2xl">history</span>
+                                </div>
+                                <div>
+                                    <h2 class="text-xl font-bold text-gray-800">Log Aktivitas Sistem</h2>
+                                    <p class="text-sm text-gray-500">Pantau semua aktivitas pengguna di sistem perpustakaan</p>
+                                </div>
+                            </div>
+                            <button onclick="loadActivityLogs()" class="flex items-center gap-2 px-4 py-2.5 bg-indigo-50 text-indigo-600 rounded-xl font-semibold text-sm hover:bg-indigo-100 transition-all">
+                                <span class="material-symbols-outlined text-lg">refresh</span> Refresh
+                            </button>
+                        </div>
+
+                        <!-- Filter Bar -->
+                        <div class="flex flex-col sm:flex-row gap-3">
+                            <div class="flex-1 relative">
+                                <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-xl">search</span>
+                                <input type="text" id="logSearchInput" placeholder="Cari nama, aksi, atau detail..."
+                                    class="w-full pl-10 pr-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-400 transition-all"
+                                    oninput="filterActivityLogs()">
+                            </div>
+                            <select id="logRoleFilter" onchange="filterActivityLogs()"
+                                class="px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-400 transition-all cursor-pointer">
+                                <option value="">Semua Role</option>
+                                <option value="admin">Admin</option>
+                                <option value="teacher">Guru</option>
+                                <option value="student">Siswa</option>
+                            </select>
+                            <select id="logActionFilter" onchange="filterActivityLogs()"
+                                class="px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-400 transition-all cursor-pointer">
+                                <option value="">Semua Aksi</option>
+                                <option value="Login">Login</option>
+                                <option value="Logout">Logout</option>
+                                <option value="Tambah Buku">Tambah Buku</option>
+                                <option value="Hapus Buku">Hapus Buku</option>
+                                <option value="Setujui Peminjaman">Setujui Peminjaman</option>
+                                <option value="Tolak Peminjaman">Tolak Peminjaman</option>
+                                <option value="Konfirmasi Pengembalian">Konfirmasi Pengembalian</option>
+                                <option value="Ajukan Peminjaman">Ajukan Peminjaman</option>
+                                <option value="Ajukan Pengembalian">Ajukan Pengembalian</option>
+                                <option value="Batalkan Peminjaman">Batalkan Peminjaman</option>
+                                <option value="Setujui Guru">Setujui Guru</option>
+                                <option value="Tolak Guru">Tolak Guru</option>
+                                <option value="Hapus Guru">Hapus Guru</option>
+                                <option value="Hapus Siswa">Hapus Siswa</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Stats Cards -->
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                        <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-4">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 bg-blue-50 rounded-lg flex items-center justify-center">
+                                    <span class="material-symbols-outlined text-blue-500">query_stats</span>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-gray-500 font-medium">Total Log</p>
+                                    <p class="text-xl font-bold text-gray-800" id="logStatTotal">0</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-4">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 bg-green-50 rounded-lg flex items-center justify-center">
+                                    <span class="material-symbols-outlined text-green-500">login</span>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-gray-500 font-medium">Login Hari Ini</p>
+                                    <p class="text-xl font-bold text-gray-800" id="logStatLoginToday">0</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-4">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 bg-amber-50 rounded-lg flex items-center justify-center">
+                                    <span class="material-symbols-outlined text-amber-500">swap_horiz</span>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-gray-500 font-medium">Transaksi Hari Ini</p>
+                                    <p class="text-xl font-bold text-gray-800" id="logStatTransToday">0</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-4">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 bg-purple-50 rounded-lg flex items-center justify-center">
+                                    <span class="material-symbols-outlined text-purple-500">people</span>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-gray-500 font-medium">User Aktif Hari Ini</p>
+                                    <p class="text-xl font-bold text-gray-800" id="logStatActiveUsers">0</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Logs Table -->
+                    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
                         <div class="overflow-x-auto">
-                            <table class="w-full text-left border-collapse">
-                                <thead>
-                                    <tr class="text-gray-500 border-b border-gray-100 text-sm">
-                                        <th class="py-3 px-4 font-bold w-16">Foto</th>
-                                        <th class="py-3 px-4 font-bold">Nama</th>
-                                        <th class="py-3 px-4 font-bold">Jabatan</th>
-                                        <th class="py-3 px-4 font-bold">Kontak</th>
-                                        <th class="py-3 px-4 font-bold text-center w-24">Aksi</th>
+                            <table class="w-full text-left text-sm">
+                                <thead class="bg-gradient-to-r from-gray-50 to-gray-100 text-gray-600 sticky top-0 z-10">
+                                    <tr>
+                                        <th class="px-6 py-4 font-semibold text-xs uppercase tracking-wider">#</th>
+                                        <th class="px-6 py-4 font-semibold text-xs uppercase tracking-wider">Waktu</th>
+                                        <th class="px-6 py-4 font-semibold text-xs uppercase tracking-wider">Pengguna</th>
+                                        <th class="px-6 py-4 font-semibold text-xs uppercase tracking-wider">Role</th>
+                                        <th class="px-6 py-4 font-semibold text-xs uppercase tracking-wider">Aksi</th>
+                                        <th class="px-6 py-4 font-semibold text-xs uppercase tracking-wider">Detail</th>
                                     </tr>
                                 </thead>
-                                <tbody id="pengurusTableBody" class="text-sm text-gray-700">
-                                    <!-- Pengurus List will be loaded here -->
+                                <tbody id="activityLogsTableBody" class="divide-y divide-gray-100">
+                                    <tr>
+                                        <td colspan="6" class="px-6 py-16 text-center">
+                                            <div class="flex flex-col items-center">
+                                                <span class="material-symbols-outlined text-5xl text-gray-300 mb-3">history</span>
+                                                <p class="text-gray-400 font-medium">Klik "Refresh" untuk memuat data log</p>
+                                            </div>
+                                        </td>
+                                    </tr>
                                 </tbody>
                             </table>
+                        </div>
+                        <!-- Pagination -->
+                        <div class="flex items-center justify-between px-6 py-4 border-t border-gray-100 bg-gray-50/50">
+                            <p class="text-sm text-gray-500" id="logPaginationInfo">Menampilkan 0 dari 0 data</p>
+                            <div class="flex items-center gap-2">
+                                <button onclick="changeLogPage(-1)" class="px-3 py-1.5 text-sm font-medium text-gray-600 bg-white border border-gray-200 rounded-lg hover:bg-gray-50 transition-all disabled:opacity-50" id="logPrevBtn" disabled>
+                                    <span class="material-symbols-outlined text-base">chevron_left</span>
+                                </button>
+                                <span class="text-sm font-semibold text-gray-700" id="logPageNum">1</span>
+                                <button onclick="changeLogPage(1)" class="px-3 py-1.5 text-sm font-medium text-gray-600 bg-white border border-gray-200 rounded-lg hover:bg-gray-50 transition-all disabled:opacity-50" id="logNextBtn" disabled>
+                                    <span class="material-symbols-outlined text-base">chevron_right</span>
+                                </button>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -1650,7 +1804,7 @@ $currentUser = $stmt->fetch(PDO::FETCH_ASSOC);
                     <p id="promptMessage" class="text-xs text-gray-500">Please enter details below</p>
                 </div>
             </div>
-            <div class="mb-6">
+            <div class="mb-6" id="promptInputContainer">
                 <textarea id="promptInput" rows="3"
                     class="w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-50 text-sm focus:border-blue-500 focus:bg-white transition-all outline-none resize-none"
                     placeholder="Type here..."></textarea>
@@ -1675,12 +1829,14 @@ $currentUser = $stmt->fetch(PDO::FETCH_ASSOC);
             loadReturnRequests();
             loadPendingTeachers(); // Cek pendaftaran guru yang menunggu ACC
             loadPendingStudents(); // Cek pendaftaran siswa
+            loadFines();           // Init badge denda/hilang
             // Auto-refresh every 30s
             setInterval(() => {
                 loadRequests();
                 loadReturnRequests();
                 loadPendingTeachers();
                 loadPendingStudents();
+                loadFines();
             }, 30000);
         });
 
@@ -1716,8 +1872,11 @@ $currentUser = $stmt->fetch(PDO::FETCH_ASSOC);
                     'teachers': 'Database Guru Terdaftar',
                     'pending_teachers': 'Persetujuan Pendaftaran Guru Baru',
                     'associations': 'Asosiasi Wali Kelas & Siswa',
+                    'reports': 'Laporan & Cetak PDF',
                     'settings': 'Pengaturan Admin',
-                    'struktur_pengurus': 'Manajemen Struktur Pengurus'
+                    'struktur_pengurus': 'Manajemen Struktur Pengurus',
+                    'activity_logs': 'Log Aktivitas Sistem',
+                    'fines': 'Manajemen Denda & Buku Hilang'
                 };
                 pageTitle.innerText = titles[page];
 
@@ -1732,6 +1891,8 @@ $currentUser = $stmt->fetch(PDO::FETCH_ASSOC);
                 if (page === 'active_loans' || page === 'active_loans_teacher') loadActiveLoans();
                 if (page === 'return_requests' || page === 'return_requests_teacher') loadReturnRequests();
                 if (page === 'dashboard') loadStats();
+                if (page === 'fines') loadFines();
+                if (page === 'activity_logs') loadActivityLogs();
             });
         });
 
@@ -1780,9 +1941,17 @@ $currentUser = $stmt->fetch(PDO::FETCH_ASSOC);
             closeConfirm(true);
         }
 
-        function showPrompt(title, message, defaultValue, callback) {
+        function showPrompt(title, message, defaultValue, callback, type = 'textarea', placeholder = 'Type here...') {
             $('#promptTitle').text(title);
             $('#promptMessage').text(message);
+            
+            const container = $('#promptInputContainer');
+            if (type === 'number') {
+                container.html(`<input type="text" inputmode="numeric" pattern="[0-9]*" id="promptInput" class="w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-50 text-sm focus:border-blue-500 focus:bg-white transition-all outline-none" placeholder="${placeholder}" oninput="this.value = this.value.replace(/[^0-9]/g, '')">`);
+            } else {
+                container.html(`<textarea id="promptInput" rows="3" class="w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-50 text-sm focus:border-blue-500 focus:bg-white transition-all outline-none resize-none" placeholder="${placeholder}"></textarea>`);
+            }
+            
             $('#promptInput').val(defaultValue);
             promptCallback = callback;
             $('#customPromptModal').removeClass('hidden');
@@ -1828,6 +1997,12 @@ $currentUser = $stmt->fetch(PDO::FETCH_ASSOC);
 
                     // Chart
                     renderChart(res.stats.categories);
+                    
+                    if (res.stats.categories && res.stats.categories.length > 0) {
+                        $('#mostPopularCategory').text(res.stats.categories[0].label);
+                    } else {
+                        $('#mostPopularCategory').text('-');
+                    }
                 }
             });
         }
@@ -1837,15 +2012,19 @@ $currentUser = $stmt->fetch(PDO::FETCH_ASSOC);
             const ctx = document.getElementById('categoryChart').getContext('2d');
             if (statsChart) statsChart.destroy();
 
+            // Generate dynamic colors
+            const baseColors = ['#3b82f6', '#10b981', '#f59e0b', '#ef4444', '#8b5cf6', '#ec4899', '#6366f1', '#14b8a6', '#f43f5e', '#84cc16'];
+            const bgColors = data.map((_, i) => baseColors[i % baseColors.length]);
+
             statsChart = new Chart(ctx, {
                 type: 'doughnut',
                 data: {
                     labels: data.map(d => d.label),
                     datasets: [{
                         data: data.map(d => d.percent),
-                        backgroundColor: [
-                            '#3b82f6', '#10b981', '#f59e0b', '#ef4444', '#8b5cf6', '#ec4899', '#6366f1'
-                        ]
+                        backgroundColor: bgColors,
+                        borderWidth: 2,
+                        borderColor: '#ffffff'
                     }]
                 },
                 options: {
@@ -2319,23 +2498,39 @@ $currentUser = $stmt->fetch(PDO::FETCH_ASSOC);
                 let htmlS = '', htmlT = '';
                 let countS = 0, countT = 0;
                 res.requests.forEach(r => {
-                    let row = `<tr class="border-b border-gray-50 bg-white hover:bg-green-50/50 transition-colors">
-                        <td class="p-3 font-medium text-gray-800">${r.user_name}</td>
-                        <td class="p-3 text-gray-500">${r.user_class || '-'}</td>
-                         <td class="p-3 text-gray-700">${r.book_title}</td>
-                        <td class="p-3 text-gray-500 text-xs">${r.borrow_date}</td>
-                        <td class="p-3 text-center flex justify-center gap-2">
-                            <button onclick="approveLoan(${r.id})" class="px-3 py-1 bg-green-500 text-white rounded-lg text-xs font-bold hover:bg-green-600 transition-colors shadow-sm">Setujui</button>
-                            <button onclick="rejectLoan(${r.id})" class="px-3 py-1 bg-red-500 text-white rounded-lg text-xs font-bold hover:bg-red-600 transition-colors shadow-sm">Tolak</button>
-                        </td>
-                    </tr>`;
-                    if (r.user_role === 'teacher') { htmlT += row; countT++; } else { htmlS += row; countS++; }
+                    const initial = r.user_name.charAt(0).toUpperCase();
+                    let card = `
+                    <div class="bg-white border border-gray-100 rounded-2xl p-5 shadow-sm hover:shadow-md transition-shadow flex flex-col gap-4">
+                        <div class="flex items-start gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center font-bold text-lg shrink-0">${initial}</div>
+                            <div class="flex-1 min-w-0">
+                                <div class="font-bold text-gray-800 text-base truncate" title="${r.user_name}">${r.user_name}</div>
+                                <div class="text-xs text-gray-500 font-mono mt-0.5">${r.user_role === 'teacher' ? 'Guru' : 'Kelas: ' + (r.user_class || '-')}</div>
+                            </div>
+                        </div>
+                        <div class="bg-gray-50 rounded-xl p-3 border border-gray-100 flex-1">
+                            <p class="text-gray-400 font-bold uppercase tracking-wide text-[10px] mb-1">Buku yang dipinjam</p>
+                            <p class="text-gray-700 font-semibold text-sm line-clamp-2" title="${r.book_title}">${r.book_title}</p>
+                            <div class="flex items-center gap-1 mt-2 text-xs text-gray-500">
+                                <span class="material-symbols-outlined text-[14px]">calendar_today</span> ${r.borrow_date}
+                            </div>
+                        </div>
+                        <div class="flex gap-2 pt-1 mt-auto">
+                            <button onclick="approveLoan(${r.id})" class="flex-1 py-2.5 bg-green-500 text-white rounded-xl text-xs font-bold hover:bg-green-600 transition-colors shadow-sm flex items-center justify-center gap-1">
+                                <span class="material-symbols-outlined text-sm">check_circle</span> Setujui
+                            </button>
+                            <button onclick="rejectLoan(${r.id})" class="flex-1 py-2.5 bg-red-100 text-red-600 border border-red-200 rounded-xl text-xs font-bold hover:bg-red-200 transition-colors flex items-center justify-center gap-1">
+                                <span class="material-symbols-outlined text-sm">close</span> Tolak
+                            </button>
+                        </div>
+                    </div>`;
+                    if (r.user_role === 'teacher') { htmlT += card; countT++; } else { htmlS += card; countS++; }
                 });
 
-                $('#requestsTableBody').html(htmlS);
+                $('#requestsCardContainer').html(htmlS);
                 if (countS === 0) $('#noRequestsMsg').removeClass('hidden'); else $('#noRequestsMsg').addClass('hidden');
 
-                $('#requestsTableBody_Teacher').html(htmlT);
+                $('#requestsTeacherCardContainer').html(htmlT);
                 if (countT === 0) $('#noRequestsMsg_Teacher').removeClass('hidden'); else $('#noRequestsMsg_Teacher').addClass('hidden');
 
                 if (countS > 0) $('#pendingBadgeSidebar').text(countS).removeClass('hidden'); else $('#pendingBadgeSidebar').addClass('hidden');
@@ -2360,7 +2555,52 @@ $currentUser = $stmt->fetch(PDO::FETCH_ASSOC);
         }
 
         // 4. Active Loans
-        function loadActiveLoans() {
+
+function editFine(id, currentAmount) {
+    showPrompt('Ubah Nominal Denda', 'Masukkan nominal denda baru (hanya angka):', currentAmount, (newAmount) => {
+        if (newAmount === null) return;
+        const amt = parseInt(newAmount);
+        if (isNaN(amt) || amt < 0) {
+            showAlert('Error', 'Nominal harus berupa angka valid', 'error');
+            return;
+        }
+        $.post('../../../backend/api/api_admin.php', { action: 'update_fine_amount', denda_id: id, amount: amt }, (res) => {
+            if (res.success) {
+                showAlert('Berhasil', res.message, 'success');
+                loadFines();
+            } else {
+                showAlert('Gagal', res.message, 'error');
+            }
+        }, 'json');
+    });
+}
+
+function payFine(id) {
+    showConfirm('Pelunasan Denda', 'Tandai denda sebagai LUNAS? Pastikan peminjam sudah membayar secara tunai sesuai nominal yang tertera.', () => {
+        $.post('../../../backend/api/api_admin.php', { action: 'pay_fine', denda_id: id }, (res) => {
+            if (res.success) {
+                showAlert('Berhasil', res.message, 'success');
+                loadFines();
+            } else {
+                showAlert('Gagal', res.message, 'error');
+            }
+        }, 'json');
+    });
+}
+
+function reportLost(loan_id) {
+    showConfirm('Lapor Buku Hilang', 'Buku ini akan ditandai HILANG dan denda akan otomatis masuk ke tagihan peminjam. Lanjutkan?', () => {
+        $.post('../../../backend/api/api_admin.php', { action: 'report_lost_book', loan_id: loan_id }, (res) => {
+            if (res.success) {
+                showAlert('Berhasil', res.message, 'success');
+                loadActiveLoans();
+            } else {
+                showAlert('Gagal', res.message, 'error');
+            }
+        }, 'json');
+    });
+}
+function loadActiveLoans() {
             $.get('../../../backend/api/api_admin.php?action=get_active_borrowers', (res) => {
                 let htmlS = '', htmlT = '';
                 let countS = 0, countT = 0;
@@ -2368,29 +2608,52 @@ $currentUser = $stmt->fetch(PDO::FETCH_ASSOC);
                     const today = new Date();
                     const due = new Date(b.return_date);
                     const isLate = today > due;
-                    let row = `<tr class="border-b border-gray-50">
-                        <td class="p-3 font-bold text-gray-800">${b.user_name} <br> <span class="text-[10px] text-gray-400 font-normal">${b.username}</span></td>
-                         <td class="p-3 text-gray-500 text-sm">${b.user_class || '-'}</td>
-                         <td class="p-3 text-gray-700">${b.book_title}</td>
-                        <td class="p-3 text-gray-500 text-xs">${b.borrow_date}</td>
-                        <td class="p-3 text-xs font-bold ${isLate ? 'text-red-500' : 'text-green-600'}">${b.return_date || '-'}</td>
-                        <td class="p-3 text-center">
-                            <button onclick="sendWarning(${b.loan_id}, ${b.user_id})" class="px-3 py-1 bg-amber-100 text-amber-700 border border-amber-200 rounded-lg text-xs font-bold hover:bg-amber-200 transition-colors">
-                                <span class="material-symbols-outlined text-sm align-middle">notifications</span> Ingatkan
+                    const initial = b.user_name.charAt(0).toUpperCase();
+                    let card = `
+                    <div class="bg-white border ${isLate ? 'border-red-200 shadow-red-100' : 'border-gray-100'} rounded-2xl p-5 shadow-sm hover:shadow-md transition-shadow flex flex-col gap-4">
+                        <div class="flex items-start gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center font-bold text-lg shrink-0">${initial}</div>
+                            <div class="flex-1 min-w-0">
+                                <div class="font-bold text-gray-800 text-base truncate" title="${b.user_name}">${b.user_name}</div>
+                                <div class="text-xs text-gray-500 font-mono mt-0.5">${b.user_role === 'teacher' ? 'NIP: ' : 'NISN: '}${b.username}</div>
+                            </div>
+                        </div>
+                        <div class="bg-gray-50 rounded-xl p-3 border border-gray-100 flex-1">
+                            <p class="text-gray-400 font-bold uppercase tracking-wide text-[10px] mb-1">Buku yang dipinjam</p>
+                            <p class="text-gray-700 font-semibold text-sm line-clamp-2" title="${b.book_title}">${b.book_title}</p>
+                            <div class="mt-3 flex justify-between items-center text-xs">
+                                <div>
+                                    <p class="text-gray-400 text-[10px] uppercase font-bold">Tgl Pinjam</p>
+                                    <p class="text-gray-600 font-medium">${b.borrow_date}</p>
+                                </div>
+                                <div class="text-right">
+                                    <p class="text-gray-400 text-[10px] uppercase font-bold">Jatuh Tempo</p>
+                                    <p class="font-bold ${isLate ? 'text-red-500' : 'text-green-600'}">${b.return_date || '-'}</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex gap-2 pt-1 mt-auto items-center">
+                            <button onclick="sendWarning(${b.loan_id}, ${b.user_id})" class="flex-1 py-2.5 bg-amber-100 text-amber-700 border border-amber-200 rounded-xl text-xs font-bold hover:bg-amber-200 transition-colors flex items-center justify-center gap-1">
+                                <span class="material-symbols-outlined text-sm">notifications</span> Ingatkan ${b.warning_count > 0 ? `<span class="ml-1 text-[10px] bg-red-500 text-white px-1.5 py-0.5 rounded-full">${b.warning_count}</span>` : ''}
                             </button>
-                            ${b.warning_count > 0 ? `<span class="ml-1 text-[10px] bg-red-500 text-white px-1.5 rounded-full">${b.warning_count}</span>` : ''}
-                        </td>
-                        <td class="p-3 text-center">
-                            <button onclick="confirmReturn(${b.loan_id}, ${b.book_id})" class="px-3 py-1.5 bg-green-500 text-white rounded-lg text-xs font-bold hover:bg-green-600 transition-colors shadow-sm flex items-center gap-1 mx-auto">
+                            <button onclick="confirmReturn(${b.loan_id}, ${b.book_id})" class="flex-1 py-2.5 bg-green-500 text-white rounded-xl text-xs font-bold hover:bg-green-600 transition-colors shadow-sm flex items-center justify-center gap-1">
                                 <span class="material-symbols-outlined text-sm">check_circle</span> Selesai
                             </button>
-                        </td>
-                    </tr>`;
-                    if (b.user_role === 'teacher') { htmlT += row; countT++; } else { htmlS += row; countS++; }
+                        </div>
+                        <div class="flex gap-2 pt-2 items-center w-full mt-2">
+                            <button onclick="reportLost(${b.loan_id})" class="w-full py-2.5 bg-red-50 text-red-600 border border-red-200 rounded-xl text-xs font-bold hover:bg-red-500 hover:text-white transition-colors shadow-sm flex items-center justify-center gap-1">
+                                <span class="material-symbols-outlined text-sm">warning</span> Lapor Buku Hilang
+                            </button>
+                        </div>
+                    </div>`;
+                    if (b.user_role === 'teacher') { htmlT += card; countT++; } else { htmlS += card; countS++; }
                 });
 
-                $('#activeLoansTableBody').html(countS > 0 ? htmlS : '<tr><td colspan="7" class="p-4 text-center text-gray-400">Tidak ada peminjaman aktif</td></tr>');
-                $('#activeLoansTableBody_Teacher').html(countT > 0 ? htmlT : '<tr><td colspan="7" class="p-4 text-center text-gray-400">Tidak ada peminjaman aktif</td></tr>');
+                $('#activeLoansCardContainer').html(htmlS);
+                if (countS === 0) $('#noActiveLoansMsg').removeClass('hidden'); else $('#noActiveLoansMsg').addClass('hidden');
+
+                $('#activeLoansTeacherCardContainer').html(htmlT);
+                if (countT === 0) $('#noActiveLoansTeacherMsg').removeClass('hidden'); else $('#noActiveLoansTeacherMsg').addClass('hidden');
             });
         }
 
@@ -2427,36 +2690,49 @@ $currentUser = $stmt->fetch(PDO::FETCH_ASSOC);
                 let countS = 0, countT = 0;
 
                 res.pending_returns.forEach(r => {
-                    let rowHtml = `<tr class="border-b border-gray-50 bg-white hover:bg-green-50/50 transition-colors">
-                        <td class="p-3">
-                            <div class="font-bold text-gray-800">${r.user_name}</div>
-                            <div class="text-xs text-blue-600 font-mono mt-0.5">${r.user_role === 'teacher' ? 'NIP/No' : 'NISN'}: ${r.username}</div>
-                        </td>
-                        <td class="p-3 text-gray-500 font-medium">${r.user_class || '-'}</td>
-                        <td class="p-3 text-gray-700 font-semibold">${r.book_title}</td>
-                        <td class="p-3 text-gray-500 text-xs">${r.borrow_date}</td>
-                        <td class="p-3 text-center flex items-center justify-center gap-2">
-                            <button onclick="confirmReturn(${r.loan_id}, ${r.book_id})" class="px-3 py-2 bg-green-500 text-white rounded-lg text-xs font-bold hover:bg-green-600 transition-colors shadow-sm flex items-center gap-1">
+                    const initial = r.user_name.charAt(0).toUpperCase();
+                    let cardHtml = `
+                    <div class="bg-white border border-green-100 rounded-2xl p-5 shadow-sm hover:shadow-md transition-shadow flex flex-col gap-4">
+                        <div class="flex items-start gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-green-400 to-green-600 flex items-center justify-center font-bold text-lg text-white shrink-0">${initial}</div>
+                            <div class="flex-1 min-w-0">
+                                <div class="font-bold text-gray-800 text-base truncate" title="${r.user_name}">${r.user_name}</div>
+                                <div class="text-xs text-blue-600 font-mono mt-0.5">${r.user_role === 'teacher' ? 'NIP/No' : 'NISN'}: ${r.username}</div>
+                                <div class="text-xs text-gray-500 mt-0.5">${r.user_role === 'teacher' ? 'Guru' : 'Kelas: ' + (r.user_class || '-')}</div>
+                            </div>
+                        </div>
+                        <div class="bg-gray-50 rounded-xl p-3 border border-gray-100 flex-1">
+                            <p class="text-gray-400 font-bold uppercase tracking-wide text-[10px] mb-1">Buku yang dikembalikan</p>
+                            <p class="text-gray-700 font-semibold text-sm line-clamp-2" title="${r.book_title}">${r.book_title}</p>
+                            <div class="mt-2 flex justify-between items-center text-xs">
+                                <div>
+                                    <p class="text-gray-400 text-[10px] uppercase font-bold">Tgl Pinjam</p>
+                                    <p class="text-gray-600 font-medium">${r.borrow_date}</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex gap-2 pt-1 mt-auto">
+                            <button onclick="confirmReturn(${r.loan_id}, ${r.book_id})" class="flex-1 py-2.5 bg-green-500 text-white rounded-xl text-xs font-bold hover:bg-green-600 transition-colors shadow-sm flex items-center justify-center gap-1">
                                 <span class="material-symbols-outlined text-sm">check_circle</span> Selesai
                             </button>
-                            <button onclick="rejectReturn(${r.loan_id})" class="px-3 py-2 bg-red-100 text-red-600 border border-red-200 rounded-lg text-xs font-bold hover:bg-red-200 transition-colors shadow-sm flex items-center gap-1">
+                            <button onclick="rejectReturn(${r.loan_id})" class="flex-1 py-2.5 bg-red-100 text-red-600 border border-red-200 rounded-xl text-xs font-bold hover:bg-red-200 transition-colors flex items-center justify-center gap-1">
                                 <span class="material-symbols-outlined text-sm">close</span> Tolak
                             </button>
-                        </td>
-                    </tr>`;
+                        </div>
+                    </div>`;
                     if (r.user_role === 'teacher') {
-                        htmlT += rowHtml;
+                        htmlT += cardHtml;
                         countT++;
                     } else {
-                        htmlS += rowHtml;
+                        htmlS += cardHtml;
                         countS++;
                     }
                 });
 
-                $('#returnRequestsTableBody').html(htmlS);
+                $('#returnRequestsCardContainer').html(htmlS);
                 if (countS === 0) $('#noReturnRequestsMsg').removeClass('hidden'); else $('#noReturnRequestsMsg').addClass('hidden');
 
-                $('#returnRequestsTableBody_Teacher').html(htmlT);
+                $('#returnRequestsTeacherCardContainer').html(htmlT);
                 if (countT === 0) $('#noReturnRequestsMsg_Teacher').removeClass('hidden'); else $('#noReturnRequestsMsg_Teacher').addClass('hidden');
 
                 if (countS > 0) $('#returnBadgeSidebar').text(countS).removeClass('hidden'); else $('#returnBadgeSidebar').addClass('hidden');
@@ -2481,30 +2757,47 @@ $currentUser = $stmt->fetch(PDO::FETCH_ASSOC);
         function loadStudents() {
             $.get('../../../backend/api/api_admin.php?action=get_students', (res) => {
                 let html = '';
-                if (res.students.length === 0) html = '<tr><td colspan="5" class="p-4 text-center text-gray-400">Belum ada data siswa</td></tr>';
-                else {
-                    res.students.forEach(s => {
-                        html += `<tr class="border-b border-gray-50 hover:bg-gray-50 transition-colors">
-                            <td class="p-4">
-                                <div class="font-bold text-gray-800">${s.full_name}</div>
-                                <div class="text-[10px] text-gray-400 mt-0.5">${s.username}</div>
-                            </td>
-                            <td class="p-4 text-gray-600 font-medium">${s.class}</td>
-                            <td class="p-4 text-gray-500 text-sm">${s.email}</td>
-                            <td class="p-4 text-gray-500 text-sm whitespace-nowrap">${s.phone || '-'}</td>
-                            <td class="p-4 text-center">
+                if (res.students.length === 0) {
+                    $('#studentsCardContainer').html('');
+                    $('#noStudentsMsg').removeClass('hidden');
+                    return;
+                }
+                $('#noStudentsMsg').addClass('hidden');
+                res.students.forEach(s => {
+                    const initial = s.full_name.charAt(0).toUpperCase();
+                    const avatarHTML = s.avatar ? 
+                        `<img src="../../assets/uploads/avatars/${s.avatar}" class="w-12 h-12 rounded-xl object-cover shrink-0 border border-gray-100">` : 
+                        `<div class="w-12 h-12 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center font-bold text-xl shrink-0">${initial}</div>`;
+                    html += `
+                    <div class="bg-white border border-gray-100 rounded-2xl p-5 shadow-sm hover:shadow-md transition-shadow flex flex-col gap-4">
+                        <div class="flex items-start gap-3">
+                            ${avatarHTML}
+                            <div class="flex-1 min-w-0">
+                                <div class="font-bold text-gray-800 text-base truncate" title="${s.full_name}">${s.full_name}</div>
+                                <div class="text-xs text-gray-500 font-mono mt-0.5">NISN: ${s.username}</div>
+                                <div class="text-xs text-blue-600 font-medium mt-0.5">Kelas: ${s.class}</div>
+                            </div>
+                            <div class="shrink-0">
                                 ${s.is_online == 1
                                 ? '<span class="inline-flex items-center gap-1 px-2 py-1 bg-green-100 text-green-700 text-[10px] font-bold rounded-full"><span class="w-1.5 h-1.5 bg-green-500 rounded-full animate-pulse"></span>Online</span>'
                                 : '<span class="inline-flex items-center gap-1 px-2 py-1 bg-gray-100 text-gray-500 text-[10px] font-bold rounded-full"><span class="w-1.5 h-1.5 bg-gray-400 rounded-full"></span>Offline</span>'}
-                            </td>
-                            <td class="p-4 text-center whitespace-nowrap flex items-center justify-center gap-2">
-                                <button onclick='editStudent(${JSON.stringify(s)})' class="px-3 py-1.5 bg-blue-50 text-blue-600 rounded-lg text-xs font-bold hover:bg-blue-100 transition-colors">Edit</button>
-                                <button onclick="deleteStudent(${s.id})" class="px-3 py-1.5 bg-red-50 text-red-600 rounded-lg text-xs font-bold hover:bg-red-100 transition-colors">Hapus</button>
-                            </td>
-                        </tr>`;
-                    });
-                }
-                $('#studentsTableBody').html(html);
+                            </div>
+                        </div>
+                        <div class="bg-gray-50 rounded-xl p-3 border border-gray-100 text-xs text-gray-600 flex flex-col gap-1.5">
+                            <div class="flex items-center gap-2"><span class="material-symbols-outlined text-[14px] text-gray-400">mail</span> ${s.email || '-'}</div>
+                            <div class="flex items-center gap-2"><span class="material-symbols-outlined text-[14px] text-gray-400">call</span> ${s.phone || '-'}</div>
+                        </div>
+                        <div class="flex gap-2 pt-1 mt-auto">
+                            <button onclick='editStudent(${JSON.stringify(s).replace(/'/g, "&#39;")})' class="flex-1 py-2 bg-blue-50 text-blue-600 rounded-xl text-xs font-bold hover:bg-blue-100 transition-colors flex items-center justify-center gap-1">
+                                <span class="material-symbols-outlined text-sm">edit</span> Edit
+                            </button>
+                            <button onclick="deleteStudent(${s.id})" class="flex-1 py-2 bg-red-50 text-red-600 rounded-xl text-xs font-bold hover:bg-red-100 transition-colors flex items-center justify-center gap-1">
+                                <span class="material-symbols-outlined text-sm">delete</span> Hapus
+                            </button>
+                        </div>
+                    </div>`;
+                });
+                $('#studentsCardContainer').html(html);
             });
         }
 
@@ -2555,37 +2848,51 @@ $currentUser = $stmt->fetch(PDO::FETCH_ASSOC);
         function loadTeachers() {
             $.get('../../../backend/api/api_admin.php?action=get_teachers', (res) => {
                 let html = '';
-                if (res.teachers.length === 0) html = '<tr><td colspan="7" class="p-4 text-center text-gray-400">Belum ada guru terdaftar</td></tr>';
-                else {
-                    res.teachers.forEach(t => {
-                        const isApproved = t.is_approved == 1;
-                        const statusBadge = isApproved
-                            ? `<span class="inline-flex items-center gap-1 px-2 py-1 bg-green-100 text-green-700 text-[10px] font-bold rounded-full"><span class="w-1.5 h-1.5 bg-green-500 rounded-full"></span>Aktif</span>`
-                            : `<span class="inline-flex items-center gap-1 px-2 py-1 bg-orange-100 text-orange-700 text-[10px] font-bold rounded-full"><span class="w-1.5 h-1.5 bg-orange-500 rounded-full animate-pulse"></span>Menunggu</span>`;
-                        html += `<tr class="border-b border-gray-50 hover:bg-gray-50 transition-colors">
-                            <td class="p-3">
-                                <div class="font-bold text-gray-800">${t.full_name}</div>
-                                <div class="text-[10px] text-gray-400">${t.username}</div>
-                            </td>
-                            <td class="p-3 text-gray-600 text-sm">${t.username || '-'}</td>
-                            <td class="p-3 text-gray-600 text-sm">${t.subject || '-'}</td>
-                            <td class="p-3 text-gray-600 text-sm">${t.email || '-'}</td>
-                            <td class="p-3 text-gray-500 text-xs">${t.phone || '-'}</td>
-                            <td class="p-3 text-center">
-                                ${t.is_online == 1
-                                ? '<span class="inline-flex items-center gap-1 px-2 py-1 bg-green-100 text-green-700 text-[10px] font-bold rounded-full"><span class="w-1.5 h-1.5 bg-green-500 rounded-full animate-pulse"></span>Online</span>'
-                                : '<span class="inline-flex items-center gap-1 px-2 py-1 bg-gray-100 text-gray-500 text-[10px] font-bold rounded-full"><span class="w-1.5 h-1.5 bg-gray-400 rounded-full"></span>Offline</span>'}
-                            </td>
-                            <td class="p-3 text-center">${statusBadge}</td>
-                            <td class="p-3 text-center whitespace-nowrap">
-                                ${!isApproved ? `<button onclick="approveTeacher(${t.id})" class="px-2 py-1 bg-green-100 text-green-700 rounded text-xs font-bold hover:bg-green-200 mx-0.5">ACC</button>` : ''}
-                                <button onclick='editTeacher(${JSON.stringify(t)})' class="px-2 py-1 bg-blue-100 text-blue-600 rounded text-xs font-bold hover:bg-blue-200 mx-0.5">Edit</button>
-                                <button onclick="deleteTeacher(${t.id})" class="px-2 py-1 bg-red-100 text-red-600 rounded text-xs font-bold hover:bg-red-200 mx-0.5">Hapus</button>
-                            </td>
-                        </tr>`;
-                    });
+                if (res.teachers.length === 0) {
+                    $('#teachersCardContainer').html('');
+                    $('#noTeachersMsg').removeClass('hidden');
+                    return;
                 }
-                $('#teachersTableBody').html(html);
+                $('#noTeachersMsg').addClass('hidden');
+                res.teachers.forEach(t => {
+                    const isApproved = t.is_approved == 1;
+                    const statusBadge = isApproved
+                        ? `<span class="inline-flex items-center gap-1 px-2 py-1 bg-green-100 text-green-700 text-[10px] font-bold rounded-full"><span class="w-1.5 h-1.5 bg-green-500 rounded-full"></span>Aktif</span>`
+                        : `<span class="inline-flex items-center gap-1 px-2 py-1 bg-orange-100 text-orange-700 text-[10px] font-bold rounded-full"><span class="w-1.5 h-1.5 bg-orange-500 rounded-full animate-pulse"></span>Menunggu</span>`;
+                    const initial = t.full_name.charAt(0).toUpperCase();
+                    const avatarHTML = t.avatar ? 
+                        `<img src="../../assets/uploads/avatars/${t.avatar}" class="w-12 h-12 rounded-xl object-cover shrink-0 border border-gray-100">` : 
+                        `<div class="w-12 h-12 rounded-xl bg-purple-100 text-purple-600 flex items-center justify-center font-bold text-xl shrink-0">${initial}</div>`;
+                    html += `
+                    <div class="bg-white border border-gray-100 rounded-2xl p-5 shadow-sm hover:shadow-md transition-shadow flex flex-col gap-4">
+                        <div class="flex justify-between items-start">
+                            <div class="flex items-start gap-3">
+                                ${avatarHTML}
+                                <div class="flex-1 min-w-0">
+                                    <div class="font-bold text-gray-800 text-base truncate" title="${t.full_name}">${t.full_name}</div>
+                                    <div class="text-xs text-gray-500 font-mono mt-0.5">NIP: ${t.username || '-'}</div>
+                                    <div class="text-xs text-purple-600 font-medium mt-0.5">Mapel: ${t.subject || '-'}</div>
+                                </div>
+                            </div>
+                            <div class="flex flex-col items-end gap-1 shrink-0">
+                                ${statusBadge}
+                                ${t.is_online == 1
+                                ? '<span class="inline-flex items-center gap-1 px-2 py-1 bg-green-50 text-green-600 text-[9px] font-bold rounded-full border border-green-100"><span class="w-1.5 h-1.5 bg-green-500 rounded-full animate-pulse"></span>Online</span>'
+                                : '<span class="inline-flex items-center gap-1 px-2 py-1 bg-gray-50 text-gray-400 text-[9px] font-bold rounded-full border border-gray-100"><span class="w-1.5 h-1.5 bg-gray-300 rounded-full"></span>Offline</span>'}
+                            </div>
+                        </div>
+                        <div class="bg-gray-50 rounded-xl p-3 border border-gray-100 text-xs text-gray-600 flex flex-col gap-1.5">
+                            <div class="flex items-center gap-2"><span class="material-symbols-outlined text-[14px] text-gray-400">mail</span> <span class="truncate">${t.email || '-'}</span></div>
+                            <div class="flex items-center gap-2"><span class="material-symbols-outlined text-[14px] text-gray-400">call</span> ${t.phone || '-'}</div>
+                        </div>
+                        <div class="flex gap-2 pt-1 mt-auto">
+                            ${!isApproved ? `<button onclick="approveTeacher(${t.id})" class="flex-1 py-2 bg-green-500 text-white rounded-xl text-xs font-bold hover:bg-green-600 transition-colors flex items-center justify-center gap-1 shadow-sm"><span class="material-symbols-outlined text-sm">check</span> Setujui</button>` : ''}
+                            <button onclick='editTeacher(${JSON.stringify(t).replace(/'/g, "&#39;")})' class="flex-1 py-2 bg-blue-50 text-blue-600 rounded-xl text-xs font-bold hover:bg-blue-100 transition-colors flex items-center justify-center gap-1"><span class="material-symbols-outlined text-sm">edit</span> Edit</button>
+                            <button onclick="deleteTeacher(${t.id})" class="flex-1 py-2 bg-red-50 text-red-600 rounded-xl text-xs font-bold hover:bg-red-100 transition-colors flex items-center justify-center gap-1"><span class="material-symbols-outlined text-sm">delete</span> Hapus</button>
+                        </div>
+                    </div>`;
+                });
+                $('#teachersCardContainer').html(html);
             });
         }
 
@@ -2603,38 +2910,55 @@ $currentUser = $stmt->fetch(PDO::FETCH_ASSOC);
 
                 let html = '';
                 if (count === 0) {
-                    $('#pendingStudentsTableBody').html('');
+                    $('#pendingStudentsCardContainer').html('');
                     $('#noPendingStudentsMsg').removeClass('hidden');
                     return;
                 }
                 $('#noPendingStudentsMsg').addClass('hidden');
                 res.students.forEach(s => {
                     const tglDaftar = new Date(s.created_at).toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' });
-                    html += `<tr class="border-b border-gray-50 hover:bg-orange-50/40 transition-colors">
-                        <td class="p-4">
-                            <div class="font-bold text-gray-800">${s.full_name}</div>
-                            <div class="inline-flex items-center gap-1 mt-1 px-2 py-0.5 bg-orange-100 text-orange-700 text-[10px] font-bold rounded-full">
-                                <span class="w-1.5 h-1.5 bg-orange-500 rounded-full animate-pulse"></span> Menunggu Persetujuan
+                    const initial = s.full_name.charAt(0).toUpperCase();
+                    html += `
+                    <div class="bg-white border border-orange-100 rounded-2xl p-5 shadow-sm hover:shadow-md transition-shadow flex flex-col gap-4">
+                        <div class="flex items-start gap-3">
+                            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-blue-400 to-blue-600 flex items-center justify-center text-white text-xl font-bold shrink-0">${initial}</div>
+                            <div class="flex-1 min-w-0">
+                                <div class="font-bold text-gray-800 text-base truncate" title="${s.full_name}">${s.full_name}</div>
+                                <div class="text-xs text-gray-500 font-mono mt-0.5">NISN: ${s.username}</div>
+                                <div class="inline-flex items-center gap-1 mt-1.5 px-2 py-0.5 bg-orange-100 text-orange-700 text-[10px] font-bold rounded-full">
+                                    <span class="w-1.5 h-1.5 bg-orange-500 rounded-full animate-pulse"></span> Menunggu Verifikasi
+                                </div>
                             </div>
-                            <div class="text-[10px] text-gray-400 mt-1">${tglDaftar}</div>
-                        </td>
-                        <td class="p-4 text-gray-600 text-sm font-medium">${s.teacher_name || '-'}</td>
-                        <td class="p-4 text-gray-600 text-sm"><span class="px-2 py-1 bg-gray-100 rounded-full font-mono text-xs">${s.class}</span></td>
-                        <td class="p-4 text-gray-500 text-sm">${s.email || '-'}</td>
-                        <td class="p-4 text-gray-500 text-sm">${s.phone || '-'}</td>
-                        <td class="p-4 text-center">
-                            <div class="flex items-center justify-center gap-2">
-                                <button onclick="approveStudent(${s.id})" class="px-3 py-1.5 bg-green-500 text-white rounded-lg text-xs font-bold hover:bg-green-600 transition-colors shadow-sm flex items-center gap-1">
-                                    <span class="material-symbols-outlined text-sm">check_circle</span> Setujui
-                                </button>
-                                <button onclick="rejectStudentReg(${s.id})" class="px-3 py-1.5 bg-red-100 text-red-600 border border-red-200 rounded-lg text-xs font-bold hover:bg-red-200 transition-colors flex items-center gap-1">
-                                    <span class="material-symbols-outlined text-sm">close</span> Tolak
-                                </button>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2 text-xs">
+                            <div class="bg-gray-50 rounded-xl p-3">
+                                <p class="text-gray-400 font-bold uppercase tracking-wide mb-1">Kelas</p>
+                                <p class="text-gray-700 font-semibold">${s.class || '-'}</p>
                             </div>
-                        </td>
-                    </tr>`;
+                            <div class="bg-gray-50 rounded-xl p-3">
+                                <p class="text-gray-400 font-bold uppercase tracking-wide mb-1">Wali Kelas</p>
+                                <p class="text-gray-700 font-semibold truncate" title="${s.teacher_name || '-'}">${s.teacher_name || '-'}</p>
+                            </div>
+                            <div class="bg-gray-50 rounded-xl p-3">
+                                <p class="text-gray-400 font-bold uppercase tracking-wide mb-1">Email</p>
+                                <p class="text-gray-700 font-semibold truncate" title="${s.email || '-'}">${s.email || '-'}</p>
+                            </div>
+                            <div class="bg-gray-50 rounded-xl p-3">
+                                <p class="text-gray-400 font-bold uppercase tracking-wide mb-1">WhatsApp</p>
+                                <p class="text-gray-700 font-semibold">${s.phone || '-'}</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-2 pt-1">
+                            <button onclick="approveStudent(${s.id})" class="flex-1 py-2.5 bg-green-500 text-white rounded-xl text-xs font-bold hover:bg-green-600 transition-colors shadow-sm flex items-center justify-center gap-1.5">
+                                <span class="material-symbols-outlined text-sm">check_circle</span> Setujui
+                            </button>
+                            <button onclick="rejectStudentReg(${s.id})" class="flex-1 py-2.5 bg-red-100 text-red-600 border border-red-200 rounded-xl text-xs font-bold hover:bg-red-200 transition-colors flex items-center justify-center gap-1.5">
+                                <span class="material-symbols-outlined text-sm">close</span> Tolak
+                            </button>
+                        </div>
+                    </div>`;
                 });
-                $('#pendingStudentsTableBody').html(html);
+                $('#pendingStudentsCardContainer').html(html);
             });
         }
 
@@ -2716,7 +3040,7 @@ $currentUser = $stmt->fetch(PDO::FETCH_ASSOC);
             });
         }
 
-        // Muat daftar guru yang menunggu ACC
+        // Muat daftar guru yang menunggu verifikasi
         function loadPendingTeachers() {
             $.get('../../../backend/api/api_admin.php?action=get_pending_teachers', (res) => {
                 const count = res.teachers ? res.teachers.length : 0;
@@ -2730,41 +3054,58 @@ $currentUser = $stmt->fetch(PDO::FETCH_ASSOC);
                     $('#pendingTeacherBadgeMobile').addClass('hidden');
                 }
 
-                // Render tabel
-                let html = '';
+                // Render cards
                 if (count === 0) {
-                    $('#pendingTeachersTableBody').html('');
+                    $('#pendingTeachersCardContainer').html('');
                     $('#noPendingTeachersMsg').removeClass('hidden');
                     return;
                 }
                 $('#noPendingTeachersMsg').addClass('hidden');
+                let html = '';
                 res.teachers.forEach(t => {
                     const tglDaftar = new Date(t.created_at).toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' });
-                    html += `<tr class="border-b border-gray-50 hover:bg-orange-50/40 transition-colors">
-                        <td class="p-4">
-                            <div class="font-bold text-gray-800">${t.full_name}</div>
-                            <div class="inline-flex items-center gap-1 mt-1 px-2 py-0.5 bg-orange-100 text-orange-700 text-[10px] font-bold rounded-full">
-                                <span class="w-1.5 h-1.5 bg-orange-500 rounded-full animate-pulse"></span> Menunggu Persetujuan
+                    const initial = t.full_name.charAt(0).toUpperCase();
+                    html += `
+                    <div class="bg-white border border-orange-100 rounded-2xl p-5 shadow-sm hover:shadow-md transition-shadow flex flex-col gap-4">
+                        <div class="flex items-start gap-3">
+                            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-orange-400 to-orange-600 flex items-center justify-center text-white text-xl font-bold shrink-0">${initial}</div>
+                            <div class="flex-1 min-w-0">
+                                <div class="font-bold text-gray-800 text-base truncate" title="${t.full_name}">${t.full_name}</div>
+                                <div class="text-xs text-gray-500 font-mono mt-0.5">${t.username}</div>
+                                <div class="inline-flex items-center gap-1 mt-1.5 px-2 py-0.5 bg-orange-100 text-orange-700 text-[10px] font-bold rounded-full">
+                                    <span class="w-1.5 h-1.5 bg-orange-500 rounded-full animate-pulse"></span> Menunggu Verifikasi
+                                </div>
                             </div>
-                        </td>
-                        <td class="p-4 text-gray-600 text-sm font-mono">${t.username}</td>
-                        <td class="p-4 text-gray-600 text-sm">${t.subject || '-'}</td>
-                        <td class="p-4 text-gray-500 text-sm">${t.email || '-'}</td>
-                        <td class="p-4 text-gray-500 text-sm">${t.phone || '-'}</td>
-                        <td class="p-4 text-gray-400 text-xs">${tglDaftar}</td>
-                        <td class="p-4 text-center">
-                            <div class="flex items-center justify-center gap-2">
-                                <button onclick="approveTeacher(${t.id}, '${t.full_name}')" class="px-3 py-1.5 bg-green-500 text-white rounded-lg text-xs font-bold hover:bg-green-600 transition-colors shadow-sm flex items-center gap-1">
-                                    <span class="material-symbols-outlined text-sm">check_circle</span> Setujui
-                                </button>
-                                <button onclick="rejectTeacherReg(${t.id}, '${t.full_name}')" class="px-3 py-1.5 bg-red-100 text-red-600 border border-red-200 rounded-lg text-xs font-bold hover:bg-red-200 transition-colors flex items-center gap-1">
-                                    <span class="material-symbols-outlined text-sm">close</span> Tolak
-                                </button>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2 text-xs">
+                            <div class="bg-gray-50 rounded-xl p-3">
+                                <p class="text-gray-400 font-bold uppercase tracking-wide mb-1">Mata Pelajaran</p>
+                                <p class="text-gray-700 font-semibold">${t.subject || '-'}</p>
                             </div>
-                        </td>
-                    </tr>`;
+                            <div class="bg-gray-50 rounded-xl p-3">
+                                <p class="text-gray-400 font-bold uppercase tracking-wide mb-1">Tgl. Daftar</p>
+                                <p class="text-gray-700 font-semibold">${tglDaftar}</p>
+                            </div>
+                            <div class="bg-gray-50 rounded-xl p-3">
+                                <p class="text-gray-400 font-bold uppercase tracking-wide mb-1">Email</p>
+                                <p class="text-gray-700 font-semibold truncate" title="${t.email || '-'}">${t.email || '-'}</p>
+                            </div>
+                            <div class="bg-gray-50 rounded-xl p-3">
+                                <p class="text-gray-400 font-bold uppercase tracking-wide mb-1">WhatsApp</p>
+                                <p class="text-gray-700 font-semibold">${t.phone || '-'}</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-2 pt-1">
+                            <button onclick="approveTeacher(${t.id}, '${t.full_name}')" class="flex-1 py-2.5 bg-green-500 text-white rounded-xl text-xs font-bold hover:bg-green-600 transition-colors shadow-sm flex items-center justify-center gap-1.5">
+                                <span class="material-symbols-outlined text-sm">check_circle</span> Setujui
+                            </button>
+                            <button onclick="rejectTeacherReg(${t.id}, '${t.full_name}')" class="flex-1 py-2.5 bg-red-100 text-red-600 border border-red-200 rounded-xl text-xs font-bold hover:bg-red-200 transition-colors flex items-center justify-center gap-1.5">
+                                <span class="material-symbols-outlined text-sm">close</span> Tolak
+                            </button>
+                        </div>
+                    </div>`;
                 });
-                $('#pendingTeachersTableBody').html(html);
+                $('#pendingTeachersCardContainer').html(html);
             });
         }
 
@@ -2987,39 +3328,46 @@ $currentUser = $stmt->fetch(PDO::FETCH_ASSOC);
         // ==========================================
         // STRUKTUR PENGURUS
         // ==========================================
+        let allPengurusData = [];
+
         function loadPengurus() {
             $.get('../../../backend/api/api_pengurus.php?action=get', (res) => {
                 let html = '';
                 if (res.data && res.data.length > 0) {
+                    allPengurusData = res.data;
                     res.data.forEach((p, index) => {
                         let photoUrl = p.photo ? `../../../uploads/pengurus/${p.photo}` : '../../assets/img/default_avatar.png';
                         html += `
-                        <tr class="border-b border-gray-50 hover:bg-gray-50 transition-colors">
-                            <td class="p-3">
-                                <div class="w-10 h-10 rounded-full overflow-hidden bg-gray-100 border border-gray-200">
+                        <div class="bg-white border border-gray-100 rounded-2xl p-5 shadow-sm hover:shadow-md transition-shadow flex flex-col gap-4">
+                            <div class="flex items-center gap-4">
+                                <div class="w-16 h-16 rounded-full overflow-hidden bg-gray-100 border-2 border-blue-100 shrink-0">
                                     <img src="${photoUrl}" class="w-full h-full object-cover">
                                 </div>
-                            </td>
-                            <td class="p-3">
-                                <div class="font-bold text-gray-800">${p.name}</div>
-                            </td>
-                            <td class="p-3 text-gray-600 font-medium">${p.position}</td>
-                            <td class="p-3 text-gray-500 text-sm">
-                                <div><span class="material-symbols-outlined text-[12px] align-middle">call</span> ${p.phone || '-'}</div>
-                                <div><span class="material-symbols-outlined text-[12px] align-middle">mail</span> ${p.email || '-'}</div>
-                            </td>
-                            <td class="p-3 text-center">
-                                <button onclick="deletePengurus(${p.id})" class="p-2 text-red-500 hover:text-red-700 bg-red-50 hover:bg-red-100 rounded-lg transition-colors" title="Hapus">
-                                    <span class="material-symbols-outlined text-sm">delete</span>
+                                <div class="flex-1 min-w-0">
+                                    <div class="font-bold text-gray-800 text-lg truncate">${p.name}</div>
+                                    <div class="text-xs text-blue-600 font-bold mt-0.5 uppercase tracking-wide">${p.position}</div>
+                                </div>
+                            </div>
+                            <div class="bg-gray-50 rounded-xl p-3 border border-gray-100 text-xs text-gray-600 flex flex-col gap-2">
+                                <div class="flex items-center gap-2"><span class="material-symbols-outlined text-[14px] text-gray-400">call</span> ${p.phone || '-'}</div>
+                                <div class="flex items-center gap-2"><span class="material-symbols-outlined text-[14px] text-gray-400">mail</span> ${p.email || '-'}</div>
+                            </div>
+                            <div class="flex gap-2 mt-auto pt-2 border-t border-gray-50">
+                                <button onclick="editPengurus(${p.id})" class="flex-1 py-2 bg-blue-50 text-blue-600 rounded-xl text-xs font-bold hover:bg-blue-100 transition-colors flex items-center justify-center gap-1" title="Edit">
+                                    <span class="material-symbols-outlined text-sm">edit</span> Edit
                                 </button>
-                            </td>
-                        </tr>
+                                <button onclick="deletePengurus(${p.id})" class="flex-1 py-2 bg-red-50 text-red-600 rounded-xl text-xs font-bold hover:bg-red-100 transition-colors flex items-center justify-center gap-1" title="Hapus">
+                                    <span class="material-symbols-outlined text-sm">delete</span> Hapus
+                                </button>
+                            </div>
+                        </div>
                         `;
                     });
                 } else {
-                    html = '<tr><td colspan="5" class="p-8 text-center text-gray-400">Belum ada data pengurus. Silakan tambah data baru.</td></tr>';
+                    allPengurusData = [];
+                    html = '<div class="col-span-full text-center py-8 text-gray-400"><span class="material-symbols-outlined text-4xl mb-2">group_off</span><p>Belum ada data pengurus. Silakan tambah data baru.</p></div>';
                 }
-                $('#pengurusTableBody').html(html);
+                $('#pengurusCardContainer').html(html);
             }, 'json');
         }
 
@@ -3030,6 +3378,38 @@ $currentUser = $stmt->fetch(PDO::FETCH_ASSOC);
             $('#pengurusPhotoPreview').addClass('hidden').attr('src', '');
             $('#pengurusPhotoPlaceholder').removeClass('hidden');
             $('#pengurusModalTitle').text('Tambah Pengurus');
+            
+            const modal = document.getElementById('pengurusModal');
+            const modalContent = document.getElementById('pengurusModalContent');
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                modalContent.classList.remove('scale-95', 'opacity-0');
+            }, 10);
+        }
+
+        function editPengurus(id) {
+            const p = allPengurusData.find(x => x.id == id);
+            if (!p) return;
+
+            $('#pengurusForm')[0].reset();
+            $('#pengurusId').val(p.id);
+            $('#pengurusAction').val('edit');
+            
+            // Populate fields
+            $('#pengurusForm input[name="name"]').val(p.name);
+            $('#pengurusForm input[name="position"]').val(p.position);
+            $('#pengurusForm input[name="phone"]').val(p.phone);
+            $('#pengurusForm input[name="email"]').val(p.email);
+
+            if (p.photo) {
+                $('#pengurusPhotoPreview').attr('src', `../../../uploads/pengurus/${p.photo}`).removeClass('hidden');
+                $('#pengurusPhotoPlaceholder').addClass('hidden');
+            } else {
+                $('#pengurusPhotoPreview').addClass('hidden').attr('src', '');
+                $('#pengurusPhotoPlaceholder').removeClass('hidden');
+            }
+
+            $('#pengurusModalTitle').text('Edit Pengurus');
             
             const modal = document.getElementById('pengurusModal');
             const modalContent = document.getElementById('pengurusModalContent');
@@ -3106,6 +3486,358 @@ $currentUser = $stmt->fetch(PDO::FETCH_ASSOC);
                 }
             });
         });
+
+        // ==================== LOG AKTIVITAS ====================
+        let allActivityLogs = [];
+        let filteredLogs = [];
+        let logCurrentPage = 1;
+        const logsPerPage = 20;
+
+        function loadActivityLogs() {
+            const tbody = document.getElementById('activityLogsTableBody');
+            tbody.innerHTML = `<tr><td colspan="6" class="px-6 py-16 text-center">
+                <div class="flex flex-col items-center">
+                    <div class="w-10 h-10 border-3 border-indigo-200 border-t-indigo-600 rounded-full animate-spin mb-3"></div>
+                    <p class="text-gray-400 font-medium">Memuat data log...</p>
+                </div></td></tr>`;
+
+            fetch('../../../backend/api/api_logs.php?limit=500')
+                .then(r => r.json())
+                .then(data => {
+                    if (data.success) {
+                        allActivityLogs = data.logs || [];
+                        logCurrentPage = 1;
+                        updateLogStats();
+                        filterActivityLogs();
+                    } else {
+                        tbody.innerHTML = `<tr><td colspan="6" class="px-6 py-16 text-center">
+                            <div class="flex flex-col items-center">
+                                <span class="material-symbols-outlined text-5xl text-red-300 mb-3">error</span>
+                                <p class="text-red-400 font-medium">${data.message || 'Gagal memuat data'}</p>
+                            </div></td></tr>`;
+                    }
+                })
+                .catch(err => {
+                    tbody.innerHTML = `<tr><td colspan="6" class="px-6 py-16 text-center">
+                        <div class="flex flex-col items-center">
+                            <span class="material-symbols-outlined text-5xl text-red-300 mb-3">wifi_off</span>
+                            <p class="text-red-400 font-medium">Gagal terhubung ke server</p>
+                        </div></td></tr>`;
+                });
+        }
+
+        function updateLogStats() {
+            const today = new Date().toISOString().split('T')[0];
+            const todayLogs = allActivityLogs.filter(l => l.created_at && l.created_at.startsWith(today));
+            
+            document.getElementById('logStatTotal').textContent = allActivityLogs.length;
+            document.getElementById('logStatLoginToday').textContent = todayLogs.filter(l => l.action === 'Login').length;
+            document.getElementById('logStatTransToday').textContent = todayLogs.filter(l => 
+                ['Ajukan Peminjaman', 'Setujui Peminjaman', 'Tolak Peminjaman', 'Konfirmasi Pengembalian', 'Ajukan Pengembalian', 'Batalkan Peminjaman'].includes(l.action)
+            ).length;
+            const uniqueUsers = new Set(todayLogs.map(l => l.user_id));
+            document.getElementById('logStatActiveUsers').textContent = uniqueUsers.size;
+        }
+
+        function filterActivityLogs() {
+            const search = (document.getElementById('logSearchInput').value || '').toLowerCase();
+            const roleFilter = document.getElementById('logRoleFilter').value;
+            const actionFilter = document.getElementById('logActionFilter').value;
+
+            filteredLogs = allActivityLogs.filter(log => {
+                const matchSearch = !search || 
+                    (log.user_name || '').toLowerCase().includes(search) ||
+                    (log.action || '').toLowerCase().includes(search) ||
+                    (log.details || '').toLowerCase().includes(search);
+                const matchRole = !roleFilter || log.user_role === roleFilter;
+                const matchAction = !actionFilter || log.action === actionFilter;
+                return matchSearch && matchRole && matchAction;
+            });
+
+            logCurrentPage = 1;
+            renderLogTable();
+        }
+
+        function renderLogTable() {
+            const tbody = document.getElementById('activityLogsTableBody');
+            const totalPages = Math.max(1, Math.ceil(filteredLogs.length / logsPerPage));
+            const start = (logCurrentPage - 1) * logsPerPage;
+            const end = start + logsPerPage;
+            const pageData = filteredLogs.slice(start, end);
+
+            if (pageData.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="6" class="px-6 py-16 text-center">
+                    <div class="flex flex-col items-center">
+                        <span class="material-symbols-outlined text-5xl text-gray-300 mb-3">search_off</span>
+                        <p class="text-gray-400 font-medium">Tidak ada data log yang ditemukan</p>
+                    </div></td></tr>`;
+            } else {
+                tbody.innerHTML = pageData.map((log, i) => {
+                    const date = new Date(log.created_at);
+                    const timeStr = date.toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' }) + 
+                        ' ' + date.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+                    return `<tr class="hover:bg-gray-50/80 transition-colors">
+                        <td class="px-6 py-3.5 text-gray-400 font-mono text-xs">${start + i + 1}</td>
+                        <td class="px-6 py-3.5 whitespace-nowrap">
+                            <div class="flex items-center gap-2">
+                                <span class="material-symbols-outlined text-gray-400 text-base">schedule</span>
+                                <span class="text-gray-700 text-xs font-medium">${timeStr}</span>
+                            </div>
+                        </td>
+                        <td class="px-6 py-3.5">
+                            <span class="font-semibold text-gray-800">${escapeHtml(log.user_name || '-')}</span>
+                        </td>
+                        <td class="px-6 py-3.5">${getRoleBadge(log.user_role)}</td>
+                        <td class="px-6 py-3.5">${getActionBadge(log.action)}</td>
+                        <td class="px-6 py-3.5 text-gray-500 text-xs max-w-[250px] truncate" title="${escapeHtml(log.details || '-')}">${escapeHtml(log.details || '-')}</td>
+                    </tr>`;
+                }).join('');
+            }
+
+            // Update pagination
+            document.getElementById('logPaginationInfo').textContent = 
+                `Menampilkan ${Math.min(start + 1, filteredLogs.length)}-${Math.min(end, filteredLogs.length)} dari ${filteredLogs.length} data`;
+            document.getElementById('logPageNum').textContent = `${logCurrentPage} / ${totalPages}`;
+            document.getElementById('logPrevBtn').disabled = logCurrentPage <= 1;
+            document.getElementById('logNextBtn').disabled = logCurrentPage >= totalPages;
+        }
+
+        function changeLogPage(dir) {
+            const totalPages = Math.max(1, Math.ceil(filteredLogs.length / logsPerPage));
+            logCurrentPage = Math.max(1, Math.min(totalPages, logCurrentPage + dir));
+            renderLogTable();
+        }
+
+        function getRoleBadge(role) {
+            const styles = {
+                'admin': 'bg-purple-100 text-purple-700 border-purple-200',
+                'teacher': 'bg-teal-100 text-teal-700 border-teal-200',
+                'student': 'bg-blue-100 text-blue-700 border-blue-200'
+            };
+            const labels = { 'admin': 'Admin', 'teacher': 'Guru', 'student': 'Siswa' };
+            const icons = { 'admin': 'shield_person', 'teacher': 'school', 'student': 'person' };
+            const s = styles[role] || 'bg-gray-100 text-gray-700 border-gray-200';
+            return `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold border ${s}">
+                <span class="material-symbols-outlined text-sm">${icons[role] || 'person'}</span>${labels[role] || role}
+            </span>`;
+        }
+
+        function getActionBadge(action) {
+            const map = {
+                'Login': { bg: 'bg-green-100 text-green-700', icon: 'login' },
+                'Logout': { bg: 'bg-gray-100 text-gray-600', icon: 'logout' },
+                'Tambah Buku': { bg: 'bg-blue-100 text-blue-700', icon: 'add_circle' },
+                'Hapus Buku': { bg: 'bg-red-100 text-red-700', icon: 'delete' },
+                'Setujui Peminjaman': { bg: 'bg-emerald-100 text-emerald-700', icon: 'check_circle' },
+                'Tolak Peminjaman': { bg: 'bg-red-100 text-red-700', icon: 'cancel' },
+                'Konfirmasi Pengembalian': { bg: 'bg-indigo-100 text-indigo-700', icon: 'assignment_return' },
+                'Ajukan Peminjaman': { bg: 'bg-amber-100 text-amber-700', icon: 'send' },
+                'Ajukan Pengembalian': { bg: 'bg-orange-100 text-orange-700', icon: 'assignment_return' },
+                'Batalkan Peminjaman': { bg: 'bg-rose-100 text-rose-700', icon: 'undo' },
+                'Setujui Guru': { bg: 'bg-emerald-100 text-emerald-700', icon: 'person_check' },
+                'Tolak Guru': { bg: 'bg-red-100 text-red-700', icon: 'person_remove' },
+                'Hapus Guru': { bg: 'bg-red-100 text-red-700', icon: 'person_remove' },
+                'Hapus Siswa': { bg: 'bg-red-100 text-red-700', icon: 'person_remove' }
+            };
+            const style = map[action] || { bg: 'bg-gray-100 text-gray-600', icon: 'info' };
+            return `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold ${style.bg}">
+                <span class="material-symbols-outlined text-sm">${style.icon}</span>${escapeHtml(action || '-')}
+            </span>`;
+        }
+
+        function escapeHtml(str) {
+            const div = document.createElement('div');
+            div.appendChild(document.createTextNode(str));
+            return div.innerHTML;
+        }
+
+        // =========================================================
+        // FINES & LOST BOOKS MANAGEMENT
+        // =========================================================
+        function loadFines() {
+            const container = document.getElementById('finesListContainer');
+            container.innerHTML = `<div class="col-span-full text-center py-12 text-gray-400">
+                <span class="material-symbols-outlined text-5xl mb-3 text-gray-300 block animate-pulse">hourglass_top</span>
+                <p class="font-semibold">Memuat data...</p></div>`;
+
+            $.get('../../../backend/api/api_admin.php?action=get_fines&_t=' + new Date().getTime(), (res) => {
+                if (res.success) {
+                    renderFines(res.fines);
+                } else {
+                    container.innerHTML = `<div class="col-span-full text-center py-12 text-red-400"><p>${res.message || 'Gagal memuat data.'}</p></div>`;
+                }
+            });
+        }
+
+        function renderFines(fines) {
+            const count = fines ? fines.length : 0;
+            if (count > 0) {
+                $('#finesBadgeSidebar').text(count).removeClass('hidden');
+                $('#finesBadgeMobile').text(count).removeClass('hidden');
+            } else {
+                $('#finesBadgeSidebar').addClass('hidden');
+                $('#finesBadgeMobile').addClass('hidden');
+            }
+
+            const container = document.getElementById('finesListContainer');
+            if (count === 0) {
+                container.innerHTML = `
+                    <div class="col-span-full text-center py-16 text-gray-400">
+                        <span class="material-symbols-outlined text-6xl mb-4 text-gray-300 block">check_circle</span>
+                        <p class="font-bold text-lg text-gray-500">Tidak ada kasus buku hilang aktif</p>
+                        <p class="text-sm mt-1">Semua denda sudah diselesaikan.</p>
+                    </div>`;
+                return;
+            }
+
+            container.innerHTML = fines.map(f => {
+                const dendaAmount = parseFloat(f.jumlah_denda) || 0;
+                const payStatus = f.status_pembayaran;
+                const roleLabel = f.user_role === 'student' ? 'Siswa' : 'Guru';
+                const roleColor = f.user_role === 'student' ? 'bg-blue-100 text-blue-700' : 'bg-teal-100 text-teal-700';
+
+                let statusBadge = '';
+                let actionHtml = '';
+
+                if (payStatus === 'Menunggu Konfirmasi') {
+                    // Student has confirmed payment → admin needs to verify
+                    statusBadge = `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-green-100 text-green-700 border border-green-200">
+                        <span class="material-symbols-outlined text-sm animate-pulse">payments</span> Siswa Sudah Bayar
+                    </span>`;
+                    actionHtml = `
+                        <button onclick="adminConfirmPayment(${f.id_denda})"
+                            class="w-full py-2.5 rounded-xl bg-green-600 text-white font-bold hover:bg-green-700 transition-colors text-sm flex items-center justify-center gap-2 shadow-md shadow-green-200">
+                            <span class="material-symbols-outlined text-base">verified</span> Konfirmasi Sudah Bayar Denda
+                        </button>`;
+                } else if (dendaAmount > 0) {
+                    // Fine set, waiting for student to pay
+                    statusBadge = `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-700 border border-amber-200">
+                        <span class="material-symbols-outlined text-sm animate-pulse">schedule</span> Menunggu Siswa Membayar
+                    </span>`;
+                    actionHtml = `
+                        <div class="w-full py-2.5 rounded-xl bg-amber-50 text-amber-700 border border-amber-200 text-sm font-bold flex items-center justify-center gap-2">
+                            <span class="material-symbols-outlined text-base">hourglass_top</span> Menunggu Siswa Membayar
+                        </div>
+                        <button onclick="openSetFineModal(${f.id_denda}, ${dendaAmount})"
+                            class="w-full mt-2 py-2 rounded-xl bg-white border border-gray-200 text-gray-600 hover:bg-gray-50 transition-colors text-xs font-bold flex items-center justify-center gap-2">
+                            <span class="material-symbols-outlined text-sm">edit</span> Ubah Nominal Denda
+                        </button>`;
+                } else {
+                    // No fine set yet
+                    statusBadge = `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-red-100 text-red-700 border border-red-200">
+                        <span class="material-symbols-outlined text-sm">report</span> Belum Ada Denda
+                    </span>`;
+                    actionHtml = `
+                        <button onclick="openSetFineModal(${f.id_denda}, 0)"
+                            class="w-full py-2.5 rounded-xl bg-red-600 text-white font-bold hover:bg-red-700 transition-colors text-sm flex items-center justify-center gap-2 shadow-md shadow-red-200">
+                            <span class="material-symbols-outlined text-base">gavel</span> Tetapkan Denda
+                        </button>`;
+                }
+
+                const dendaDisplay = dendaAmount > 0
+                    ? `<span class="text-xl font-black text-red-600">Rp ${Number(dendaAmount).toLocaleString('id-ID')}</span>`
+                    : `<span class="text-sm font-bold text-gray-400 italic">Belum ditetapkan</span>`;
+
+                return `
+                <div class="bg-white rounded-2xl border-2 ${payStatus === 'Menunggu Konfirmasi' ? 'border-green-400' : (dendaAmount > 0 ? 'border-amber-300' : 'border-red-300')} shadow-sm hover:shadow-md transition-all overflow-hidden">
+                    <div class="${payStatus === 'Menunggu Konfirmasi' ? 'bg-green-50' : (dendaAmount > 0 ? 'bg-amber-50' : 'bg-red-50')} px-5 py-3 border-b ${payStatus === 'Menunggu Konfirmasi' ? 'border-green-100' : (dendaAmount > 0 ? 'border-amber-100' : 'border-red-100')} flex items-center justify-between">
+                        <span class="material-symbols-outlined text-2xl ${payStatus === 'Menunggu Konfirmasi' ? 'text-green-500' : (dendaAmount > 0 ? 'text-amber-500' : 'text-red-500')}">
+                            ${payStatus === 'Menunggu Konfirmasi' ? 'payments' : 'report'}
+                        </span>
+                        ${statusBadge}
+                    </div>
+                    <div class="p-5 space-y-4">
+                        <!-- Student Info -->
+                        <div class="flex items-start gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-gray-100 flex items-center justify-center flex-shrink-0">
+                                <span class="material-symbols-outlined text-gray-500">${f.user_role === 'student' ? 'school' : 'badge'}</span>
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <p class="font-bold text-gray-800 text-sm truncate">${escapeHtml(f.user_name)}</p>
+                                <p class="text-xs text-gray-500">Username: <span class="font-semibold">${escapeHtml(f.user_nisn)}</span></p>
+                                <p class="text-xs text-gray-500">Kelas: <span class="font-semibold">${escapeHtml(f.user_class || '-')}</span></p>
+                            </div>
+                            <span class="text-[10px] font-bold px-2 py-1 rounded-full ${roleColor}">${roleLabel}</span>
+                        </div>
+
+                        <!-- Book Info -->
+                        <div class="bg-gray-50 rounded-xl p-3 flex items-center gap-3 border border-gray-100">
+                            <span class="material-symbols-outlined text-gray-400">menu_book</span>
+                            <div class="min-w-0 flex-1">
+                                <p class="text-xs text-gray-400 font-bold uppercase tracking-wide">Buku Hilang</p>
+                                <p class="font-bold text-gray-700 text-sm truncate" title="${escapeHtml(f.book_title)}">${escapeHtml(f.book_title)}</p>
+                            </div>
+                        </div>
+
+                        <!-- Fine Amount -->
+                        <div class="flex items-center justify-between bg-gray-50 rounded-xl p-3 border border-gray-100">
+                            <span class="text-xs text-gray-500 font-bold uppercase tracking-wide">Nominal Denda</span>
+                            ${dendaDisplay}
+                        </div>
+
+                        <!-- Action -->
+                        <div>
+                            ${actionHtml}
+                        </div>
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        function openSetFineModal(dendaId, currentAmount) {
+            showPrompt(
+                'Tetapkan Nominal Denda',
+                'Masukkan nominal denda (dalam Rupiah) untuk buku yang hilang ini:',
+                currentAmount > 0 ? currentAmount : '',
+                function(val) {
+                    const amount = parseInt(val);
+                    if (isNaN(amount) || amount <= 0) {
+                        showAlert('Input Tidak Valid', 'Nominal denda harus berupa angka lebih dari 0.', 'error');
+                        return;
+                    }
+                    submitSetFine(dendaId, amount);
+                },
+                'number',
+                'Contoh: 50000'
+            );
+        }
+
+        function submitSetFine(dendaId, amount) {
+            $.post('../../../backend/api/api_admin.php', {
+                action: 'update_fine_amount',
+                denda_id: dendaId,
+                amount: amount
+            }, (res) => {
+                if (res.success) {
+                    showAlert('Berhasil!', `Nominal denda Rp ${Number(amount).toLocaleString('id-ID')} berhasil ditetapkan. Siswa akan melihat tagihan denda.`, 'success');
+                    loadFines();
+                } else {
+                    showAlert('Gagal', res.message || 'Terjadi kesalahan.', 'error');
+                }
+            }, 'json');
+        }
+
+        function adminConfirmPayment(dendaId) {
+            showConfirm(
+                'Konfirmasi Pembayaran',
+                'Apakah Anda yakin pembayaran denda dari siswa ini sudah diterima secara langsung di perpustakaan?',
+                function() {
+                    $.post('../../../backend/api/api_admin.php', {
+                        action: 'admin_confirm_payment',
+                        denda_id: dendaId
+                    }, (res) => {
+                        if (res.success) {
+                            showAlert('Selesai!', 'Pembayaran denda berhasil dikonfirmasi. Kasus buku hilang telah diselesaikan dan stok bertambah.', 'success');
+                            loadFines();
+                        } else {
+                            showAlert('Gagal', res.message || 'Terjadi kesalahan.', 'error');
+                        }
+                    }, 'json');
+                },
+                'Konfirmasi',
+                'Tidak'
+            );
+        }
 
     </script>
 </body>

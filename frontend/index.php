@@ -19,6 +19,7 @@ if (isset($_SESSION['user_id'])) {
 }
 
 require_once '../config/database.php';
+require_once '../backend/includes/logger.php';
 
 $mode    = $_GET['mode'] ?? 'login';
 $error   = '';
@@ -46,6 +47,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['
                 $_SESSION['user_name']  = $user['full_name'];
                 $_SESSION['user_role']  = 'student';
                 $_SESSION['identifier'] = $user['username'];
+                logActivity($conn, $user['id'], 'student', $user['full_name'], 'Login', 'Siswa login berhasil');
                 header("Location: pages/student/dashboard.php");
                 exit();
             }
@@ -200,13 +202,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['
     </a>
 
     <!-- Elemen hiasan aja nih -->
-    <div class="fixed top-10 left-10 floating-books" style="animation-delay: 0s;">
+    <div class="fixed top-10 left-10 floating-books pointer-events-none -z-10" style="animation-delay: 0s;">
         <span class="material-symbols-outlined text-6xl text-blue-600">menu_book</span>
     </div>
-    <div class="fixed top-20 right-20 floating-books" style="animation-delay: 2s;">
+    <div class="fixed top-20 right-20 floating-books pointer-events-none -z-10" style="animation-delay: 2s;">
         <span class="material-symbols-outlined text-5xl text-green-600">auto_stories</span>
     </div>
-    <div class="fixed bottom-20 left-20 floating-books" style="animation-delay: 4s;">
+    <div class="fixed bottom-20 left-20 floating-books pointer-events-none -z-10" style="animation-delay: 4s;">
         <span class="material-symbols-outlined text-4xl text-amber-600">bookmark</span>
     </div>
 
@@ -263,7 +265,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['
         </div>
 
         <!-- Sisi kanan buat form masuknya -->
-        <div class="w-full lg:w-1/2 p-6 sm:p-8 md:p-12 flex flex-col justify-center bg-white overflow-y-auto max-h-[100vh] sm:max-h-none">
+        <div class="w-full lg:w-1/2 p-6 sm:p-8 md:p-12 flex flex-col justify-center bg-white overflow-y-auto max-h-none sm:max-h-none">
             <div class="max-w-md mx-auto w-full">
                 <!-- Logo buat tampilan hape -->
                 <div class="lg:hidden text-center mb-8">
@@ -329,10 +331,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['
                                 <span class="material-symbols-outlined text-xl" id="eyeIcon">visibility_off</span>
                             </button>
                         </div>
+                        <div class="mt-3.5 flex flex-col sm:flex-row sm:justify-between sm:items-center gap-2">
+                            <span class="text-[13px] text-gray-500">Apakah kamu lupa sandi akun?</span>
+                            <a href="#" onclick="forgotPassword(event)" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-50 text-blue-600 hover:bg-blue-100 hover:text-blue-700 text-[13px] font-bold transition-all border border-blue-100/50 w-max">
+                                <span class="material-symbols-outlined text-[16px]">support_agent</span> Lupa Sandi?
+                            </a>
+                        </div>
                     </div>
 
-                    
-                    
                     <button type="submit" id="loginBtn"
                         class="btn-primary w-full py-4 text-white font-bold rounded-xl flex items-center justify-center gap-2 group">
                         <span id="btnText">Masuk</span>
@@ -377,6 +383,47 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['
     </div>
 
     <script>
+        function forgotPassword(e) {
+            e.preventDefault();
+            const userInput = document.querySelector('input[name="username"]');
+            const username = userInput.value.trim();
+            
+            // Hapus pesan error sebelumnya jika ada
+            const oldMsg = document.getElementById('forgotPassError');
+            if (oldMsg) oldMsg.remove();
+            userInput.classList.remove('border-red-500', 'ring-2', 'ring-red-200');
+
+            if (!username) {
+                // Highlight form username
+                userInput.classList.add('border-red-500', 'ring-2', 'ring-red-200');
+                userInput.focus();
+                
+                // Tambahkan pesan custom di bawah input username
+                const errorDiv = document.createElement('div');
+                errorDiv.id = 'forgotPassError';
+                errorDiv.className = 'text-red-500 text-[11px] font-bold mt-2 flex items-start gap-1 animate-bounce';
+                errorDiv.innerHTML = '<span class="material-symbols-outlined text-[14px]">error</span> <span>Ketik Username atau Email kamu di kolom atas ini dulu ya, baru klik tombol Lupa Sandi.</span>';
+                
+                // Masukkan di bawah kotak input (parent-nya)
+                userInput.parentNode.appendChild(errorDiv);
+                
+                // Otomatis hilang setelah 4 detik
+                setTimeout(() => {
+                    if(document.getElementById('forgotPassError')) {
+                        document.getElementById('forgotPassError').remove();
+                        userInput.classList.remove('border-red-500', 'ring-2', 'ring-red-200');
+                    }
+                }, 4000);
+                
+                return;
+            }
+            
+            const phoneAdmin = "6281234567890"; // Nomor WhatsApp Admin
+            const message = `Halo Admin Perpustakaan, saya lupa sandi untuk akun e-library saya.\nUsername/NISN: *${username}*\n\nMohon bantuannya untuk mereset sandi saya.`;
+            const waUrl = `https://wa.me/${phoneAdmin}?text=${encodeURIComponent(message)}`;
+            window.open(waUrl, '_blank');
+        }
+
         document.querySelector('form').addEventListener('submit', function () {
             const btn = document.getElementById('loginBtn');
             const text = document.getElementById('btnText');

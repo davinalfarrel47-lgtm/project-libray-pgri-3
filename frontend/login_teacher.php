@@ -10,6 +10,7 @@ if (isset($_SESSION['user_id']) && $_SESSION['user_role'] === 'teacher') {
 }
 
 require_once '../config/database.php';
+require_once '../backend/includes/logger.php';
 
 $error = '';
 $pending = '';
@@ -31,6 +32,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $_SESSION['user_name'] = $teacher['full_name'];
                 $_SESSION['user_role'] = 'teacher';
                 $_SESSION['identifier'] = $teacher['username'];
+                logActivity($conn, $teacher['id'], 'teacher', $teacher['full_name'], 'Login', 'Guru login berhasil');
                 header("Location: pages/student/dashboard.php");
                 exit();
             }
@@ -226,6 +228,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         </div>
                     </div>
                     <?php endif; ?>
+                    <?php if (!empty($pending)): ?>
+                    <div class="php-alert-message mb-4 p-4 bg-orange-50 border-l-4 border-orange-500 rounded-r-xl flex items-start gap-3 transform transition-all duration-300">
+                        <span class="material-symbols-outlined text-orange-500 mt-0.5">pending_actions</span>
+                        <div class="flex-1">
+                            <h3 class="text-orange-800 text-sm font-bold mb-1">Menunggu Verifikasi</h3>
+                            <p class="text-orange-600 text-sm"><?= htmlspecialchars($pending) ?></p>
+                        </div>
+                    </div>
+                    <?php endif; ?>
                     <?php if (!empty($success)): ?>
                     <div class="php-alert-message mb-4 p-4 bg-green-50 border-l-4 border-green-500 rounded-r-xl flex items-start gap-3 transform transition-all duration-300">
                         <span class="material-symbols-outlined text-green-500 mt-0.5">check_circle</span>
@@ -326,7 +337,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         // Ngilangin pesan error otomatis nih
         setTimeout(() => {
-            const alerts = document.querySelectorAll('[class*="bg-red-50"], [class*="bg-green-50"]');
+            const alerts = document.querySelectorAll('[class*="bg-red-50"], [class*="bg-green-50"], [class*="bg-orange-50"]');
             alerts.forEach(el => {
                 el.style.transition = "opacity 0.5s ease";
                 el.style.opacity = "0";

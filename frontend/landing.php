@@ -157,10 +157,10 @@ $bookCount = $conn->query("SELECT COUNT(*) FROM books")->fetchColumn();
                     <div id="sideMenu" class="absolute top-full right-0 mt-3 w-64 bg-white rounded-2xl shadow-2xl border border-gray-100 opacity-0 invisible transition-all duration-300 transform origin-top-right scale-95 z-50">
                         
                         <div class="md:hidden p-3 border-b border-gray-100 space-y-1">
-                            <a href="landing.php" class="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold text-blue-700 bg-blue-50 transition-colors">
+                            <a href="#beranda" id="mobile-nav-beranda" class="mobile-nav-link flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold text-blue-700 bg-blue-50 transition-colors">
                                 <span class="material-symbols-outlined text-blue-500">home</span> Beranda
                             </a>
-                            <a href="#fitur" class="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-colors">
+                            <a href="#fitur" id="mobile-nav-fitur" class="mobile-nav-link flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-colors">
                                 <span class="material-symbols-outlined text-blue-500">star</span> Fitur
                             </a>
                             <a href="struktur.php" class="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-colors">
@@ -192,13 +192,13 @@ $bookCount = $conn->query("SELECT COUNT(*) FROM books")->fetchColumn();
     <!-- Hero Section -->
     <div id="beranda" class="relative hero-bg min-h-[100vh] flex items-center justify-center text-center px-4 pt-20">
         <!-- Floating decorative elements -->
-        <div class="absolute top-1/4 left-10 md:left-20 text-white/20 floating">
+        <div class="absolute top-1/4 left-10 md:left-20 text-white/20 floating pointer-events-none -z-10">
             <span class="material-symbols-outlined text-6xl">menu_book</span>
         </div>
-        <div class="absolute bottom-1/4 right-10 md:right-32 text-blue-400/30 floating-delayed">
+        <div class="absolute bottom-1/4 right-10 md:right-32 text-blue-400/30 floating-delayed pointer-events-none -z-10">
             <span class="material-symbols-outlined text-8xl">auto_stories</span>
         </div>
-        <div class="absolute top-1/3 right-20 text-amber-400/20 floating">
+        <div class="absolute top-1/3 right-20 text-amber-400/20 floating pointer-events-none -z-10">
             <span class="material-symbols-outlined text-5xl">lightbulb</span>
         </div>
 
@@ -395,28 +395,71 @@ $bookCount = $conn->query("SELECT COUNT(*) FROM books")->fetchColumn();
         const activeClasses = ['text-blue-600', 'font-bold', 'relative', 'after:absolute', 'after:bottom-0', 'after:left-0', 'after:w-full', 'after:h-0.5', 'after:bg-blue-600'];
         const inactiveClasses = ['text-gray-600', 'hover:text-blue-600', 'font-medium'];
 
+        const mobileNavLinks = {
+            'beranda': document.getElementById('mobile-nav-beranda'),
+            'fitur': document.getElementById('mobile-nav-fitur')
+        };
+        const mobileActiveClasses = ['text-blue-700', 'bg-blue-50'];
+        const mobileInactiveClasses = ['text-gray-700', 'hover:bg-blue-50', 'hover:text-blue-600'];
+
+        // Click events for Navbar to immediately update active state
+        const updateNavState = (id) => {
+            // Update desktop
+            Object.values(navLinks).forEach(link => {
+                if(link) {
+                    link.classList.remove(...activeClasses);
+                    link.classList.add(...inactiveClasses);
+                }
+            });
+            if (navLinks[id]) {
+                navLinks[id].classList.remove(...inactiveClasses);
+                navLinks[id].classList.add(...activeClasses);
+            }
+
+            // Update mobile
+            Object.values(mobileNavLinks).forEach(link => {
+                if(link) {
+                    link.classList.remove(...mobileActiveClasses);
+                    link.classList.add(...mobileInactiveClasses);
+                }
+            });
+            if (mobileNavLinks[id]) {
+                mobileNavLinks[id].classList.remove(...mobileInactiveClasses);
+                mobileNavLinks[id].classList.add(...mobileActiveClasses);
+            }
+        };
+
+        Object.keys(navLinks).forEach(id => {
+            if(navLinks[id]) {
+                navLinks[id].addEventListener('click', () => updateNavState(id));
+            }
+        });
+
+        Object.keys(mobileNavLinks).forEach(id => {
+            if(mobileNavLinks[id]) {
+                mobileNavLinks[id].addEventListener('click', () => {
+                    updateNavState(id);
+                    // Also close the mobile menu
+                    const sideMenu = document.getElementById('sideMenu');
+                    if (sideMenu && !sideMenu.classList.contains('invisible')) {
+                        sideMenu.classList.add('opacity-0', 'invisible', 'scale-95');
+                        sideMenu.classList.remove('opacity-100', 'visible', 'scale-100');
+                    }
+                });
+            }
+        });
+
+        // Scroll Spy for Navbar
         const scrollSpyOptions = {
-            threshold: 0.5
+            rootMargin: '-20% 0px -80% 0px', // Adjusted to trigger earlier
+            threshold: 0
         };
 
         const scrollSpyObserver = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
                     const id = entry.target.getAttribute('id');
-                    
-                    // Reset all
-                    Object.values(navLinks).forEach(link => {
-                        if(link) {
-                            link.classList.remove(...activeClasses);
-                            link.classList.add(...inactiveClasses);
-                        }
-                    });
-
-                    // Set active
-                    if (navLinks[id]) {
-                        navLinks[id].classList.remove(...inactiveClasses);
-                        navLinks[id].classList.add(...activeClasses);
-                    }
+                    updateNavState(id);
                 }
             });
         }, scrollSpyOptions);

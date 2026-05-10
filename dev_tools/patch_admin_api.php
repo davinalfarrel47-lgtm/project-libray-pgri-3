@@ -1,0 +1,28 @@
+<?php
+// Patch script: Update api_admin.php get_fines and add admin_confirm_payment
+
+$file = __DIR__ . '/../backend/api/api_admin.php';
+$content = file_get_contents($file);
+
+// Find and replace the get_fines case + default section
+$oldBlock = "    case 'get_fines':\r\n        try {\r\n            \$stmt = \$conn->query(\"\r\n                SELECT d.id_denda, d.jumlah_denda, d.status_pembayaran, d.tgl_denda,\r\n                       b.title as book_title, b.harga_buku,\r\n                       u.full_name as user_name, u.class as user_class, 'student' as user_role\r\n                FROM denda d\r\n                JOIN loans l ON d.id_peminjaman = l.id\r\n                JOIN books b ON l.book_id = b.id\r\n                JOIN users u ON l.user_id = u.id\r\n                WHERE l.user_type = 'student'\r\n                \r\n                UNION ALL\r\n                \r\n                SELECT d.id_denda, d.jumlah_denda, d.status_pembayaran, d.tgl_denda,\r\n                       b.title as book_title, b.harga_buku,\r\n                       t.full_name as user_name, t.subject as user_class, 'teacher' as user_role\r\n                FROM denda d\r\n                JOIN loans l ON d.id_peminjaman = l.id\r\n                JOIN books b ON l.book_id = b.id\r\n                JOIN teachers t ON l.user_id = t.id\r\n                WHERE l.user_type = 'teacher'\r\n                \r\n                ORDER BY d.status_pembayaran ASC, d.tgl_denda DESC\r\n            \");\r\n            \$fines = \$stmt->fetchAll(PDO::FETCH_ASSOC);\r\n            echo json_encode(['success' => true, 'fines' => \$fines]);\r\n        } catch (PDOException \$e) {\r\n            echo json_encode(['success' => false, 'message' => 'Database error: ' . \$e->getMessage()]);\r\n        }\r\n        break;\r\n\r\n    default:\r\n        echo json_encode(['success' => false, 'message' => 'Invalid action']);\r\n}\r\n";
+
+$newBlock = "    case 'get_fines':\r\n        try {\r\n            \$stmt = \$conn->query(\"\r\n                SELECT d.id_denda, d.id_peminjaman as loan_id, d.jumlah_denda, d.status_pembayaran, d.tgl_denda,\r\n                       b.title as book_title,\r\n                       u.id as user_id, u.full_name as user_name, u.username as user_nisn, u.class as user_class, 'student' as user_role\r\n                FROM denda d\r\n                JOIN loans l ON d.id_peminjaman = l.id\r\n                JOIN books b ON l.book_id = b.id\r\n                JOIN users u ON l.user_id = u.id\r\n                WHERE l.user_type = 'student'\r\n                  AND d.status_pembayaran != 'Lunas'\r\n\r\n                UNION ALL\r\n\r\n                SELECT d.id_denda, d.id_peminjaman as loan_id, d.jumlah_denda, d.status_pembayaran, d.tgl_denda,\r\n                       b.title as book_title,\r\n                       t.id as user_id, t.full_name as user_name, t.username as user_nisn, t.subject as user_class, 'teacher' as user_role\r\n                FROM denda d\r\n                JOIN loans l ON d.id_peminjaman = l.id\r\n                JOIN books b ON l.book_id = b.id\r\n                JOIN teachers t ON l.user_id = t.id\r\n                WHERE l.user_type = 'teacher'\r\n                  AND d.status_pembayaran != 'Lunas'\r\n\r\n                ORDER BY status_pembayaran DESC, tgl_denda DESC\r\n            \");\r\n            \$fines = \$stmt->fetchAll(PDO::FETCH_ASSOC);\r\n            echo json_encode(['success' => true, 'fines' => \$fines]);\r\n        } catch (PDOException \$e) {\r\n            echo json_encode(['success' => false, 'message' => 'Database error: ' . \$e->getMessage()]);\r\n        }\r\n        break;\r\n\r\n    case 'admin_confirm_payment':\r\n        \$denda_id = intval(\$_POST['denda_id'] ?? 0);\r\n        if (\$denda_id <= 0) {\r\n            echo json_encode(['success' => false, 'message' => 'Invalid Denda ID']);\r\n            exit();\r\n        }\r\n        try {\r\n            \$stmt = \$conn->prepare(\"SELECT id_denda FROM denda WHERE id_denda = :id AND status_pembayaran = 'Menunggu Konfirmasi'\");\r\n            \$stmt->execute([':id' => \$denda_id]);\r\n            if (!\$stmt->fetch()) {\r\n                echo json_encode(['success' => false, 'message' => 'Denda tidak ditemukan atau belum dikonfirmasi siswa.']);\r\n                exit();\r\n            }\r\n\r\n            \$conn->prepare(\"UPDATE denda SET status_pembayaran = 'Lunas' WHERE id_denda = :id\")\r\n                 ->execute([':id' => \$denda_id]);\r\n\r\n            echo json_encode(['success' => true, 'message' => 'Pembayaran denda berhasil dikonfirmasi. Kasus buku hilang selesai.']);\r\n        } catch (PDOException \$e) {\r\n            echo json_encode(['success' => false, 'message' => 'Database error: ' . \$e->getMessage()]);\r\n        }\r\n        break;\r\n\r\n    default:\r\n        echo json_encode(['success' => false, 'message' => 'Invalid action']);\r\n}\r\n";
+
+if (strpos($content, $oldBlock) !== false) {
+    $newContent = str_replace($oldBlock, $newBlock, $content);
+    file_put_contents($file, $newContent);
+    echo "SUCCESS: api_admin.php patched successfully!\n";
+} else {
+    echo "ERROR: Old block not found exactly. Trying fallback...\n";
+    // Fallback: find case 'get_fines' position and replace from there to end
+    $pos = strpos($content, "    case 'get_fines':");
+    if ($pos !== false) {
+        $before = substr($content, 0, $pos);
+        $after = $before . $newBlock;
+        file_put_contents($file, $after);
+        echo "SUCCESS: Fallback replacement done.\n";
+    } else {
+        echo "ERROR: Could not find get_fines case at all.\n";
+    }
+}

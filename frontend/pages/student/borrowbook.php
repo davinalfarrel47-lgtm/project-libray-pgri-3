@@ -138,6 +138,7 @@ if (!isset($_SESSION['user_id'])) {
                 const isPending = loan.status === 'pending';
                 const isPendingReturn = loan.status === 'pending_return';
                 const isBorrowed = loan.status === 'borrowed';
+                const isHilang = (loan.status && loan.status.toLowerCase() === 'hilang') || loan.status_pembayaran === 'Belum Lunas' || loan.status_pembayaran === 'Menunggu Konfirmasi';
 
                 // Status Styles
                 let statusClass, statusIcon, statusText, cardBorderClass;
@@ -152,6 +153,11 @@ if (!isset($_SESSION['user_id'])) {
                     statusIcon = 'schedule_send';
                     statusText = 'Menunggu Konfirmasi';
                     cardBorderClass = 'border-amber-500';
+                } else if (isHilang) {
+                    statusClass = 'bg-red-50 text-red-600 border-red-200';
+                    statusIcon = 'report';
+                    statusText = 'Dilaporkan Hilang';
+                    cardBorderClass = 'border-red-500';
                 } else {
                     statusClass = 'bg-emerald-50 text-emerald-600 border-emerald-200';
                     statusIcon = 'check_circle';
@@ -182,21 +188,63 @@ if (!isset($_SESSION['user_id'])) {
                             </button>
                         </div>
                     `;
+                } else if (isHilang) {
+                    const dendaAmount = parseFloat(loan.jumlah_denda) || 0;
+                    const payStatus = loan.status_pembayaran || '';
+
+                    if (payStatus === 'Menunggu Konfirmasi') {
+                        // Student confirmed payment, waiting for admin
+                        actionButton = `
+                            <div class="w-full py-2.5 rounded-lg bg-amber-50 text-amber-700 border border-amber-200 text-xs font-bold flex items-center justify-center gap-2">
+                                <span class="material-symbols-outlined text-base animate-pulse">schedule</span> Menunggu Konfirmasi Admin
+                            </div>
+                        `;
+                    } else if (dendaAmount > 0 && payStatus === 'Belum Lunas') {
+                        // Admin has set the fine, student can confirm payment
+                        actionButton = `
+                            <button onclick="showPayFineModal(${loan.id}, '${loan.title.replace(/'/g, "\\'")}'  , ${dendaAmount})" class="w-full py-2.5 rounded-lg bg-green-600 text-white font-bold hover:bg-green-700 shadow-md shadow-green-200 transition-all text-xs flex items-center justify-center gap-2">
+                                <span class="material-symbols-outlined text-base">payments</span> Konfirmasi Bayar Denda
+                            </button>
+                        `;
+                    } else {
+                        // Admin hasn't set fine yet
+                        actionButton = `
+                            <div class="w-full py-2.5 rounded-lg bg-gray-100 text-gray-500 border border-gray-200 text-xs font-bold flex items-center justify-center gap-2">
+                                <span class="material-symbols-outlined text-base">hourglass_top</span> Menunggu Penetapan Denda
+                            </div>
+                        `;
+                    }
                 } else {
                     actionButton = `
-                        <button onclick="showReturnModal(${loan.id}, '${loan.title.replace(/'/g, "\\'")}')" class="w-full py-2.5 rounded-lg bg-blue-600 text-white font-bold hover:bg-blue-700 shadow-md shadow-blue-200 transition-all text-xs flex items-center justify-center gap-2">
-                            <span class="material-symbols-outlined text-base">assignment_return</span> Kembalikan Buku
-                        </button>
+                        <div class="flex flex-col gap-2 w-full">
+                            <button onclick="showReturnModal(${loan.id}, '${loan.title.replace(/'/g, "\\'")}')" class="w-full py-2.5 rounded-lg bg-blue-600 text-white font-bold hover:bg-blue-700 shadow-md shadow-blue-200 transition-all text-xs flex items-center justify-center gap-2">
+                                <span class="material-symbols-outlined text-base">assignment_return</span> Kembalikan Buku
+                            </button>
+                            <button onclick="showLostBookModal(${loan.id}, '${loan.title.replace(/'/g, "\\'")}')" class="w-full py-2 rounded-lg bg-red-50 text-red-600 border border-red-100 hover:bg-red-100 transition-all text-xs font-bold flex items-center justify-center gap-2">
+                                <span class="material-symbols-outlined text-base">report</span> Lapor Buku Hilang
+                            </button>
+                        </div>
                     `;
                 }
 
+                let dendaBadge = '';
+                if (isHilang) {
+                    const dendaAmount = parseFloat(loan.jumlah_denda) || 0;
+                    if (dendaAmount > 0) {
+                        dendaBadge = `<div class="absolute top-2 right-2 bg-red-100 text-red-700 font-bold px-3 py-1 rounded-full text-[10px] border border-red-200 shadow-sm z-10">Denda: Rp ${Number(loan.jumlah_denda).toLocaleString('id-ID')}</div>`;
+                    } else {
+                        dendaBadge = `<div class="absolute top-2 right-2 bg-orange-100 text-orange-700 font-bold px-2 py-1 rounded-full text-[10px] border border-orange-200 shadow-sm z-10">Denda Belum Ditetapkan</div>`;
+                    }
+                }
+
                 return `
-                <div class="bg-white rounded-xl border border-gray-200 hover:shadow-lg transition-all duration-300 overflow-hidden flex flex-col group border-l-4 ${cardBorderClass}">
-                    <div class="p-5 flex gap-4">
+                <div class="relative bg-white rounded-xl border border-gray-200 hover:shadow-lg transition-all duration-300 overflow-hidden flex flex-col group border-l-4 ${cardBorderClass}">
+                    ${dendaBadge}
+                    <div class="p-5 flex gap-4 mt-2">
                         <div class="w-20 h-28 bg-gray-200 rounded-lg overflow-hidden shadow-sm flex-shrink-0 border border-gray-100">
                              <img src="${coverPath}" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500" onerror="this.src='../../assets/default_book.png'">
                         </div>
-                        <div class="flex-1 min-w-0 flex flex-col justify-between">
+                        <div class="flex-1 min-w-0 flex flex-col justify-between pt-1">
                             <div>
                                 <h3 class="font-bold text-gray-800 text-sm md:text-base leading-tight mb-1 line-clamp-2" title="${loan.title}">${loan.title}</h3>
                                 
@@ -319,19 +367,70 @@ if (!isset($_SESSION['user_id'])) {
             loadLoans(); // Refresh grid
         }
 
-        function executeAction() {
-            if (!currentAction || !currentLoanId) return;
+            function showLostBookModal(loanId, title) {
+                currentAction = 'report_lost';
+                currentLoanId = loanId;
+                const icon = document.getElementById('modalIcon');
+                icon.className = "w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 bg-red-100 text-red-600";
+                icon.innerHTML = '<span class="material-symbols-outlined text-3xl">report</span>';
 
-            let actionEndpoint = 'return_book';
-            let successMsg = 'Pengembalian buku berhasil diproses.';
+                document.getElementById('modalTitle').innerText = 'Lapor Buku Hilang?';
+                document.getElementById('modalMessage').innerText = `Anda akan melaporkan buku "${title}" hilang. Admin perpustakaan akan menetapkan denda.`;
 
-            if (currentAction === 'cancel') {
-                actionEndpoint = 'cancel_loan';
-                successMsg = 'Permintaan peminjaman berhasil dibatalkan.';
-            } else if (currentAction === 'cancel_return') {
-                actionEndpoint = 'cancel_return';
-                successMsg = 'Pengajuan pengembalian dibatalkan.';
+                const btn = document.getElementById('modalConfirmBtn');
+                btn.className = 'flex-1 py-2.5 bg-red-600 text-white font-bold rounded-xl hover:bg-red-700 shadow-md transition-colors';
+                btn.innerText = "Laporkan";
+
+                // change the cancel button text
+                const cancelBtn = btn.previousElementSibling;
+                if(cancelBtn) {
+                    cancelBtn.innerText = "Tidak";
+                }
+
+                openActionModal();
             }
+
+            function showPayFineModal(loanId, title, amount) {
+                currentAction = 'confirm_payment';
+                currentLoanId = loanId;
+                const icon = document.getElementById('modalIcon');
+                icon.className = "w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 bg-green-100 text-green-600";
+                icon.innerHTML = '<span class="material-symbols-outlined text-3xl">payments</span>';
+
+                document.getElementById('modalTitle').innerText = 'Konfirmasi Pembayaran Denda?';
+                document.getElementById('modalMessage').innerText = `Anda mengonfirmasi sudah membayar denda sebesar Rp ${Number(amount).toLocaleString('id-ID')} ke perpustakaan untuk buku "${title}".`;
+
+                const btn = document.getElementById('modalConfirmBtn');
+                btn.className = 'flex-1 py-2.5 bg-green-600 text-white font-bold rounded-xl hover:bg-green-700 shadow-md transition-colors';
+                btn.innerText = "Ya, Sudah Bayar";
+
+                const cancelBtn = btn.previousElementSibling;
+                if (cancelBtn) {
+                    cancelBtn.innerText = "Batal";
+                }
+
+                openActionModal();
+            }
+
+            function executeAction() {
+                if (!currentAction || !currentLoanId) return;
+
+                let actionEndpoint = 'return_book';
+                let successMsg = 'Pengembalian buku berhasil diproses.';
+
+                if (currentAction === 'cancel') {
+                    actionEndpoint = 'cancel_loan';
+                    successMsg = 'Permintaan peminjaman berhasil dibatalkan.';
+                } else if (currentAction === 'cancel_return') {
+                    actionEndpoint = 'cancel_return';
+                    successMsg = 'Pengajuan pengembalian dibatalkan.';
+                } else if (currentAction === 'report_lost') {
+                    actionEndpoint = 'report_lost_student';
+                    successMsg = 'Buku berhasil dilaporkan hilang. Admin akan menetapkan denda.';
+                } else if (currentAction === 'confirm_payment') {
+                    actionEndpoint = 'student_confirm_payment';
+                    successMsg = 'Konfirmasi pembayaran dikirim. Menunggu verifikasi admin.';
+                }
 
             fetch('../../../backend/api/api_user.php', {
                 method: 'POST',

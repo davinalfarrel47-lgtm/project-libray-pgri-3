@@ -56,32 +56,32 @@ if (isset($conn) && isset($_SESSION['user_id']) && isset($_SESSION['user_role'])
 
     <?php $pg = basename($_SERVER['PHP_SELF']); ?>
     <nav class="mt-4 px-4 space-y-1 flex-1 overflow-y-auto">
-        <a href="dashboard.php"
+        <a href="../student/dashboard.php"
             class="flex items-center gap-3 px-4 py-3 rounded-xl text-sm transition-all <?php echo $pg == 'dashboard.php' ? 'bg-blue-50 text-blue-600 font-semibold border border-blue-100' : 'text-gray-600 hover:text-gray-800 hover:bg-gray-50 font-medium'; ?>">
             <span class="material-symbols-outlined">dashboard</span> Beranda
         </a>
-        <a href="catalog.php"
+        <a href="../student/catalog.php"
             class="flex items-center gap-3 px-4 py-3 rounded-xl text-sm transition-all <?php echo $pg == 'catalog.php' ? 'bg-blue-50 text-blue-600 font-semibold border border-blue-100' : 'text-gray-600 hover:text-gray-800 hover:bg-gray-50 font-medium'; ?>">
             <span class="material-symbols-outlined">search</span> Katalog Buku
         </a>
-        <a href="borrowbook.php"
+        <a href="../student/borrowbook.php"
             class="flex items-center gap-3 px-4 py-3 rounded-xl text-sm transition-all <?php echo $pg == 'borrowbook.php' ? 'bg-blue-50 text-blue-600 font-semibold border border-blue-100' : 'text-gray-600 hover:text-gray-800 hover:bg-gray-50 font-medium'; ?>">
             <span class="material-symbols-outlined">bookmarks</span> Pinjaman Saya
         </a>
-        <a href="history.php"
+        <a href="../student/history.php"
             class="flex items-center gap-3 px-4 py-3 rounded-xl text-sm transition-all <?php echo $pg == 'history.php' ? 'bg-blue-50 text-blue-600 font-semibold border border-blue-100' : 'text-gray-600 hover:text-gray-800 hover:bg-gray-50 font-medium'; ?>">
             <span class="material-symbols-outlined">history</span> Riwayat
         </a>
-        <a href="profile.php"
+        <a href="../student/profile.php"
             class="flex items-center gap-3 px-4 py-3 rounded-xl text-sm transition-all <?php echo $pg == 'profile.php' ? 'bg-blue-50 text-blue-600 font-semibold border border-blue-100' : 'text-gray-600 hover:text-gray-800 hover:bg-gray-50 font-medium'; ?>">
             <span class="material-symbols-outlined">person</span> Profil Saya
         </a>
         <?php if(isset($_SESSION['user_role']) && $_SESSION['user_role'] === 'teacher'): ?>
-        <a href="add_student.php"
+        <a href="../teacher/add_student.php"
             class="flex items-center gap-3 px-4 py-3 rounded-xl text-sm transition-all <?php echo $pg == 'add_student.php' ? 'bg-blue-50 text-blue-600 font-semibold border border-blue-100' : 'text-gray-600 hover:text-gray-800 hover:bg-gray-50 font-medium'; ?>">
             <span class="material-symbols-outlined">person_add</span> Tambahkan Murid
         </a>
-        <a href="my_students.php"
+        <a href="../teacher/my_students.php"
             class="flex items-center gap-3 px-4 py-3 rounded-xl text-sm transition-all <?php echo $pg == 'my_students.php' ? 'bg-blue-50 text-blue-600 font-semibold border border-blue-100' : 'text-gray-600 hover:text-gray-800 hover:bg-gray-50 font-medium'; ?>">
             <span class="material-symbols-outlined">groups</span> Siswa Kelas Saya
         </a>
@@ -89,7 +89,7 @@ if (isset($conn) && isset($_SESSION['user_id']) && isset($_SESSION['user_role'])
     </nav>
 
     <div class="p-4 border-t border-gray-100 flex-shrink-0">
-        <a href="profile.php"
+        <a href="../student/profile.php"
             class="flex items-center gap-3 px-2 mb-3 bg-gray-50 p-2.5 rounded-xl border border-gray-100 hover:bg-gray-100 transition-colors group">
             <div
                 class="w-9 h-9 rounded-full bg-gradient-to-br from-blue-500 to-blue-600 flex items-center justify-center text-white font-bold shadow group-hover:shadow-md transition-all flex-shrink-0">
@@ -145,44 +145,44 @@ if (isset($conn) && isset($_SESSION['user_id']) && isset($_SESSION['user_role'])
         <p
             class="px-3 mb-2 text-xs font-semibold text-gray-400 uppercase tracking-wider sidebar-text whitespace-nowrap">
             Menu Utama</p>
-        <a href="dashboard.php" title="Beranda"
+        <a href="../student/dashboard.php" title="Beranda"
             class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-xl text-sm transition-all <?php echo $pg == 'dashboard.php' ? 'bg-blue-50 text-blue-600 font-semibold border border-blue-100 shadow-sm' : 'text-gray-600 hover:text-gray-800 hover:bg-gray-50 font-medium'; ?>">
             <span
                 class="material-symbols-outlined flex-shrink-0 <?php echo $pg == 'dashboard.php' ? 'text-blue-500' : ''; ?>">dashboard</span>
             <span class="sidebar-text whitespace-nowrap">Beranda</span>
         </a>
-        <a href="catalog.php" title="Katalog Buku"
+        <a href="../student/catalog.php" title="Katalog Buku"
             class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-xl text-sm transition-all <?php echo $pg == 'catalog.php' ? 'bg-blue-50 text-blue-600 font-semibold border border-blue-100 shadow-sm' : 'text-gray-600 hover:text-gray-800 hover:bg-gray-50 font-medium'; ?>">
             <span
                 class="material-symbols-outlined flex-shrink-0 <?php echo $pg == 'catalog.php' ? 'text-blue-500' : ''; ?>">search</span>
             <span class="sidebar-text whitespace-nowrap">Katalog Buku</span>
         </a>
-        <a href="borrowbook.php" title="Pinjaman Saya"
+        <a href="../student/borrowbook.php" title="Pinjaman Saya"
             class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-xl text-sm transition-all <?php echo $pg == 'borrowbook.php' ? 'bg-blue-50 text-blue-600 font-semibold border border-blue-100 shadow-sm' : 'text-gray-600 hover:text-gray-800 hover:bg-gray-50 font-medium'; ?>">
             <span
                 class="material-symbols-outlined flex-shrink-0 <?php echo $pg == 'borrowbook.php' ? 'text-blue-500' : ''; ?>">bookmarks</span>
             <span class="sidebar-text whitespace-nowrap">Pinjaman Saya</span>
         </a>
-        <a href="history.php" title="Riwayat"
+        <a href="../student/history.php" title="Riwayat"
             class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-xl text-sm transition-all <?php echo $pg == 'history.php' ? 'bg-blue-50 text-blue-600 font-semibold border border-blue-100 shadow-sm' : 'text-gray-600 hover:text-gray-800 hover:bg-gray-50 font-medium'; ?>">
             <span
                 class="material-symbols-outlined flex-shrink-0 <?php echo $pg == 'history.php' ? 'text-blue-500' : ''; ?>">history</span>
             <span class="sidebar-text whitespace-nowrap">Riwayat</span>
         </a>
-        <a href="profile.php" title="Profil Saya"
+        <a href="../student/profile.php" title="Profil Saya"
             class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-xl text-sm transition-all <?php echo $pg == 'profile.php' ? 'bg-blue-50 text-blue-600 font-semibold border border-blue-100 shadow-sm' : 'text-gray-600 hover:text-gray-800 hover:bg-gray-50 font-medium'; ?>">
             <span
                 class="material-symbols-outlined flex-shrink-0 <?php echo $pg == 'profile.php' ? 'text-blue-500' : ''; ?>">person</span>
             <span class="sidebar-text whitespace-nowrap">Profil Saya</span>
         </a>
         <?php if(isset($_SESSION['user_role']) && $_SESSION['user_role'] === 'teacher'): ?>
-        <a href="add_student.php" title="Tambahkan Murid"
+        <a href="../teacher/add_student.php" title="Tambahkan Murid"
             class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-xl text-sm transition-all <?php echo $pg == 'add_student.php' ? 'bg-blue-50 text-blue-600 font-semibold border border-blue-100 shadow-sm' : 'text-gray-600 hover:text-gray-800 hover:bg-gray-50 font-medium'; ?>">
             <span
                 class="material-symbols-outlined flex-shrink-0 <?php echo $pg == 'add_student.php' ? 'text-blue-500' : ''; ?>">person_add</span>
             <span class="sidebar-text whitespace-nowrap">Tambahkan Murid</span>
         </a>
-        <a href="my_students.php" title="Siswa Kelas Saya"
+        <a href="../teacher/my_students.php" title="Siswa Kelas Saya"
             class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-xl text-sm transition-all <?php echo $pg == 'my_students.php' ? 'bg-blue-50 text-blue-600 font-semibold border border-blue-100 shadow-sm' : 'text-gray-600 hover:text-gray-800 hover:bg-gray-50 font-medium'; ?>">
             <span
                 class="material-symbols-outlined flex-shrink-0 <?php echo $pg == 'my_students.php' ? 'text-blue-500' : ''; ?>">groups</span>
@@ -192,7 +192,7 @@ if (isset($conn) && isset($_SESSION['user_id']) && isset($_SESSION['user_role'])
     </nav>
 
     <div class="p-4 border-t border-gray-100">
-        <a href="profile.php"
+        <a href="../student/profile.php"
             class="sidebar-user flex items-center gap-3 px-2 mb-4 bg-gray-50 p-3 rounded-xl border border-gray-100 hover:bg-gray-100 transition-colors group">
             <div
                 class="w-10 h-10 rounded-full bg-gradient-to-br from-blue-500 to-blue-600 flex items-center justify-center text-white font-bold shadow group-hover:shadow-md transition-all flex-shrink-0">

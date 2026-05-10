@@ -8,6 +8,19 @@ require_once '../config/database.php';
 $error   = '';
 $success = '';
 
+$full_name = '';
+$username  = '';
+$email     = '';
+$phone     = '';
+$subject   = '';
+$gender    = '';
+$password  = '';
+$confirm   = '';
+
+$err_username = false;
+$err_email = false;
+$err_phone = false;
+
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $full_name = trim($_POST['full_name'] ?? '');
     $username  = trim($_POST['username'] ?? '');
@@ -25,10 +38,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } elseif (strlen($password) < 6) {
         $error = 'Password minimal 6 karakter.';
     } else {
-        $check = $conn->prepare("SELECT id FROM teachers WHERE username = :u OR email = :e LIMIT 1");
-        $check->execute([':u' => $username, ':e' => $email]);
-        if ($check->fetch()) {
-            $error = 'Username atau email sudah terdaftar.';
+        $check = $conn->prepare("SELECT username, email, phone FROM teachers WHERE username = :u OR email = :e OR phone = :p LIMIT 3");
+        $check->execute([':u' => $username, ':e' => $email, ':p' => $phone]);
+        $existing = $check->fetchAll(PDO::FETCH_ASSOC);
+
+        if (!empty($existing)) {
+            foreach ($existing as $row) {
+                if ($row['username'] === $username) $err_username = true;
+                if ($row['email'] === $email) $err_email = true;
+                if ($row['phone'] === $phone) $err_phone = true;
+            }
+            $error = 'Pendaftaran gagal, beberapa data sudah digunakan.';
         } else {
             $insert = $conn->prepare("INSERT INTO teachers (full_name, username, email, phone, subject, gender, password, is_approved) VALUES (:n, :u, :e, :p, :s, :g, :pw, 0)");
             $insert->execute([
@@ -51,7 +71,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=1024">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Daftar Guru - Perpustakaan SMP PGRI 3</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
@@ -163,10 +183,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <body class="library-bg pattern-bg flex items-center justify-center p-2 sm:p-4 min-h-screen">
 
     <!-- Bagian hiasan nih -->
-    <div class="fixed top-20 right-20 floating-books" style="animation-delay: 2s;">
+    <div class="fixed top-20 right-20 floating-books pointer-events-none -z-10" style="animation-delay: 2s;">
         <span class="material-symbols-outlined text-5xl text-teal-600">auto_stories</span>
     </div>
-    <div class="fixed bottom-20 left-20 floating-books" style="animation-delay: 4s;">
+    <div class="fixed bottom-20 left-20 floating-books pointer-events-none -z-10" style="animation-delay: 4s;">
         <span class="material-symbols-outlined text-4xl text-teal-600">bookmark</span>
     </div>
 
@@ -219,7 +239,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         <!-- Bagian kanan buat isi pendaftaran -->
         <div
-            class="w-full lg:w-7/12 p-6 sm:p-8 md:p-10 flex flex-col bg-white overflow-y-auto custom-scrollbar max-h-[100vh] sm:max-h-[90vh]">
+            class="w-full lg:w-7/12 p-6 sm:p-8 md:p-10 flex flex-col bg-white overflow-y-auto custom-scrollbar max-h-none sm:max-h-[90vh]">
             <div class="max-w-md mx-auto w-full py-4">
                 <!-- Logo di tampilan hape -->
                 <div class="lg:hidden text-center mb-6">
@@ -267,7 +287,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                                 </span>
                             </label>
                             <input type="text" name="full_name" required
-                                value=""
+                                value="<?= htmlspecialchars($full_name) ?>"
                                 class="input-field w-full px-4 py-3 rounded-xl text-sm"
                                 placeholder="Nama lengkap guru">
                         </div>
@@ -278,9 +298,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                                     Username                                 </span>
                             </label>
                             <input type="text" name="username" required
-                                value=""
-                                class="input-field w-full px-4 py-3 rounded-xl text-sm "
+                                value="<?= htmlspecialchars($username) ?>"
+                                class="input-field w-full px-4 py-3 rounded-xl text-sm <?= $err_username ? 'border-red-500 bg-red-50 focus:border-red-500' : '' ?>"
                                 placeholder="nama pengguna (username)">
+                            <?php if ($err_username): ?><p class="text-xs text-red-500 mt-1 font-bold">Username sudah digunakan!</p><?php endif; ?>
                         </div>
                     </div>
 
@@ -293,9 +314,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                                     Guru Bidang / Mata Pelajaran
                                 </span>
                             </label>
-                            <select name="class" required class="input-field w-full px-4 py-3 rounded-xl text-sm">
-                                <option value="" disabled selected>Pilih Mata Pelajaran...</option>
-                                <option value="Matematika" >Matematika</option><option value="PJOK" >PJOK</option><option value="Bahasa Inggris" >Bahasa Inggris</option><option value="Seni Budaya" >Seni Budaya</option><option value="IPA" >IPA</option><option value="IPS" >IPS</option><option value="Sunda" >Sunda</option><option value="PKN" >PKN</option><option value="Informatika" >Informatika</option><option value="Agama (PAI)" >Agama (PAI)</option><option value="Prakarya" >Prakarya</option>                            </select>
+                            <select name="subject" required class="input-field w-full px-4 py-3 rounded-xl text-sm">
+                                <option value="" disabled <?= empty($subject) ? 'selected' : '' ?>>Pilih Mata Pelajaran...</option>
+                                <option value="Matematika" <?= $subject === 'Matematika' ? 'selected' : '' ?>>Matematika</option><option value="PJOK" <?= $subject === 'PJOK' ? 'selected' : '' ?>>PJOK</option><option value="Bahasa Inggris" <?= $subject === 'Bahasa Inggris' ? 'selected' : '' ?>>Bahasa Inggris</option><option value="Seni Budaya" <?= $subject === 'Seni Budaya' ? 'selected' : '' ?>>Seni Budaya</option><option value="IPA" <?= $subject === 'IPA' ? 'selected' : '' ?>>IPA</option><option value="IPS" <?= $subject === 'IPS' ? 'selected' : '' ?>>IPS</option><option value="Sunda" <?= $subject === 'Sunda' ? 'selected' : '' ?>>Sunda</option><option value="PKN" <?= $subject === 'PKN' ? 'selected' : '' ?>>PKN</option><option value="Informatika" <?= $subject === 'Informatika' ? 'selected' : '' ?>>Informatika</option><option value="Agama (PAI)" <?= $subject === 'Agama (PAI)' ? 'selected' : '' ?>>Agama (PAI)</option><option value="Prakarya" <?= $subject === 'Prakarya' ? 'selected' : '' ?>>Prakarya</option>                            </select>
                         </div>
                         <div>
                             <label class="block text-sm font-semibold text-gray-700 mb-2">
@@ -306,7 +327,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                             </label>
                             <div class="flex gap-2">
                                 <label class="cursor-pointer flex-1">
-                                    <input type="radio" name="gender" value="Male" class="peer sr-only" required >
+                                    <input type="radio" name="gender" value="Male" class="peer sr-only" required <?= $gender === 'Male' ? 'checked' : '' ?>>
                                     <div
                                         class="gender-option w-full py-3 rounded-xl bg-gray-50 border-2 border-gray-200 peer-checked:bg-teal-50 peer-checked:border-teal-500 text-gray-500 peer-checked:text-teal-600 flex items-center justify-center gap-2">
                                         <span class="material-symbols-outlined text-lg">male</span>
@@ -314,7 +335,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                                     </div>
                                 </label>
                                 <label class="cursor-pointer flex-1">
-                                    <input type="radio" name="gender" value="Female" class="peer sr-only" required >
+                                    <input type="radio" name="gender" value="Female" class="peer sr-only" required <?= $gender === 'Female' ? 'checked' : '' ?>>
                                     <div
                                         class="gender-option w-full py-3 rounded-xl bg-gray-50 border-2 border-gray-200 peer-checked:bg-pink-50 peer-checked:border-pink-500 text-gray-500 peer-checked:text-pink-600 flex items-center justify-center gap-2">
                                         <span class="material-symbols-outlined text-lg">female</span>
@@ -333,8 +354,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                                 Alamat Email                             </span>
                         </label>
                         <input type="email" name="email" id="emailInput" required
-                            value=""
-                            class="input-field w-full px-4 py-3 rounded-xl text-sm " placeholder="email@contoh.com">
+                            value="<?= htmlspecialchars($email) ?>"
+                            class="input-field w-full px-4 py-3 rounded-xl text-sm <?= $err_email ? 'border-red-500 bg-red-50 focus:border-red-500' : '' ?>" placeholder="email@contoh.com">
+                        <?php if ($err_email): ?><p class="text-xs text-red-500 mt-1 font-bold">Email sudah digunakan!</p><?php endif; ?>
                     </div>
 
                     <!-- Kolom nomer WhatsApp -->
@@ -345,9 +367,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                                 No. WhatsApp                             </span>
                         </label>
                         <input type="text" name="phone" id="phoneInput" required
-                            value=""
-                            class="input-field w-full px-4 py-3 rounded-xl text-sm " placeholder="08xxxxxxxxxx"
+                            value="<?= htmlspecialchars($phone) ?>"
+                            class="input-field w-full px-4 py-3 rounded-xl text-sm <?= $err_phone ? 'border-red-500 bg-red-50 focus:border-red-500' : '' ?>" placeholder="08xxxxxxxxxx"
                             oninput="this.value = this.value.replace(/[^0-9]/g, '')">
+                        <?php if ($err_phone): ?><p class="text-xs text-red-500 mt-1 font-bold">Nomor telepon sudah digunakan!</p><?php endif; ?>
                     </div>
 
                     <!-- Kolom Sandi -->
@@ -360,7 +383,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         </label>
                         <div class="relative mb-3">
                             <input type="password" name="password" id="regPass" required
-                                value=""
+                                value="<?= htmlspecialchars($password) ?>"
                                 class="input-field w-full px-4 py-3 pr-12 rounded-xl text-sm"
                                 placeholder="Minimal 6 karakter">
                             <button type="button" onclick="togglePass('regPass', 'eyeIcon1')"
@@ -370,7 +393,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         </div>
                         <div class="relative">
                             <input type="password" name="confirm_password" id="confirmPass" required
-                                value=""
+                                value="<?= htmlspecialchars($confirm) ?>"
                                 class="input-field w-full px-4 py-3 pr-12 rounded-xl text-sm"
                                 placeholder="Konfirmasi Password">
                             <button type="button" onclick="togglePass('confirmPass', 'eyeIcon2')"
