@@ -27,11 +27,11 @@ $bookCount = $conn->query("SELECT COUNT(*) FROM books")->fetchColumn();
 
 ?>
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Beranda - Perpustakaan SMP PGRI 3</title>
+    <title>SMP PGRI 3 - Perpustakaan Digital</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
@@ -39,59 +39,11 @@ $bookCount = $conn->query("SELECT COUNT(*) FROM books")->fetchColumn();
         body { font-family: 'Plus Jakarta Sans', sans-serif; overflow-x: hidden; }
         
         .hero-bg {
-            background: linear-gradient(135deg, rgba(15, 23, 42, 0.8) 0%, rgba(30, 58, 138, 0.7) 100%), url('assets/img/bgperpus.jpeg');
+            background: linear-gradient(180deg, rgba(15, 23, 42, 0.55) 0%, rgba(15, 23, 42, 0.45) 100%), url('assets/img/school_hero_bg.jpg?v=<?= time() ?>');
             background-size: cover;
             background-position: center;
-            background-attachment: fixed;
-            position: relative;
-            overflow: hidden;
         }
 
-        .glass-nav {
-            background: rgba(255, 255, 255, 0.9);
-            backdrop-filter: blur(12px);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.3);
-            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.05);
-        }
-
-        /* Animations */
-        .fade-in-up {
-            opacity: 0;
-            transform: translateY(30px);
-            animation: fadeInUp 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
-        }
-        
-        .delay-100 { animation-delay: 100ms; }
-        .delay-300 { animation-delay: 300ms; }
-        .delay-500 { animation-delay: 500ms; }
-        .delay-700 { animation-delay: 700ms; }
-
-        @keyframes fadeInUp {
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        /* Floating elements */
-        .floating { animation: float 6s ease-in-out infinite; }
-        .floating-delayed { animation: float 6s ease-in-out 3s infinite; }
-        
-        @keyframes float {
-            0%, 100% { transform: translateY(0px) rotate(0deg); }
-            50% { transform: translateY(-20px) rotate(5deg); }
-        }
-
-        /* Typewriter effect */
-        .typewriter h1 {
-            overflow: hidden; /* Ensures the content is not revealed until the animation */
-            border-right: .15em solid orange; /* The typwriter cursor */
-            white-space: nowrap; /* Keeps the content on a single line */
-            margin: 0 auto; /* Gives that scrolling effect as the typing happens */
-            letter-spacing: .05em; /* Adjust as needed */
-            animation: 
-                typing 2s steps(40, end),
-                blink-caret .75s step-end infinite;
-        }
-
-        /* Wave shape bottom */
         .custom-shape-divider-bottom {
             position: absolute;
             bottom: 0;
@@ -106,124 +58,148 @@ $bookCount = $conn->query("SELECT COUNT(*) FROM books")->fetchColumn();
             position: relative;
             display: block;
             width: calc(100% + 1.3px);
-            height: 70px;
+            height: 50px;
         }
 
         .custom-shape-divider-bottom .shape-fill {
             fill: #FFFFFF;
         }
+
+        /* Bubble Pop Text Entrance Animation */
+        @keyframes bubblePop {
+            0% {
+                opacity: 0;
+                transform: scale(0.7) translateY(30px);
+            }
+            60% {
+                opacity: 1;
+                transform: scale(1.08) translateY(-6px);
+            }
+            80% {
+                transform: scale(0.96) translateY(2px);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .bubble-pop {
+            opacity: 0;
+            animation: bubblePop 0.85s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+
+        .delay-1 { animation-delay: 150ms; }
+        .delay-2 { animation-delay: 350ms; }
+        .delay-3 { animation-delay: 550ms; }
+        .delay-4 { animation-delay: 750ms; }
     </style>
 </head>
-<body class="bg-gray-50 flex flex-col min-h-screen">
-    <!-- Navbar -->
-    <nav class="fixed w-full z-50 glass-nav transition-all duration-300">
+<body class="bg-white flex flex-col min-h-screen text-slate-800">
+    
+    <!-- Navbar Header -->
+    <header class="fixed top-0 left-0 w-full z-50 bg-white/95 backdrop-blur-md border-b border-slate-100 shadow-sm transition-all duration-300">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between items-center h-20">
-                <div class="flex items-center gap-3">
-                    <img src="assets/img/logo.jpeg" alt="Logo" class="w-10 h-10 rounded-full shadow-sm">
-                    <span class="font-extrabold text-xl bg-clip-text text-transparent bg-gradient-to-r from-blue-700 to-blue-500">Perpus PGRI 3</span>
-                </div>
+            <div class="flex justify-between items-center h-16 md:h-20">
                 
-                <div class="hidden md:flex space-x-8 items-center">
-                    <a href="#beranda" id="nav-beranda" class="nav-link text-blue-600 font-bold relative after:absolute after:bottom-0 after:left-0 after:w-full after:h-0.5 after:bg-blue-600 transition-colors">Beranda</a>
-                    <a href="#fitur" id="nav-fitur" class="nav-link text-gray-600 hover:text-blue-600 font-medium transition-colors">Fitur</a>
-                    <a href="struktur.php" class="text-gray-600 hover:text-blue-600 font-medium transition-colors">Struktur Pengurus</a>
-                    <a href="data.php" class="text-gray-600 hover:text-blue-600 font-medium transition-colors">Data</a>
+                <!-- Logo & Brand Name -->
+                <a href="#beranda" class="flex items-center gap-3">
+                    <img src="assets/img/logo.jpeg" alt="Logo SMP PGRI 3" class="w-9 h-9 object-cover rounded-lg shadow-sm">
+                    <span class="font-extrabold text-xl tracking-tight text-blue-700">SMP PGRI 3</span>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden md:flex items-center space-x-8 text-sm font-medium">
+                    <a href="#beranda" id="nav-beranda" class="text-blue-600 font-semibold relative py-2 border-b-2 border-blue-600 transition-colors">Beranda</a>
+                    <a href="#fitur" id="nav-fitur" class="text-gray-600 hover:text-blue-600 transition-colors py-2">Fitur</a>
+                    <a href="struktur.php" class="text-gray-600 hover:text-blue-600 transition-colors py-2">Struktur Pengurus</a>
+                    <a href="data.php" class="text-gray-600 hover:text-blue-600 transition-colors py-2">Data</a>
                     
                     <!-- Kontak Dropdown -->
                     <div class="relative group">
-                        <button class="text-gray-600 hover:text-blue-600 font-medium flex items-center gap-1 transition-colors">
-                            Kontak <span class="material-symbols-outlined text-sm">expand_more</span>
+                        <button class="text-gray-600 hover:text-blue-600 transition-colors flex items-center gap-1 py-2">
+                            Kontak <span class="material-symbols-outlined text-base">expand_more</span>
                         </button>
-                        <div class="absolute top-full left-0 mt-2 w-56 bg-white rounded-xl shadow-xl border border-gray-100 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform origin-top-left scale-95 group-hover:scale-100">
-                            <div class="p-2 space-y-1">
-                                <a href="<?= htmlspecialchars($adminWaLink) ?>" target="_blank" class="px-4 py-3 hover:bg-green-50 text-gray-700 hover:text-green-600 rounded-lg flex items-center gap-3 transition-colors font-medium">
-                                    <span class="material-symbols-outlined text-green-500">chat</span> WhatsApp
-                                </a>
-                                <a href="mailto:<?= htmlspecialchars($adminEmail) ?>" class="px-4 py-3 hover:bg-blue-50 text-gray-700 hover:text-blue-600 rounded-lg flex items-center gap-3 transition-colors font-medium">
-                                    <span class="material-symbols-outlined text-blue-500">mail</span> Email
-                                </a>
-                            </div>
+                        <div class="absolute top-full left-0 mt-1 w-52 bg-white rounded-xl shadow-lg border border-slate-100 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 transform origin-top-left scale-95 group-hover:scale-100 p-2 z-50">
+                            <a href="<?= htmlspecialchars($adminWaLink) ?>" target="_blank" class="px-4 py-2.5 hover:bg-green-50 text-gray-700 hover:text-green-600 rounded-lg flex items-center gap-3 transition-colors text-xs font-semibold">
+                                <span class="material-symbols-outlined text-green-500 text-lg">chat</span> WhatsApp Admin
+                            </a>
+                            <a href="mailto:<?= htmlspecialchars($adminEmail) ?>" class="px-4 py-2.5 hover:bg-blue-50 text-gray-700 hover:text-blue-600 rounded-lg flex items-center gap-3 transition-colors text-xs font-semibold">
+                                <span class="material-symbols-outlined text-blue-500 text-lg">mail</span> Email Admin
+                            </a>
                         </div>
                     </div>
+                </nav>
+
+                <!-- Action Buttons (Right) -->
+                <div class="hidden md:flex items-center gap-3">
+                    <a href="index.php" class="px-4 py-2 text-sm font-medium text-blue-600 border border-blue-600 rounded-md hover:bg-blue-50 transition-colors">
+                        Masuk ke Akun
+                    </a>
+                    <a href="guest_dashboard.php" class="px-4 py-2 text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 rounded-md shadow-sm transition-colors">
+                        Lihat Koleksi Buku
+                    </a>
                 </div>
 
-                <!-- Hamburger Menu -->
-                <div class="relative">
-                    <button id="menuBtn" class="p-2 bg-blue-50 text-blue-600 rounded-lg hover:bg-blue-100 transition-colors focus:outline-none shadow-sm">
-                        <span class="material-symbols-outlined">menu</span>
+                <!-- Mobile Hamburger Button -->
+                <div class="md:hidden flex items-center">
+                    <button id="menuBtn" class="p-2 text-slate-600 hover:text-blue-600 focus:outline-none">
+                        <span class="material-symbols-outlined text-2xl">menu</span>
                     </button>
-                    <!-- Sidebar Menu -->
-                    <div id="sideMenu" class="absolute top-full right-0 mt-3 w-64 bg-white rounded-2xl shadow-2xl border border-gray-100 opacity-0 invisible transition-all duration-300 transform origin-top-right scale-95 z-50">
-                        
-                        <div class="md:hidden p-3 border-b border-gray-100 space-y-1">
-                            <a href="#beranda" id="mobile-nav-beranda" class="mobile-nav-link flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold text-blue-700 bg-blue-50 transition-colors">
-                                <span class="material-symbols-outlined text-blue-500">home</span> Beranda
-                            </a>
-                            <a href="#fitur" id="mobile-nav-fitur" class="mobile-nav-link flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-colors">
-                                <span class="material-symbols-outlined text-blue-500">star</span> Fitur
-                            </a>
-                            <a href="struktur.php" class="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-colors">
-                                <span class="material-symbols-outlined text-blue-500">account_tree</span> Struktur Pengurus
-                            </a>
-                            <a href="data.php" class="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-colors">
-                                <span class="material-symbols-outlined text-blue-500">bar_chart</span> Data
-                            </a>
-                        </div>
-
-                        <div class="p-3 space-y-1">
-                            <a href="index.php" class="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-colors">
-                                <span class="material-symbols-outlined text-blue-500">login</span> Log in Akun
-                            </a>
-                            <a href="register.php" class="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold text-gray-700 hover:bg-green-50 hover:text-green-600 transition-colors">
-                                <span class="material-symbols-outlined text-green-500">person_add</span> Daftar Akun
-                            </a>
-                            <div class="h-px bg-gray-100 my-2"></div>
-                            <a href="guest_dashboard.php" class="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold text-gray-700 hover:bg-amber-50 hover:text-amber-600 transition-colors">
-                                <span class="material-symbols-outlined text-amber-500">explore</span> Log in Tanpa Akun
-                            </a>
-                        </div>
-                    </div>
                 </div>
             </div>
         </div>
-    </nav>
+
+        <!-- Mobile Drawer Menu -->
+        <div id="sideMenu" class="hidden md:hidden bg-white border-b border-slate-100 px-4 pt-2 pb-6 space-y-3 shadow-lg">
+            <a href="#beranda" class="block px-3 py-2 rounded-md text-base font-semibold text-blue-600 bg-blue-50">Beranda</a>
+            <a href="#fitur" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:bg-slate-50">Fitur</a>
+            <a href="struktur.php" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:bg-slate-50">Struktur Pengurus</a>
+            <a href="data.php" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:bg-slate-50">Data</a>
+            <div class="border-t border-slate-100 pt-3 space-y-2">
+                <a href="index.php" class="block text-center w-full px-4 py-2.5 text-sm font-medium text-blue-600 border border-blue-600 rounded-md hover:bg-blue-50">
+                    Masuk ke Akun
+                </a>
+                <a href="guest_dashboard.php" class="block text-center w-full px-4 py-2.5 text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 rounded-md shadow-sm">
+                    Lihat Koleksi Buku
+                </a>
+            </div>
+        </div>
+    </header>
 
     <!-- Hero Section -->
-    <div id="beranda" class="relative hero-bg min-h-[100vh] flex items-center justify-center text-center px-4 pt-20">
-        <!-- Floating decorative elements -->
-        <div class="absolute top-1/4 left-10 md:left-20 text-white/20 floating pointer-events-none -z-10">
-            <span class="material-symbols-outlined text-6xl">menu_book</span>
-        </div>
-        <div class="absolute bottom-1/4 right-10 md:right-32 text-blue-400/30 floating-delayed pointer-events-none -z-10">
-            <span class="material-symbols-outlined text-8xl">auto_stories</span>
-        </div>
-        <div class="absolute top-1/3 right-20 text-amber-400/20 floating pointer-events-none -z-10">
-            <span class="material-symbols-outlined text-5xl">lightbulb</span>
-        </div>
-
-        <div class="max-w-4xl relative z-10">
-            <div class="fade-in-up delay-100 inline-block mb-4 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-white text-sm font-semibold tracking-wide">
-                ✨ Perpustakaan Digital Generasi Baru
+    <section id="beranda" class="relative hero-bg min-h-[92vh] flex items-center justify-center pt-24 pb-20 px-4 text-center">
+        
+        <div class="max-w-4xl mx-auto relative z-10 flex flex-col items-center">
+            
+            <!-- Pill Badge -->
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/20 backdrop-blur-md border border-white/30 text-xs md:text-sm text-slate-800 font-medium mb-8 shadow-sm bubble-pop delay-1">
+                <span>✨</span>
+                <span>Perpustakaan Digital Generasi Baru</span>
             </div>
             
-            <h1 class="text-5xl md:text-7xl font-extrabold text-white mb-6 tracking-tight drop-shadow-2xl fade-in-up delay-300 leading-tight">
-                Jelajahi Dunia Bersama <br>
-                <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-300">SMP PGRI 3</span>
+            <!-- Main Title -->
+            <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold text-white mb-6 tracking-tight leading-tight drop-shadow-md max-w-3xl bubble-pop delay-2">
+                Jelajahi Dunia Bersama <span class="text-blue-500 font-bold inline-block hover:scale-105 transition-transform duration-300">SMP PGRI 3</span>
             </h1>
             
-            <p class="text-lg md:text-xl text-gray-200 mb-10 font-medium drop-shadow-md leading-relaxed fade-in-up delay-500 max-w-2xl mx-auto">
+            <!-- Description -->
+            <p class="text-white/90 text-sm sm:text-base md:text-lg max-w-2xl mx-auto mb-10 font-normal leading-relaxed drop-shadow bubble-pop delay-3">
                 Buka cakrawala pengetahuan melalui koleksi buku terlengkap. Temukan inspirasi, dan cerita menarik yang menanti untuk Anda baca. Ayo mulai petualangan membacamu hari ini!
             </p>
             
-            <div class="flex flex-col sm:flex-row gap-5 justify-center fade-in-up delay-700">
-                <a href="guest_dashboard.php" class="px-8 py-4 bg-gradient-to-r from-blue-600 to-blue-500 hover:from-blue-500 hover:to-blue-400 text-white rounded-2xl font-bold text-lg shadow-[0_0_40px_rgba(37,99,235,0.4)] transition-all transform hover:-translate-y-1 hover:scale-105 flex items-center justify-center gap-3">
-                    <span class="material-symbols-outlined">auto_stories</span> Lihat Koleksi Buku
+            <!-- Action Buttons -->
+            <div class="flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto bubble-pop delay-4">
+                <a href="guest_dashboard.php" class="w-full sm:w-auto px-6 py-3.5 bg-blue-600 hover:bg-blue-700 text-white rounded-md font-medium text-sm transition-all shadow-md hover:scale-105 active:scale-95 flex items-center justify-center gap-2">
+                    <span class="material-symbols-outlined text-xl">auto_stories</span>
+                    <span>Lihat Koleksi Buku</span>
                 </a>
-                <a href="index.php" class="px-8 py-4 bg-white/10 hover:bg-white/20 backdrop-blur-xl border border-white/30 text-white rounded-2xl font-bold text-lg transition-all transform hover:-translate-y-1 hover:scale-105 flex items-center justify-center gap-3 shadow-[0_0_30px_rgba(255,255,255,0.05)]">
-                    <span class="material-symbols-outlined">login</span> Masuk ke Akun
+                <a href="index.php" class="w-full sm:w-auto px-6 py-3.5 bg-slate-900/40 hover:bg-slate-900/60 border border-white/30 text-white rounded-md font-medium text-sm transition-all backdrop-blur-md hover:scale-105 active:scale-95 flex items-center justify-center gap-2 shadow-md">
+                    <span class="material-symbols-outlined text-xl">login</span>
+                    <span>Masuk ke Akun</span>
                 </a>
             </div>
+
         </div>
 
         <!-- Curvy bottom divider -->
@@ -232,240 +208,134 @@ $bookCount = $conn->query("SELECT COUNT(*) FROM books")->fetchColumn();
                 <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" class="shape-fill"></path>
             </svg>
         </div>
-    </div>
 
-    <!-- Features / Info Section -->
-    <div class="py-24 bg-white relative">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div class="text-center mb-20">
-                <h2 class="text-4xl font-extrabold text-gray-900 mb-4 tracking-tight">Mengapa Membaca di Sini?</h2>
-                <div class="w-24 h-1.5 bg-gradient-to-r from-blue-600 to-cyan-400 mx-auto rounded-full"></div>
+    </section>
+
+    <!-- Fitur Unggulan Kami Section -->
+    <section id="fitur" class="py-20 md:py-28 bg-white relative">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Section Title & Subtitle -->
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-2xl md:text-3xl font-bold text-gray-900 mb-3 tracking-tight">
+                    Fitur Unggulan Kami
+                </h2>
+                <p class="text-gray-500 text-sm md:text-base leading-relaxed">
+                    Platform perpustakaan digital yang dirancang untuk mendukung proses belajar mengajar dengan koleksi yang relevan dan mudah diakses.
+                </p>
             </div>
             
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
-                <div class="p-10 rounded-[2.5rem] bg-gradient-to-b from-blue-50 to-white border border-blue-100 hover:-translate-y-3 transition-transform duration-500 shadow-xl shadow-blue-900/5 group">
-                    <div class="w-20 h-20 bg-blue-100 rounded-3xl flex items-center justify-center mb-8 text-blue-600 group-hover:scale-110 transition-transform duration-300">
-                        <span class="material-symbols-outlined text-4xl">library_books</span>
+            <!-- 3 Feature Cards Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+                
+                <!-- Card 1 -->
+                <div class="bg-[#f8fafc] border border-slate-200/80 rounded-xl p-6 md:p-8 hover:-translate-y-2 hover:border-blue-200 hover:bg-white hover:shadow-xl transition-all duration-300 group">
+                    <div class="w-12 h-12 rounded-lg bg-blue-100 text-blue-600 flex items-center justify-center mb-6 group-hover:scale-110 group-hover:bg-blue-600 group-hover:text-white transition-all duration-300">
+                        <span class="material-symbols-outlined text-2xl">description</span>
                     </div>
-                    <h3 class="text-2xl font-bold text-gray-900 mb-4">Koleksi Lengkap</h3>
-                    <p class="text-gray-600 leading-relaxed text-lg">Tersedia ribuan buku dari berbagai genre dan mata pelajaran untuk mendukung pembelajaranmu sepenuhnya.</p>
+                    <h3 class="font-bold text-gray-900 text-lg mb-3 group-hover:text-blue-600 transition-colors">
+                        Koleksi Terlengkap
+                    </h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">
+                        Akses ribuan buku digital, modul pembelajaran, dan referensi akademik untuk semua mata pelajaran.
+                    </p>
                 </div>
                 
-                <div class="p-10 rounded-[2.5rem] bg-gradient-to-b from-green-50 to-white border border-green-100 hover:-translate-y-3 transition-transform duration-500 shadow-xl shadow-green-900/5 group">
-                    <div class="w-20 h-20 bg-green-100 rounded-3xl flex items-center justify-center mb-8 text-green-600 group-hover:scale-110 transition-transform duration-300">
-                        <span class="material-symbols-outlined text-4xl">touch_app</span>
+                <!-- Card 2 -->
+                <div class="bg-[#f8fafc] border border-slate-200/80 rounded-xl p-6 md:p-8 hover:-translate-y-2 hover:border-blue-200 hover:bg-white hover:shadow-xl transition-all duration-300 group">
+                    <div class="w-12 h-12 rounded-lg bg-blue-100 text-blue-600 flex items-center justify-center mb-6 group-hover:scale-110 group-hover:bg-blue-600 group-hover:text-white transition-all duration-300">
+                        <span class="material-symbols-outlined text-2xl">devices</span>
                     </div>
-                    <h3 class="text-2xl font-bold text-gray-900 mb-4">Akses Mudah</h3>
-                    <p class="text-gray-600 leading-relaxed text-lg">Sistem perpustakaan digital memudahkanmu mencari dan meminjam buku secara praktis, kapan saja dimana saja.</p>
+                    <h3 class="font-bold text-gray-900 text-lg mb-3 group-hover:text-blue-600 transition-colors">
+                        Akses Kapan Saja
+                    </h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">
+                        Baca koleksi kami melalui perangkat apa saja, baik di sekolah maupun di rumah dengan mudah.
+                    </p>
                 </div>
                 
-                <div class="p-10 rounded-[2.5rem] bg-gradient-to-b from-amber-50 to-white border border-amber-100 hover:-translate-y-3 transition-transform duration-500 shadow-xl shadow-amber-900/5 group">
-                    <div class="w-20 h-20 bg-amber-100 rounded-3xl flex items-center justify-center mb-8 text-amber-600 group-hover:scale-110 transition-transform duration-300">
-                        <span class="material-symbols-outlined text-4xl">emoji_events</span>
+                <!-- Card 3 -->
+                <div class="bg-[#f8fafc] border border-slate-200/80 rounded-xl p-6 md:p-8 hover:-translate-y-2 hover:border-blue-200 hover:bg-white hover:shadow-xl transition-all duration-300 group">
+                    <div class="w-12 h-12 rounded-lg bg-blue-100 text-blue-600 flex items-center justify-center mb-6 group-hover:scale-110 group-hover:bg-blue-600 group-hover:text-white transition-all duration-300">
+                        <span class="material-symbols-outlined text-2xl">history</span>
                     </div>
-                    <h3 class="text-2xl font-bold text-gray-900 mb-4">Tingkatkan Prestasi</h3>
-                    <p class="text-gray-600 leading-relaxed text-lg">Dengan membaca buku, perluas wawasanmu dan raih prestasi gemilang di sekolah maupun di luar sekolah.</p>
+                    <h3 class="font-bold text-gray-900 text-lg mb-3 group-hover:text-blue-600 transition-colors">
+                        Riwayat Peminjaman
+                    </h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">
+                        Pantau buku yang sedang dan pernah Anda baca melalui dashboard akun personal Anda.
+                    </p>
                 </div>
+
             </div>
+
         </div>
-    </div>
-
-    <!-- Fitur Penjelasan Section -->
-    <div id="fitur" class="py-24 bg-gray-50 relative border-t border-gray-200">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div class="text-center mb-16">
-                <span class="px-4 py-2 rounded-full bg-blue-100 text-blue-700 text-sm font-bold tracking-wide uppercase mb-4 inline-block">Panduan Pengguna</span>
-                <h2 class="text-4xl font-extrabold text-gray-900 mb-4 tracking-tight">Kenali Fitur Perpustakaan Kami</h2>
-                <p class="text-lg text-gray-600 max-w-2xl mx-auto">Masih bingung mau mulai dari mana? Berikut adalah penjelasan lengkap mengenai fitur-fitur yang tersedia khusus untuk kamu (Siswa) dan Guru.</p>
-            </div>
-            
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                <!-- Fitur 1 -->
-                <div class="bg-white rounded-3xl p-8 shadow-lg shadow-gray-200/50 border border-gray-100 hover:-translate-y-2 transition-transform duration-300">
-                    <div class="w-14 h-14 bg-blue-50 rounded-2xl flex items-center justify-center mb-6 text-blue-600">
-                        <span class="material-symbols-outlined text-3xl">person_add</span>
-                    </div>
-                    <h3 class="text-xl font-bold text-gray-900 mb-3">Daftar Akun & Log In</h3>
-                    <p class="text-gray-600 leading-relaxed text-sm">Belum punya akun? Kamu bisa mendaftar dengan mengisi biodata diri dan memilih wali kelasmu. Setelah disetujui, kamu bisa langsung <strong>Log In</strong> untuk mengakses semua fitur peminjaman.</p>
-                </div>
-
-                <!-- Fitur 2 -->
-                <div class="bg-white rounded-3xl p-8 shadow-lg shadow-gray-200/50 border border-gray-100 hover:-translate-y-2 transition-transform duration-300">
-                    <div class="w-14 h-14 bg-green-50 rounded-2xl flex items-center justify-center mb-6 text-green-600">
-                        <span class="material-symbols-outlined text-3xl">search</span>
-                    </div>
-                    <h3 class="text-xl font-bold text-gray-900 mb-3">Katalog & Pencarian Buku</h3>
-                    <p class="text-gray-600 leading-relaxed text-sm">Gunakan fitur pencarian untuk menemukan buku yang kamu cari berdasarkan judul. Kamu bisa melihat detail buku, sinopsis, dan mengecek ketersediaan stok buku secara real-time.</p>
-                </div>
-
-                <!-- Fitur 3 -->
-                <div class="bg-white rounded-3xl p-8 shadow-lg shadow-gray-200/50 border border-gray-100 hover:-translate-y-2 transition-transform duration-300">
-                    <div class="w-14 h-14 bg-amber-50 rounded-2xl flex items-center justify-center mb-6 text-amber-600">
-                        <span class="material-symbols-outlined text-3xl">bookmark_add</span>
-                    </div>
-                    <h3 class="text-xl font-bold text-gray-900 mb-3">Peminjaman Buku</h3>
-                    <p class="text-gray-600 leading-relaxed text-sm">Jika buku tersedia, kamu bisa menekan tombol "Pinjam Buku Ini". Permintaan peminjamanmu akan dikirimkan ke guru atau admin untuk dikonfirmasi. Sangat mudah dan praktis!</p>
-                </div>
-
-                <!-- Fitur 4 -->
-                <div class="bg-white rounded-3xl p-8 shadow-lg shadow-gray-200/50 border border-gray-100 hover:-translate-y-2 transition-transform duration-300">
-                    <div class="w-14 h-14 bg-purple-50 rounded-2xl flex items-center justify-center mb-6 text-purple-600">
-                        <span class="material-symbols-outlined text-3xl">history</span>
-                    </div>
-                    <h3 class="text-xl font-bold text-gray-900 mb-3">Riwayat Peminjaman</h3>
-                    <p class="text-gray-600 leading-relaxed text-sm">Kamu dapat memantau buku apa saja yang sedang kamu pinjam, riwayat buku yang sudah dikembalikan, dan status denda apabila kamu terlambat mengembalikan buku.</p>
-                </div>
-
-                <!-- Fitur 5 -->
-                <div class="bg-white rounded-3xl p-8 shadow-lg shadow-gray-200/50 border border-gray-100 hover:-translate-y-2 transition-transform duration-300">
-                    <div class="w-14 h-14 bg-red-50 rounded-2xl flex items-center justify-center mb-6 text-red-600">
-                        <span class="material-symbols-outlined text-3xl">explore</span>
-                    </div>
-                    <h3 class="text-xl font-bold text-gray-900 mb-3">Akses Tamu (Guest)</h3>
-                    <p class="text-gray-600 leading-relaxed text-sm">Belum ingin mendaftar? Tenang saja, kamu tetap bisa menggunakan fitur "Log in Tanpa Akun" untuk melihat-lihat koleksi buku kami sebagai tamu, namun kamu belum bisa meminjamnya.</p>
-                </div>
-
-                <!-- Fitur 6 -->
-                <div class="bg-white rounded-3xl p-8 shadow-lg shadow-gray-200/50 border border-gray-100 hover:-translate-y-2 transition-transform duration-300">
-                    <div class="w-14 h-14 bg-teal-50 rounded-2xl flex items-center justify-center mb-6 text-teal-600">
-                        <span class="material-symbols-outlined text-3xl">school</span>
-                    </div>
-                    <h3 class="text-xl font-bold text-gray-900 mb-3">Fitur Khusus Guru</h3>
-                    <p class="text-gray-600 leading-relaxed text-sm">Untuk Bapak/Ibu Guru, tersedia dashboard khusus guna memvalidasi pendaftaran siswa wali kelasnya, menyetujui peminjaman buku, dan memantau aktivitas membaca siswa didiknya.</p>
-                </div>
-            </div>
-        </div>
-    </div>
+    </section>
 
     <!-- Footer -->
-    <footer class="bg-gray-900 text-white py-12 mt-auto border-t border-gray-800">
-        <div class="max-w-7xl mx-auto px-4 text-center">
-            <div class="flex items-center justify-center gap-4 mb-8">
-                <img src="assets/img/logo.jpeg" alt="Logo" class="w-14 h-14 rounded-full border-2 border-gray-700">
-                <span class="font-bold text-3xl text-white tracking-tight">Perpus PGRI 3</span>
+    <footer class="bg-[#f8fafc] border-t border-slate-200 py-6 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-gray-600">
+            
+            <!-- Left: Logo & Brand -->
+            <div class="flex items-center gap-2">
+                <img src="assets/img/logo.jpeg" alt="Logo" class="w-6 h-6 object-cover rounded-md">
+                <span class="font-bold text-blue-700 text-sm">SMP PGRI 3</span>
             </div>
-            <p class="text-gray-400 mb-8 max-w-lg mx-auto text-lg">Membaca adalah jendela dunia. Jelajahi pengetahuan tanpa batas bersama kami.</p>
-            <div class="h-px bg-gray-800 w-full max-w-3xl mx-auto mb-8"></div>
-            <p class="text-sm text-gray-500">© 2026 Perpustakaan SMP PGRI 3. All rights reserved.</p>
+
+            <!-- Center: Links -->
+            <div class="flex items-center flex-wrap justify-center gap-6 text-gray-600">
+                <a href="#" class="hover:text-blue-600 transition-colors">Tentang Kami</a>
+                <a href="#" class="hover:text-blue-600 transition-colors">Kebijakan Privasi</a>
+                <a href="#" class="hover:text-blue-600 transition-colors">Syarat & Ketentuan</a>
+                <a href="#" class="hover:text-blue-600 transition-colors">Bantuan</a>
+            </div>
+
+            <!-- Right: Copyright -->
+            <div class="text-gray-500">
+                © <?= date('Y') ?> SMP PGRI 3 Digital Library. All rights reserved.
+            </div>
+
         </div>
     </footer>
 
+    <!-- JavaScript for Mobile Menu & Navbar Active State -->
     <script>
         const menuBtn = document.getElementById('menuBtn');
         const sideMenu = document.getElementById('sideMenu');
         
-        menuBtn.addEventListener('click', (e) => {
-            e.stopPropagation();
-            const isExpanded = sideMenu.classList.contains('opacity-100');
-            if (isExpanded) {
-                sideMenu.classList.remove('opacity-100', 'visible', 'scale-100');
-                sideMenu.classList.add('opacity-0', 'invisible', 'scale-95');
+        if (menuBtn && sideMenu) {
+            menuBtn.addEventListener('click', () => {
+                sideMenu.classList.toggle('hidden');
+            });
+        }
+
+        // Navbar Scrollspy logic
+        const sections = document.querySelectorAll('section[id]');
+        const navBeranda = document.getElementById('nav-beranda');
+        const navFitur = document.getElementById('nav-fitur');
+
+        window.addEventListener('scroll', () => {
+            let current = 'beranda';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 100;
+                if (window.scrollY >= sectionTop) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            if (current === 'fitur') {
+                navFitur?.classList.add('text-blue-600', 'font-semibold', 'border-b-2', 'border-blue-600');
+                navFitur?.classList.remove('text-gray-600');
+                
+                navBeranda?.classList.remove('text-blue-600', 'font-semibold', 'border-b-2', 'border-blue-600');
+                navBeranda?.classList.add('text-gray-600');
             } else {
-                sideMenu.classList.add('opacity-100', 'visible', 'scale-100');
-                sideMenu.classList.remove('opacity-0', 'invisible', 'scale-95');
+                navBeranda?.classList.add('text-blue-600', 'font-semibold', 'border-b-2', 'border-blue-600');
+                navBeranda?.classList.remove('text-gray-600');
+                
+                navFitur?.classList.remove('text-blue-600', 'font-semibold', 'border-b-2', 'border-blue-600');
+                navFitur?.classList.add('text-gray-600');
             }
-        });
-
-        document.addEventListener('click', (e) => {
-            if (!sideMenu.contains(e.target) && !menuBtn.contains(e.target)) {
-                sideMenu.classList.remove('opacity-100', 'visible', 'scale-100');
-                sideMenu.classList.add('opacity-0', 'invisible', 'scale-95');
-            }
-        });
-
-        // Trigger animations when elements come into view (simple version)
-        const observerOptions = {
-            threshold: 0.1
-        };
-        
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.style.animationPlayState = 'running';
-                }
-            });
-        }, observerOptions);
-
-        // Scroll Spy for Navbar
-        const sections = document.querySelectorAll('#beranda, #fitur');
-        const navLinks = {
-            'beranda': document.getElementById('nav-beranda'),
-            'fitur': document.getElementById('nav-fitur')
-        };
-        const activeClasses = ['text-blue-600', 'font-bold', 'relative', 'after:absolute', 'after:bottom-0', 'after:left-0', 'after:w-full', 'after:h-0.5', 'after:bg-blue-600'];
-        const inactiveClasses = ['text-gray-600', 'hover:text-blue-600', 'font-medium'];
-
-        const mobileNavLinks = {
-            'beranda': document.getElementById('mobile-nav-beranda'),
-            'fitur': document.getElementById('mobile-nav-fitur')
-        };
-        const mobileActiveClasses = ['text-blue-700', 'bg-blue-50'];
-        const mobileInactiveClasses = ['text-gray-700', 'hover:bg-blue-50', 'hover:text-blue-600'];
-
-        // Click events for Navbar to immediately update active state
-        const updateNavState = (id) => {
-            // Update desktop
-            Object.values(navLinks).forEach(link => {
-                if(link) {
-                    link.classList.remove(...activeClasses);
-                    link.classList.add(...inactiveClasses);
-                }
-            });
-            if (navLinks[id]) {
-                navLinks[id].classList.remove(...inactiveClasses);
-                navLinks[id].classList.add(...activeClasses);
-            }
-
-            // Update mobile
-            Object.values(mobileNavLinks).forEach(link => {
-                if(link) {
-                    link.classList.remove(...mobileActiveClasses);
-                    link.classList.add(...mobileInactiveClasses);
-                }
-            });
-            if (mobileNavLinks[id]) {
-                mobileNavLinks[id].classList.remove(...mobileInactiveClasses);
-                mobileNavLinks[id].classList.add(...mobileActiveClasses);
-            }
-        };
-
-        Object.keys(navLinks).forEach(id => {
-            if(navLinks[id]) {
-                navLinks[id].addEventListener('click', () => updateNavState(id));
-            }
-        });
-
-        Object.keys(mobileNavLinks).forEach(id => {
-            if(mobileNavLinks[id]) {
-                mobileNavLinks[id].addEventListener('click', () => {
-                    updateNavState(id);
-                    // Also close the mobile menu
-                    const sideMenu = document.getElementById('sideMenu');
-                    if (sideMenu && !sideMenu.classList.contains('invisible')) {
-                        sideMenu.classList.add('opacity-0', 'invisible', 'scale-95');
-                        sideMenu.classList.remove('opacity-100', 'visible', 'scale-100');
-                    }
-                });
-            }
-        });
-
-        // Scroll Spy for Navbar
-        const scrollSpyOptions = {
-            rootMargin: '-20% 0px -80% 0px', // Adjusted to trigger earlier
-            threshold: 0
-        };
-
-        const scrollSpyObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    const id = entry.target.getAttribute('id');
-                    updateNavState(id);
-                }
-            });
-        }, scrollSpyOptions);
-
-        sections.forEach(section => {
-            scrollSpyObserver.observe(section);
         });
     </script>
 </body>

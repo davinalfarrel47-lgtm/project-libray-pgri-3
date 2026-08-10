@@ -258,11 +258,13 @@ $currentUser = $stmt->fetch(PDO::FETCH_ASSOC);
                     class="font-medium">Request (Guru)</span></a>
             <a href="#" class="mobile-nav-item nav-item flex items-center gap-3 px-4 py-3 rounded-xl transition-all"
                 data-page="active_loans"><span class="material-symbols-outlined">assignment_turned_in</span><span
-                    class="font-medium">Aktif (Siswa)</span></a>
+                    class="font-medium">Aktif (Siswa)</span>
+                <span id="activeStudentBadgeMobile" class="ml-auto bg-blue-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-full hidden">0</span></a>
             <a href="#" class="mobile-nav-item nav-item flex items-center gap-3 px-4 py-3 rounded-xl transition-all"
                 data-page="active_loans_teacher"><span
                     class="material-symbols-outlined">assignment_turned_in</span><span class="font-medium">Aktif
-                    (Guru)</span></a>
+                    (Guru)</span>
+                <span id="activeTeacherBadgeMobile" class="ml-auto bg-teal-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-full hidden">0</span></a>
             <a href="#" class="mobile-nav-item nav-item flex items-center gap-3 px-4 py-3 rounded-xl transition-all"
                 data-page="return_requests"><span class="material-symbols-outlined">assignment_return</span><span
                     class="font-medium">Kembali (Siswa)</span></a>
@@ -399,11 +401,13 @@ $currentUser = $stmt->fetch(PDO::FETCH_ASSOC);
                 data-page="active_loans" title="Aktif (Siswa)">
                 <span class="material-symbols-outlined flex-shrink-0">assignment_turned_in</span><span
                     class="font-medium admin-sidebar-text whitespace-nowrap">Aktif (Siswa)</span>
+                <span id="activeStudentBadgeSidebar" class="ml-auto bg-blue-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-full hidden admin-sidebar-text">0</span>
             </a>
             <a href="#" class="nav-item admin-sidebar-link flex items-center gap-3 px-4 py-3 rounded-xl transition-all"
                 data-page="active_loans_teacher" title="Aktif (Guru)">
                 <span class="material-symbols-outlined flex-shrink-0">assignment_turned_in</span><span
                     class="font-medium admin-sidebar-text whitespace-nowrap">Aktif (Guru)</span>
+                <span id="activeTeacherBadgeSidebar" class="ml-auto bg-teal-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-full hidden admin-sidebar-text">0</span>
             </a>
 
             <a href="#" class="nav-item admin-sidebar-link flex items-center gap-3 px-4 py-3 rounded-xl transition-all"
@@ -707,11 +711,19 @@ $currentUser = $stmt->fetch(PDO::FETCH_ASSOC);
             <!-- Active Loans Manager -->
             <section id="active_loans" class="page-section hidden">
                 <div class="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden">
-                    <div class="p-6 border-b border-gray-200">
-                        <h3 class="text-lg font-bold text-gray-800">Daftar Peminjaman Aktif</h3>
+                    <div class="p-4 sm:p-6 border-b border-gray-200">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 bg-blue-100 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <span class="material-symbols-outlined text-blue-500">assignment_turned_in</span>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-gray-800">Daftar Peminjaman Aktif (Siswa)</h3>
+                                <p class="text-xs text-gray-500 mt-0.5">Siswa yang sedang meminjam buku</p>
+                            </div>
+                        </div>
                     </div>
-                    <div class="p-6">
-                        <div id="activeLoansCardContainer" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+                    <div class="p-3 sm:p-6">
+                        <div id="activeLoansCardContainer" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
                             <!-- Nanti daftarnya bakal muncul sendiri lho kak, ditunggu aja ya -->
                         </div>
                         <div id="noActiveLoansMsg" class="hidden text-center py-10 text-gray-400">
@@ -724,11 +736,19 @@ $currentUser = $stmt->fetch(PDO::FETCH_ASSOC);
 
             <section id="active_loans_teacher" class="page-section hidden">
                 <div class="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden">
-                    <div class="p-6 border-b border-gray-200">
-                        <h3 class="text-lg font-bold text-gray-800">Daftar Peminjaman Aktif (Khusus Guru)</h3>
+                    <div class="p-4 sm:p-6 border-b border-gray-200">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 bg-teal-100 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <span class="material-symbols-outlined text-teal-500">assignment_turned_in</span>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-gray-800">Daftar Peminjaman Aktif (Guru)</h3>
+                                <p class="text-xs text-gray-500 mt-0.5">Guru yang sedang meminjam buku</p>
+                            </div>
+                        </div>
                     </div>
-                    <div class="p-6">
-                        <div id="activeLoansTeacherCardContainer" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+                    <div class="p-3 sm:p-6">
+                        <div id="activeLoansTeacherCardContainer" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
                             <!-- Nanti daftarnya bakal muncul sendiri lho kak, ditunggu aja ya -->
                         </div>
                         <div id="noActiveLoansTeacherMsg" class="hidden text-center py-10 text-gray-400">
@@ -778,14 +798,22 @@ $currentUser = $stmt->fetch(PDO::FETCH_ASSOC);
                 </div>
             </section>
 
-            <!-- Students Manager -->
-                        <section id="fines" class="page-section hidden">
+            <!-- Fines & Lost Books Manager -->
+            <section id="fines" class="page-section hidden">
                 <div class="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden">
-                    <div class="p-6 border-b border-gray-200">
-                        <h3 class="text-lg font-bold text-gray-800">Daftar Denda & Buku Hilang</h3>
+                    <div class="p-4 sm:p-6 border-b border-gray-200">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 bg-red-100 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <span class="material-symbols-outlined text-red-500">payments</span>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-gray-800">Daftar Denda &amp; Buku Hilang</h3>
+                                <p class="text-xs text-gray-500 mt-0.5">Kelola denda dan batalkan jika buku ditemukan kembali</p>
+                            </div>
+                        </div>
                     </div>
-                    <div class="p-6">
-                        <div id="finesListContainer" class="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6">
+                    <div class="p-3 sm:p-6">
+                        <div id="finesListContainer" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-6">
                             <!-- Data denda akan dimuat di sini -->
                         </div>
                     </div>
@@ -1830,6 +1858,7 @@ $currentUser = $stmt->fetch(PDO::FETCH_ASSOC);
             loadPendingTeachers(); // Cek pendaftaran guru yang menunggu ACC
             loadPendingStudents(); // Cek pendaftaran siswa
             loadFines();           // Init badge denda/hilang
+            loadActiveLoans();     // Init badge Aktif Siswa & Guru
             // Auto-refresh every 30s
             setInterval(() => {
                 loadRequests();
@@ -1837,6 +1866,7 @@ $currentUser = $stmt->fetch(PDO::FETCH_ASSOC);
                 loadPendingTeachers();
                 loadPendingStudents();
                 loadFines();
+                loadActiveLoans();  // Refresh badge aktif siswa/guru
             }, 30000);
         });
 
@@ -2601,27 +2631,28 @@ function reportLost(loan_id) {
     });
 }
 function loadActiveLoans() {
-            $.get('../../../backend/api/api_admin.php?action=get_active_borrowers', (res) => {
+            $.get('../../../backend/api/api_admin.php?action=get_active_borrowers&_t=' + new Date().getTime(), (res) => {
                 let htmlS = '', htmlT = '';
                 let countS = 0, countT = 0;
-                res.borrowers.forEach(b => {
+                (res.borrowers || []).forEach(b => {
                     const today = new Date();
                     const due = new Date(b.return_date);
                     const isLate = today > due;
                     const initial = b.user_name.charAt(0).toUpperCase();
                     let card = `
-                    <div class="bg-white border ${isLate ? 'border-red-200 shadow-red-100' : 'border-gray-100'} rounded-2xl p-5 shadow-sm hover:shadow-md transition-shadow flex flex-col gap-4">
+                    <div class="bg-white border ${isLate ? 'border-red-200 shadow-red-100' : 'border-gray-100'} rounded-2xl p-4 sm:p-5 shadow-sm hover:shadow-md transition-shadow flex flex-col gap-3">
                         <div class="flex items-start gap-3">
                             <div class="w-10 h-10 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center font-bold text-lg shrink-0">${initial}</div>
                             <div class="flex-1 min-w-0">
                                 <div class="font-bold text-gray-800 text-base truncate" title="${b.user_name}">${b.user_name}</div>
                                 <div class="text-xs text-gray-500 font-mono mt-0.5">Username: ${b.username}</div>
+                                ${isLate ? '<span class="inline-flex items-center gap-1 mt-1 px-2 py-0.5 bg-red-100 text-red-600 text-[10px] font-bold rounded-full"><span class="w-1.5 h-1.5 bg-red-500 rounded-full animate-pulse"></span>Terlambat</span>' : ''}
                             </div>
                         </div>
                         <div class="bg-gray-50 rounded-xl p-3 border border-gray-100 flex-1">
                             <p class="text-gray-400 font-bold uppercase tracking-wide text-[10px] mb-1">Buku yang dipinjam</p>
                             <p class="text-gray-700 font-semibold text-sm line-clamp-2" title="${b.book_title}">${b.book_title}</p>
-                            <div class="mt-3 flex justify-between items-center text-xs">
+                            <div class="mt-3 flex justify-between items-center text-xs gap-2">
                                 <div>
                                     <p class="text-gray-400 text-[10px] uppercase font-bold">Tgl Pinjam</p>
                                     <p class="text-gray-600 font-medium">${b.borrow_date}</p>
@@ -2640,7 +2671,7 @@ function loadActiveLoans() {
                                 <span class="material-symbols-outlined text-sm">check_circle</span> Selesai
                             </button>
                         </div>
-                        <div class="flex gap-2 pt-2 items-center w-full mt-2">
+                        <div class="flex gap-2 pt-1 items-center w-full">
                             <button onclick="reportLost(${b.loan_id})" class="w-full py-2.5 bg-red-50 text-red-600 border border-red-200 rounded-xl text-xs font-bold hover:bg-red-500 hover:text-white transition-colors shadow-sm flex items-center justify-center gap-1">
                                 <span class="material-symbols-outlined text-sm">warning</span> Lapor Buku Hilang
                             </button>
@@ -2654,6 +2685,24 @@ function loadActiveLoans() {
 
                 $('#activeLoansTeacherCardContainer').html(htmlT);
                 if (countT === 0) $('#noActiveLoansTeacherMsg').removeClass('hidden'); else $('#noActiveLoansTeacherMsg').addClass('hidden');
+
+                // Update badge Aktif Siswa
+                if (countS > 0) {
+                    $('#activeStudentBadgeSidebar').text(countS).removeClass('hidden');
+                    $('#activeStudentBadgeMobile').text(countS).removeClass('hidden');
+                } else {
+                    $('#activeStudentBadgeSidebar').addClass('hidden');
+                    $('#activeStudentBadgeMobile').addClass('hidden');
+                }
+
+                // Update badge Aktif Guru
+                if (countT > 0) {
+                    $('#activeTeacherBadgeSidebar').text(countT).removeClass('hidden');
+                    $('#activeTeacherBadgeMobile').text(countT).removeClass('hidden');
+                } else {
+                    $('#activeTeacherBadgeSidebar').addClass('hidden');
+                    $('#activeTeacherBadgeMobile').addClass('hidden');
+                }
             });
         }
 
@@ -3740,13 +3789,13 @@ function loadActiveLoans() {
 
                 return `
                 <div class="bg-white rounded-2xl border-2 ${payStatus === 'Menunggu Konfirmasi' ? 'border-green-400' : (dendaAmount > 0 ? 'border-amber-300' : 'border-red-300')} shadow-sm hover:shadow-md transition-all overflow-hidden">
-                    <div class="${payStatus === 'Menunggu Konfirmasi' ? 'bg-green-50' : (dendaAmount > 0 ? 'bg-amber-50' : 'bg-red-50')} px-5 py-3 border-b ${payStatus === 'Menunggu Konfirmasi' ? 'border-green-100' : (dendaAmount > 0 ? 'border-amber-100' : 'border-red-100')} flex items-center justify-between">
-                        <span class="material-symbols-outlined text-2xl ${payStatus === 'Menunggu Konfirmasi' ? 'text-green-500' : (dendaAmount > 0 ? 'text-amber-500' : 'text-red-500')}">
+                    <div class="${payStatus === 'Menunggu Konfirmasi' ? 'bg-green-50' : (dendaAmount > 0 ? 'bg-amber-50' : 'bg-red-50')} px-4 py-3 border-b ${payStatus === 'Menunggu Konfirmasi' ? 'border-green-100' : (dendaAmount > 0 ? 'border-amber-100' : 'border-red-100')} flex items-center justify-between gap-2">
+                        <span class="material-symbols-outlined text-xl ${payStatus === 'Menunggu Konfirmasi' ? 'text-green-500' : (dendaAmount > 0 ? 'text-amber-500' : 'text-red-500')} flex-shrink-0">
                             ${payStatus === 'Menunggu Konfirmasi' ? 'payments' : 'report'}
                         </span>
-                        ${statusBadge}
+                        <div class="flex-1 min-w-0">${statusBadge}</div>
                     </div>
-                    <div class="p-5 space-y-4">
+                    <div class="p-3 sm:p-5 space-y-3">
                         <!-- Student Info -->
                         <div class="flex items-start gap-3">
                             <div class="w-10 h-10 rounded-xl bg-gray-100 flex items-center justify-center flex-shrink-0">
@@ -3757,12 +3806,12 @@ function loadActiveLoans() {
                                 <p class="text-xs text-gray-500">Username: <span class="font-semibold">${escapeHtml(f.user_nisn)}</span></p>
                                 <p class="text-xs text-gray-500">Kelas: <span class="font-semibold">${escapeHtml(f.user_class || '-')}</span></p>
                             </div>
-                            <span class="text-[10px] font-bold px-2 py-1 rounded-full ${roleColor}">${roleLabel}</span>
+                            <span class="text-[10px] font-bold px-2 py-1 rounded-full ${roleColor} flex-shrink-0">${roleLabel}</span>
                         </div>
 
                         <!-- Book Info -->
                         <div class="bg-gray-50 rounded-xl p-3 flex items-center gap-3 border border-gray-100">
-                            <span class="material-symbols-outlined text-gray-400">menu_book</span>
+                            <span class="material-symbols-outlined text-gray-400 flex-shrink-0">menu_book</span>
                             <div class="min-w-0 flex-1">
                                 <p class="text-xs text-gray-400 font-bold uppercase tracking-wide">Buku Hilang</p>
                                 <p class="font-bold text-gray-700 text-sm truncate" title="${escapeHtml(f.book_title)}">${escapeHtml(f.book_title)}</p>
@@ -3770,8 +3819,8 @@ function loadActiveLoans() {
                         </div>
 
                         <!-- Fine Amount -->
-                        <div class="flex items-center justify-between bg-gray-50 rounded-xl p-3 border border-gray-100">
-                            <span class="text-xs text-gray-500 font-bold uppercase tracking-wide">Nominal Denda</span>
+                        <div class="flex items-center justify-between bg-gray-50 rounded-xl p-3 border border-gray-100 gap-2">
+                            <span class="text-xs text-gray-500 font-bold uppercase tracking-wide flex-shrink-0">Nominal Denda</span>
                             ${dendaDisplay}
                         </div>
 
@@ -3779,9 +3828,9 @@ function loadActiveLoans() {
                         <div class="space-y-2">
                             ${actionHtml}
                             ${payStatus !== 'Menunggu Konfirmasi' ? `
-                            <button onclick="cancelFine(${f.id_denda})"
+                            <button onclick="cancelFine(${f.id_denda}, '${f.user_role}')"
                                 class="w-full py-2 rounded-xl bg-white border border-rose-200 text-rose-500 hover:bg-rose-50 transition-colors text-xs font-bold flex items-center justify-center gap-2 mt-1">
-                                <span class="material-symbols-outlined text-sm">undo</span> Batalkan Denda & Pulihkan Status
+                                <span class="material-symbols-outlined text-sm">undo</span> Batalkan Denda &amp; Pulihkan Status
                             </button>` : ''}
                         </div>
                     </div>
@@ -3844,19 +3893,23 @@ function loadActiveLoans() {
             );
         }
 
-        function cancelFine(dendaId) {
+        function cancelFine(dendaId, userRole) {
             showConfirm(
                 'Batalkan Denda',
-                'Batalkan denda ini dan pulihkan status buku ke "Dipinjam"? Tindakan ini tidak dapat dibatalkan.',
+                'Batalkan denda ini dan pulihkan status peminjaman ke "Aktif"? Buku kembali tercatat dipinjam dan terlihat di menu Aktif. Tindakan ini tidak dapat dibatalkan.',
                 function() {
                     $.post('../../../backend/api/api_admin.php', {
                         action: 'cancel_fine',
                         denda_id: dendaId
                     }, (res) => {
                         if (res.success) {
-                            showAlert('Berhasil!', res.message, 'success');
+                            // Reload fines list
                             loadFines();
+                            // Reload active loans (with cache busting) so badge updates
                             loadActiveLoans();
+                            // Show success with info about where restored loan appears
+                            const role = userRole === 'teacher' ? 'Guru' : 'Siswa';
+                            showAlert('Denda Dibatalkan!', `Denda berhasil dibatalkan. Peminjaman kembali aktif dan kini terlihat di menu "Aktif (${role})".`, 'success');
                         } else {
                             showAlert('Gagal', res.message || 'Terjadi kesalahan.', 'error');
                         }
